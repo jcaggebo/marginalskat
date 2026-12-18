@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marginalskattens historie</title>
-<meta name="claude:search" content="En scrollende fortælling om, hvordan danske skattereformer fra 1998 til 2030 har ændret marginalskatten for en lønmodtager. Når man scroller, skifter en trinfigur over marginalskat efter løn, og et tekstkort forklarer hver reform med nøgletal. Avisagtig datahistorie, scrollytelling, reformtidslinje.">
+<meta name="claude:search" content="En scrollende fortælling om, hvordan danske skattereformer fra 1998 til 2030 har ændret marginalskatten for en lønmodtager. Når man scroller, glider en trinfigur over marginalskat efter løn til næste reform, feltet mellem kurverne farves efter fald eller stigning, og hvert kort lister de konkrete ændringer. Til sidst viser små figurer alle år fra 1998 til 2026. Avisagtig datahistorie, scrollytelling, reformtidslinje.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
@@ -50,12 +50,20 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
 .rail button{flex:none;font:500 13px Inter,sans-serif;color:var(--mute);background:none;border:0;padding:8px 7px;min-height:36px;border-radius:4px;cursor:pointer}
 .rail button[aria-current=true]{background:var(--red);color:#fff}
 .rail button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:10px 0 2px;min-height:22px}
+.legend{display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 16px;font-size:14px;margin:10px 0 2px;height:46px;overflow:hidden}
+@media(min-width:900px){.legend{height:24px}}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{flex:none}
 .chartbox{position:relative;flex:1;min-height:240px;max-height:560px}
 #chart{display:block;width:100%;height:100%;touch-action:pan-y}
 .tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0/.12);padding:6px 9px;font-size:13px;line-height:1.4;border-radius:4px;opacity:0;transition:opacity .15s;white-space:nowrap}
+html,body{overflow-anchor:none}
+.chg{margin-top:12px;border-top:1px solid var(--rule);padding-top:8px}
+.chg h3{font:600 14px Inter,sans-serif;margin:0 0 4px}
+.chg ul{list-style:none;padding:0;margin:0;font-size:14px}
+.chg li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--rule)}
+.chg li span:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.chg small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
 .step{min-height:85vh;display:flex;align-items:center}
 .card{border-top:2px solid var(--ink);padding-top:14px;opacity:.35;transition:opacity .3s}
 .step.on .card{opacity:1}
@@ -72,7 +80,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
 @media(max-width:899px){
   .story{grid-template-columns:minmax(0,1fr);gap:0}
   .viz{order:0;top:0;height:auto;z-index:2;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--rule)}
-  .chartbox{flex:none;height:clamp(230px,40vh,380px)}
+  .chartbox{flex:none;height:clamp(200px,34vh,340px)}
   .steps{order:1}
   .step{min-height:70vh;align-items:flex-start;padding-top:8vh}
 }
@@ -179,6 +187,26 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
 </section>
 
 <style>
+.years h2{font-size:clamp(26px,3.4vw,36px);max-width:26ch}
+.years .lede{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:22px 18px;margin-top:22px}
+.tile{border-top:2px solid var(--rule);padding-top:6px}
+.tile.ch{border-top-color:var(--red)}
+.tile h3{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:34px}
+.tile button{font:500 13px Inter,sans-serif;color:var(--red);background:none;border:0;padding:6px 0;min-height:32px;cursor:pointer}
+.tile button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.tile svg{display:block;width:100%;height:110px;margin-top:4px}
+.tile p{font-size:13px;line-height:1.35;color:var(--mute);margin:4px 0 0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.years .note{font-size:13px;color:var(--mute);margin-top:18px}
+</style>
+<section class="band years" id="aar"><div class="wrap">
+  <h2>Ét år ad gangen: de store spring kom i 2010 og 2026</h2>
+  <p class="lede">Ét felt pr. år fra 1998 til 2026. Den røde kurve er årets regler og den grå året før. Blå farve viser, hvor marginalskatten faldt, og rød, hvor den steg. Flere reformer blev indfaset over flere år, bl.a. Pinsepakken og skattereformen fra 2012.</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Samme akser som figuren ovenfor: marginalskat 0–70 % og løn før AM-bidrag op til 3 mio. kr. med knæk ved 1 mio. kr. (2025-niveau). Røde rammer markerer årene med et kapitel. I 1999–2001 indgår særlig pensionsopsparing på 1 pct., som i de år blev regnet som skat.</p>
+</div></section>
+
+<style>
 .method{background:var(--panel);margin-top:20px}
 .method h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
@@ -204,7 +232,7 @@ footer{font-size:14px;color:var(--mute)}
       <ul>
         <li>Ugift lønmodtager uden børn og uden andre indkomster eller fradrag.</li>
         <li>Landsgennemsnitlig kommuneskat ekskl. kirkeskat. Før 2007 inklusive amtsskat.</li>
-        <li>Særlig pensionsopsparing, kirkeskat, grøn check og børneydelser er ikke med.</li>
+        <li>Kirkeskat, grøn check og børneydelser er ikke med. Særlig pensionsopsparing (1 pct.) er kun med i 1999–2001, hvor den i nationalregnskabet blev regnet som en skat.</li>
         <li>2030 er de fuldt indfasede 2026-regler i 2026-beløb. Seniorfradrag og fradrag for enlige forsørgere er ikke medregnet.</li>
       </ul>
     </div>
@@ -213,7 +241,7 @@ footer{font-size:14px;color:var(--mute)}
   <div class="scroll"><table id="params"></table></div>
   <h3 style="font-size:22px;margin:28px 0 8px">Kilder</h3>
   <ul>
-    <li><a href="https://svmn.dk/tal-og-metode/satser/tidsserier/centrale-skattesatser-i-skattelovgivningen-2018-2024">Skatteministeriet: Centrale skattesatser i skattelovgivningen</a> (tidsserier 1994–2024) og tilsvarende tidsserier for beløbsgrænser.</li>
+    <li><a href="https://svmn.dk/tal-og-metode/satser/tidsserier/centrale-skattesatser-i-skattelovgivningen-2018-2024">Skatteministeriet: Centrale skattesatser i skattelovgivningen</a> (tidsserier 1994–2024) og tilsvarende tidsserier for beløbsgrænser. Modellen rammer ministeriets laveste og højeste marginalskat for hvert år inden for ca. 0,1 point.</li>
     <li><a href="https://svmn.dk/tal-og-metode/satser/skattehistorik/reguleringstallet-i-psl-20-en-historisk-oversigt">Skatteministeriet: Reguleringstallet i PSL § 20 – en historisk oversigt</a>.</li>
     <li><a href="https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat">Skattestyrelsen: Bundskat, mellemskat, topskat og toptopskat</a> (2026-satser).</li>
     <li>Skatteministeriet: Marginal- og gennemsnitsskatter i Danmark, boks 3A.1 om reformer siden 1994, og figur 5.2.</li>
@@ -228,43 +256,66 @@ const XM = 3e6, BRK = 1e6, LVL = 2025;
 const REG = {1999:2.9,2000:3.5,2001:3.5,2002:3.0,2003:3.5,2004:3.2,2005:2.2,2006:2.3,2007:2.7,2008:2.6,2009:3.4,2010:4.0,2011:1.9,2012:3.2,2013:1.6,2014:1.8,2015:1.5,2016:1.4,2017:2.2,2018:2.2,2019:2.2,2020:2.2,2021:2.3,2022:1.2,2023:3.0,2024:3.5,2025:3.9,2026:4.8,2027:2.9};
 const IDX = {1998:100};
 for (let y = 1999; y <= 2027; y++) IDX[y] = IDX[y-1] * (1 + REG[y]/100);
-const base = {am:.08,s:0,m:0,mg:0,tt:0,ttg:0,bf:0,bfmax:0,jf:0,jfg:0,jfmax:0,lf:'top'};
+const base = {am:.08,sp:0,s:0,m:0,mg:0,tt:0,ttg:0,bf:0,bfmax:0,jf:0,jfg:0,jfmax:0,lf:'top'};
+// Nominelle regler pr. år (Skatteministeriets tidsserier). k = kommuneskat inkl. amt før 2007, ekskl. kirkeskat.
 const RULES = {
-  1998:{lvl:1998,pf:31400,k:.3169,b:.08,m:.06,mg:139000,t:.15,tg:251200,loft:.58},
-  2002:{lvl:2002,pf:34400,k:.326,b:.055,m:.06,mg:191200,t:.15,tg:285200,loft:.59},
-  2004:{lvl:2004,pf:36800,k:.326,b:.055,m:.06,mg:254000,t:.15,tg:304800,loft:.59,bf:.025,bfmax:7000},
-  2009:{lvl:2009,pf:42900,k:.248,s:.08,b:.0504,m:.06,mg:347200,t:.15,tg:347200,loft:.59,bf:.0425,bfmax:13600},
-  2010:{lvl:2010,pf:42900,k:.249,s:.08,b:.0367,t:.15,tg:389900,loft:.515,bf:.0425,bfmax:13600},
-  2014:{lvl:2014,pf:42800,k:.249,s:.05,b:.0683,t:.15,tg:449100,loft:.517,bf:.0765,bfmax:25000},
-  2019:{lvl:2019,pf:46200,k:.249,b:.1213,t:.15,tg:513400,loft:.5205,bf:.101,bfmax:37200,jf:.0375,jfg:191600,jfmax:2100},
-  2022:{lvl:2022,pf:46600,k:.25,b:.1209,t:.15,tg:552500,loft:.5207,bf:.1065,bfmax:43500,jf:.045,jfg:202700,jfmax:2700},
-  2025:{lvl:2025,pf:51600,k:.25068,b:.1201,t:.15,tg:611800,loft:.5207,bf:.123,bfmax:55600,jf:.045,jfg:224500,jfmax:2900},
-  2026:{lvl:2026,pf:54100,k:.25068,b:.1201,m:.075,mg:641200,t:.075,tg:777900,tt:.05,ttg:2592700,loft:.4457,lf:'mellem',bf:.1275,bfmax:63300,jf:.045,jfg:235200,jfmax:3100},
+  1998:{"k":0.3169,"b":0.08,"t":0.15,"tg":251200,"loft":0.58,"pf":31400,"m":0.06,"mg":139000},
+  1999:{"k":0.319,"b":0.075,"t":0.15,"tg":258400,"loft":0.59,"pf":32300,"m":0.06,"mg":151000,"sp":0.01},
+  2000:{"k":0.321,"b":0.07,"t":0.15,"tg":267600,"loft":0.59,"pf":33400,"m":0.06,"mg":164300,"sp":0.01},
+  2001:{"k":0.325,"b":0.0625,"t":0.15,"tg":276900,"loft":0.59,"pf":33400,"m":0.06,"mg":177900,"sp":0.01},
+  2002:{"k":0.326,"b":0.055,"t":0.15,"tg":285200,"loft":0.59,"pf":34400,"m":0.06,"mg":191200},
+  2003:{"k":0.326,"b":0.055,"t":0.15,"tg":295300,"loft":0.59,"pf":35600,"m":0.06,"mg":198000},
+  2004:{"k":0.326,"b":0.0548,"t":0.15,"tg":304800,"loft":0.59,"pf":36800,"m":0.06,"mg":254000,"bf":0.025,"bfmax":7000},
+  2005:{"k":0.326,"b":0.055,"t":0.15,"tg":311500,"loft":0.59,"pf":37600,"m":0.06,"mg":259500,"bf":0.025,"bfmax":7200},
+  2006:{"k":0.326,"b":0.0548,"t":0.15,"tg":318700,"loft":0.59,"pf":38500,"m":0.06,"mg":265500,"bf":0.025,"bfmax":7300},
+  2007:{"k":0.246,"b":0.0548,"t":0.15,"tg":327200,"loft":0.59,"pf":39500,"s":0.08,"m":0.06,"mg":272600,"bf":0.025,"bfmax":7500},
+  2008:{"k":0.248,"b":0.0548,"t":0.15,"tg":335800,"loft":0.59,"pf":41000,"s":0.08,"m":0.06,"mg":279800,"bf":0.04,"bfmax":12300},
+  2009:{"k":0.248,"b":0.0504,"t":0.15,"tg":347200,"loft":0.59,"pf":42900,"s":0.08,"m":0.06,"mg":347200,"bf":0.0425,"bfmax":13600},
+  2010:{"k":0.249,"b":0.0367,"t":0.15,"tg":389900,"loft":0.515,"pf":42900,"s":0.08,"bf":0.0425,"bfmax":13600},
+  2011:{"k":0.249,"b":0.0364,"t":0.15,"tg":389900,"loft":0.515,"pf":42900,"s":0.08,"bf":0.0425,"bfmax":13600},
+  2012:{"k":0.249,"b":0.0464,"t":0.15,"tg":389900,"loft":0.515,"pf":42900,"s":0.07,"bf":0.044,"bfmax":14100},
+  2013:{"k":0.249,"b":0.0583,"t":0.15,"tg":421000,"loft":0.517,"pf":42000,"s":0.06,"bf":0.0695,"bfmax":22300},
+  2014:{"k":0.249,"b":0.0683,"t":0.15,"tg":449100,"loft":0.517,"pf":42800,"s":0.05,"bf":0.0765,"bfmax":25000},
+  2015:{"k":0.249,"b":0.0808,"t":0.15,"tg":459200,"loft":0.5195,"pf":43400,"s":0.04,"bf":0.0805,"bfmax":26800},
+  2016:{"k":0.249,"b":0.0908,"t":0.15,"tg":467300,"loft":0.5195,"pf":44000,"s":0.03,"bf":0.083,"bfmax":28000},
+  2017:{"k":0.249,"b":0.1008,"t":0.15,"tg":479600,"loft":0.5195,"pf":45000,"s":0.02,"bf":0.0875,"bfmax":30000},
+  2018:{"k":0.249,"b":0.1113,"t":0.15,"tg":498900,"loft":0.5202,"pf":46000,"s":0.01,"bf":0.095,"bfmax":34300,"jf":0.025,"jfg":187500,"jfmax":1400},
+  2019:{"k":0.249,"b":0.1213,"t":0.15,"tg":513400,"loft":0.5205,"pf":46200,"bf":0.101,"bfmax":37200,"jf":0.0375,"jfg":191600,"jfmax":2100},
+  2020:{"k":0.25,"b":0.1211,"t":0.15,"tg":531000,"loft":0.5206,"pf":46500,"bf":0.105,"bfmax":39400,"jf":0.045,"jfg":195800,"jfmax":2600},
+  2021:{"k":0.25,"b":0.1209,"t":0.15,"tg":544800,"loft":0.5206,"pf":46700,"bf":0.106,"bfmax":40600,"jf":0.045,"jfg":200300,"jfmax":2600},
+  2022:{"k":0.25,"b":0.1209,"t":0.15,"tg":552500,"loft":0.5207,"pf":46600,"bf":0.1065,"bfmax":43500,"jf":0.045,"jfg":202700,"jfmax":2700},
+  2023:{"k":0.25,"b":0.1206,"t":0.15,"tg":568900,"loft":0.5207,"pf":48000,"bf":0.1065,"bfmax":45600,"jf":0.045,"jfg":208700,"jfmax":2700},
+  2024:{"k":0.251,"b":0.1201,"t":0.15,"tg":588900,"loft":0.5207,"pf":49700,"bf":0.1065,"bfmax":45100,"jf":0.045,"jfg":216100,"jfmax":2800},
+  2025:{"k":0.25068,"b":0.1201,"t":0.15,"tg":611800,"loft":0.5207,"pf":51600,"bf":0.123,"bfmax":55600,"jf":0.045,"jfg":224500,"jfmax":2900},
+  2026:{"k":0.25068,"b":0.1201,"m":0.075,"mg":641200,"t":0.075,"tg":777900,"tt":0.05,"ttg":2592700,"loft":0.4457,"lf":"mellem","pf":54100,"bf":0.1275,"bfmax":63300,"jf":0.045,"jfg":235200,"jfmax":3100},
 };
-RULES[2030] = {...RULES[2026]};
+RULES[2030] = {...RULES[2026], lvl:2026};
 const YEARS = Object.keys(RULES).map(Number);
+const PLAY = YEARS.filter(y => y <= 2026);
+const KR = ['pf','mg','tg','ttg','bfmax','jfg','jfmax'];
 
 function conv(y){
-  const p = {...base, ...RULES[y]}, f = IDX[LVL] / IDX[p.lvl];
-  for (const k of ['pf','mg','tg','ttg','bfmax','jfg','jfmax']) p[k] *= f;
+  const p = {...base, lvl:y, ...RULES[y]}, f = IDX[LVL] / IDX[p.lvl];
+  for (const k of KR) p[k] *= f;
+  p.bt = p.am + p.sp;
   p.me = p.loft && p.lf === 'mellem' ? Math.max(0, Math.min(p.m, p.loft - p.k - p.s - p.b)) : p.m;
   p.te = p.loft && p.lf === 'top' ? Math.max(0, Math.min(p.t, p.loft - p.k - p.s - p.b - p.me)) : p.t;
   return p;
 }
 function tax(w, p){
-  const pi = w * (1 - p.am);
+  const pi = w * (1 - p.bt);
   const bfd = Math.min(p.bf * w, p.bfmax), jfd = Math.min(p.jf * Math.max(0, w - p.jfg), p.jfmax);
   const si = pi - bfd - jfd;
   const basic = Math.max(0, (p.k + p.s) * si + p.b * pi - (p.k + p.s + p.b) * p.pf);
-  return p.am * w + basic + p.me * Math.max(0, pi - p.mg) + p.te * Math.max(0, pi - p.tg) + p.tt * Math.max(0, pi - p.ttg);
+  return p.bt * w + basic + p.me * Math.max(0, pi - p.mg) + p.te * Math.max(0, pi - p.tg) + p.tt * Math.max(0, pi - p.ttg);
 }
 function kinks(p){
   const c = v => Math.min(XM, v);
   return {
-    start: c(p.pf * (p.k + p.s + p.b) / ((p.k + p.s) * (1 - p.am - p.bf) + p.b * (1 - p.am))),
+    start: c(p.pf * (p.k + p.s + p.b) / ((p.k + p.s) * (1 - p.bt - p.bf) + p.b * (1 - p.bt))),
     job0: p.jf ? c(p.jfg) : XM, job1: p.jf ? c(p.jfg + p.jfmax / p.jf) : XM,
     besk: p.bf ? c(p.bfmax / p.bf) : XM,
-    mellem: p.m ? c(p.mg / (1 - p.am)) : XM, top: p.t ? c(p.tg / (1 - p.am)) : XM, toptop: p.tt ? c(p.ttg / (1 - p.am)) : XM
+    mellem: p.m ? c(p.mg / (1 - p.bt)) : XM, top: p.t ? c(p.tg / (1 - p.bt)) : XM, toptop: p.tt ? c(p.ttg / (1 - p.bt)) : XM
   };
 }
 function segs(p){
@@ -278,9 +329,40 @@ const mAt = (y, w) => { const s = MODEL[y].s; return (s.find(g => w >= g.x0 && w
 const mMax = y => Math.max(...MODEL[y].s.map(g => g.m));
 
 const nf1 = new Intl.NumberFormat('da-DK', {minimumFractionDigits:1, maximumFractionDigits:1});
+const nfr = new Intl.NumberFormat('da-DK', {minimumFractionDigits:1, maximumFractionDigits:2});
 const nf0 = new Intl.NumberFormat('da-DK', {maximumFractionDigits:0});
 const pct = v => nf1.format(v * 100) + ' %';
+const rate = v => nfr.format(v * 100) + ' %';
+const kr = v => nf0.format(Math.round(v / 100) * 100) + ' kr.';
 const pp = v => { const d = Math.round(v * 1000) / 10; return d === 0 ? 'uændret' : (d > 0 ? '+' : '−') + nf1.format(Math.abs(d)) + ' point'; };
+
+// Konkrete ændringer mellem to regelsæt (kronebeløb i 2025-niveau)
+const FIELDS = [
+  ['b','Bundskat'],['s','Sundhedsbidrag'],['m','Mellemskat'],['mg','Mellemskattegrænse¹',1,'m'],['t','Topskat'],['tg','Topskattegrænse¹',1,'t'],
+  ['tt','Toptopskat'],['ttg','Toptopskattegrænse¹',1,'tt'],['loft','Skatteloft'],
+  ['bf','Beskæftigelsesfradrag'],['bfmax','Maks. beskæftigelsesfradrag',1,'bf'],['jf','Jobfradrag'],['jfg','Jobfradrag fra løn',1,'jf'],['jfmax','Maks. jobfradrag',1,'jf'],
+  ['pf','Personfradrag',1],['k','Kommuneskat (gns.)'],['sp','Særlig pensionsopsparing']
+];
+const GRZ = {m:'mg', t:'tg', tt:'ttg', bf:'bfmax', jf:'jfg'};
+function diff(ya, yb){
+  const a = MODEL[ya].p, b = MODEL[yb].p, out = [];
+  for (const [f, l, isKr, dep] of FIELDS){
+    if (isKr){
+      if (dep && (!a[dep] || !b[dep])) continue;
+      if (Math.abs(b[f] / a[f] - 1) >= .015) out.push([l, kr(a[f]) + ' → ' + kr(b[f])]);
+    } else if (Math.abs(b[f] - a[f]) >= .00005){
+      const g = GRZ[f], over = g && f !== 'bf' ? ' over ' + kr(b[g]) : '';
+      if (!a[f]) out.push([l, 'indført, ' + rate(b[f]) + (f === 'bf' ? ' (maks. ' + kr(b.bfmax) + ')' : over)]);
+      else if (!b[f]) out.push([l, 'afskaffet (var ' + rate(a[f]) + ')']);
+      else out.push([l, rate(a[f]) + ' → ' + rate(b[f])]);
+    }
+  }
+  return out;
+}
+function rulesOf(y){
+  const p = MODEL[y].p;
+  return [['Bundskat', rate(p.b)], ['Mellemskat', rate(p.m) + ' over ' + kr(p.mg)], ['Topskat', rate(p.t) + ' over ' + kr(p.tg)], ['Skatteloft', rate(p.loft)], ['Kommuneskat (gns.)', rate(p.k)], ['Personfradrag', kr(p.pf)]];
+}
 
 const STEPS = [
   {y:1998, notes:[['mellem','Mellemskat'],['top','Topskat']]},
@@ -293,9 +375,8 @@ const STEPS = [
   {y:2022, g:2019, notes:[['besk','Maks. beskæftigelsesfradrag']]},
   {y:2025, g:2022, notes:[['besk','Fradrag 12,3 %']]},
   {y:2026, g:2025, notes:[['mellem','Mellemskat 7,5 %'],['top','Topskat 7,5 %'],['toptop','Toptopskat']]},
-  {y:2030, cmp:1998, notes:[]},
+  {y:2030, g:1998, cmp:1, notes:[]},
 ];
-const PTS = [300000, 600000];
 
 // hero figures
 document.getElementById('figs').innerHTML = [
@@ -304,40 +385,51 @@ document.getElementById('figs').innerHTML = [
   ['Højeste marginalskat', mMax(1998), mMax(2030)]
 ].map(([l, a, b]) => `<div><b>${pct(b)}</b><span>${l} med 2030-regler</span><span>1998: ${pct(a)} · <i>${pp(b - a)}</i></span></div>`).join('');
 
-// chips on each card
+// cards: change list + chips
+const li = rows => rows.map(([l, v]) => `<li><span>${l}</span><span>${v}</span></li>`).join('');
 const cards = [...document.querySelectorAll('.step')];
 cards.forEach((el, i) => {
-  const st = STEPS[i], prev = st.cmp ?? st.g;
+  const st = STEPS[i], prev = st.g;
+  const box = document.createElement('div'); box.className = 'chg';
+  if (prev){
+    const d = diff(prev, st.y);
+    box.innerHTML = `<h3>Det blev ændret fra ${prev} til ${st.y}</h3><ul>${li(d)}</ul><small>Kronebeløb i 2025-niveau, så almindelig regulering ikke tæller som en ændring. ¹ Personlig indkomst efter AM-bidrag.</small>`;
+  } else {
+    box.innerHTML = `<h3>Reglerne i ${st.y}</h3><ul>${li(rulesOf(st.y))}</ul><small>Kronebeløb i 2025-niveau. Grænserne er personlig indkomst efter AM-bidrag.</small>`;
+  }
+  el.querySelector('.card').insertBefore(box, el.querySelector('.chips'));
   const vals = [['300.000 kr.', mAt(st.y, 3e5), prev && mAt(prev, 3e5)], ['600.000 kr.', mAt(st.y, 6e5), prev && mAt(prev, 6e5)], ['Højeste', mMax(st.y), prev && mMax(prev)]];
   el.querySelector('.chips').innerHTML = vals.map(([l, v, o]) => `<div><span>${l}</span><b>${pct(v)}</b><em>${prev ? pp(v - o) + ' fra ' + prev : 'udgangspunkt'}</em></div>`).join('');
 });
 
 // rail
 const rail = document.getElementById('rail');
-rail.innerHTML = STEPS.map((s, i) => `<button type="button" data-i="${i}">${i === STEPS.length - 1 ? '1998 mod 2030' : s.y}</button>`).join('');
-rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) cards[+b.dataset.i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); });
+const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+rail.innerHTML = STEPS.map((s, i) => `<button type="button" data-i="${i}">${s.cmp ? '1998 mod 2030' : s.y}</button>`).join('');
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b){ cards[+b.dataset.i].scrollIntoView({behavior: smooth(), block: 'center'}); } });
 
 // parameter table
 const ROWS = [
   ['Personfradrag (kr.)', p => nf0.format(p.pf)],
-  ['Kommuneskat inkl. amt', p => pct(p.k)],
-  ['Sundhedsbidrag', p => pct(p.s)],
-  ['Bundskat', p => pct(p.b)],
-  ['Mellemskat', p => p.m ? pct(p.m) + ' over ' + nf0.format(p.mg) : '–'],
-  ['Topskat', p => pct(p.t) + ' over ' + nf0.format(p.tg)],
-  ['Toptopskat', p => p.tt ? pct(p.tt) + ' over ' + nf0.format(p.ttg) : '–'],
-  ['Skatteloft', p => pct(p.loft)],
-  ['Beskæftigelsesfradrag', p => p.bf ? pct(p.bf) + ', maks. ' + nf0.format(p.bfmax) : '–'],
-  ['Jobfradrag', p => p.jf ? pct(p.jf) + ' over ' + nf0.format(p.jfg) + ', maks. ' + nf0.format(p.jfmax) : '–'],
+  ['Kommuneskat inkl. amt', p => rate(p.k)],
+  ['Sundhedsbidrag', p => p.s ? rate(p.s) : '–'],
+  ['Særlig pensionsopsparing', p => p.sp ? rate(p.sp) : '–'],
+  ['Bundskat', p => rate(p.b)],
+  ['Mellemskat', p => p.m ? rate(p.m) + ' over ' + nf0.format(p.mg) : '–'],
+  ['Topskat', p => rate(p.t) + ' over ' + nf0.format(p.tg)],
+  ['Toptopskat', p => p.tt ? rate(p.tt) + ' over ' + nf0.format(p.ttg) : '–'],
+  ['Skatteloft', p => rate(p.loft) + (p.lf === 'mellem' ? ' (mellemskat)' : '')],
+  ['Beskæftigelsesfradrag', p => p.bf ? rate(p.bf) + ', maks. ' + nf0.format(p.bfmax) : '–'],
+  ['Jobfradrag', p => p.jf ? rate(p.jf) + ' over ' + nf0.format(p.jfg) + ', maks. ' + nf0.format(p.jfmax) : '–'],
 ];
 document.getElementById('params').innerHTML = '<thead><tr><th>Nominelle kroner</th>' + YEARS.map(y => `<th>${y}</th>`).join('') + '</tr></thead><tbody>' +
   ROWS.map(([l, f]) => `<tr><td>${l}</td>${YEARS.map(y => `<td>${f({...base, ...RULES[y]})}</td>`).join('')}</tr>`).join('') + '</tbody>';
 
-// chart
+// ---------- chart ----------
 const svg = document.getElementById('chart'), box = document.getElementById('box'), tip = document.getElementById('tip'), legend = document.getElementById('legend');
-const NS = 'http://www.w3.org/2000/svg';
-let cur = 0, lastDrawn = -1, geo = null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+let geo = null, view = null, shown = null, anim = 0, chapter = -1;
+
 
 function layout(){
   const W = box.clientWidth, H = box.clientHeight;
@@ -346,30 +438,35 @@ function layout(){
   const ys = v => T + h - h * (v * 100) / 70;
   return {W, H, L, R, T, B, w, h, xs, ys};
 }
-const pathOf = (y, g) => MODEL[y].s.map((s, j) => `${j ? 'L' : 'M'}${g.xs(s.x0).toFixed(1)} ${g.ys(s.m).toFixed(1)}L${g.xs(s.x1).toFixed(1)} ${g.ys(s.m).toFixed(1)}`).join('');
+const fnOf = y => { const s = MODEL[y].s; return {b:[s[0].x0, ...s.map(g => g.x1)], v:s.map(g => g.m)}; };
+const valAt = (f, x) => { for (let i = 0; i < f.v.length; i++) if (x < f.b[i+1]) return f.v[i]; return f.v.at(-1); };
+const stepPath = (b, v, g) => v.map((m, j) => `${j ? 'L' : 'M'}${g.xs(b[j]).toFixed(1)} ${g.ys(m).toFixed(1)}L${g.xs(b[j+1]).toFixed(1)} ${g.ys(m).toFixed(1)}`).join('');
 
-function draw(animate){
-  const g = geo = layout(), st = STEPS[cur];
+function viewFor(){
+  const st = STEPS[chapter];
+  return {y:st.y, g:st.g ?? null, cmp:!!st.cmp, ref:(!st.cmp && chapter > 1) ? 1998 : null, notes:st.notes};
+}
+
+function drawStatic(){
+  const g = geo = layout(), v = view;
   const narrow = g.w < 420, step = narrow ? 2e5 : 1e5;
   let o = '';
-  for (let v = 0; v <= 70; v += 10) o += `<line x1="${g.L}" x2="${g.W - g.R}" y1="${g.ys(v/100)}" y2="${g.ys(v/100)}" stroke="${v ? 'var(--grid)' : 'var(--ink)'}"/><text x="${g.L - 8}" y="${g.ys(v/100) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v} %</text>`;
-  const ticks = []; for (let v = 0; v <= BRK; v += step) ticks.push(v); if (!narrow) ticks.push(2e6); ticks.push(3e6);
-  for (const v of ticks) o += `<text x="${g.xs(v)}" y="${g.T + g.h + 18}" text-anchor="${v === XM ? 'end' : 'middle'}" font-size="12" fill="var(--mute)">${nf0.format(v / 1000)}</text>`;
+  for (let t = 0; t <= 70; t += 10) o += `<line x1="${g.L}" x2="${g.W - g.R}" y1="${g.ys(t/100)}" y2="${g.ys(t/100)}" stroke="${t ? 'var(--grid)' : 'var(--ink)'}"/><text x="${g.L - 8}" y="${g.ys(t/100) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${t} %</text>`;
+  const ticks = []; for (let x = 0; x <= BRK; x += step) ticks.push(x); if (!narrow) ticks.push(2e6); ticks.push(3e6);
+  for (const x of ticks) o += `<text x="${g.xs(x)}" y="${g.T + g.h + 18}" text-anchor="${x === XM ? 'end' : 'middle'}" font-size="12" fill="var(--mute)">${nf0.format(x / 1000)}</text>`;
   const bx = g.xs(BRK) + g.w * (narrow ? .06 : .03);
   o += `<path d="M${bx - 6} ${g.T + g.h + 6}l5 -12M${bx} ${g.T + g.h + 6}l5 -12" stroke="var(--ink)" fill="none"/>`;
   o += `<text x="${g.L + g.w / 2}" y="${g.H - 6}" text-anchor="middle" font-size="12" fill="var(--mute)">Løn før arbejdsmarkedsbidrag, 1.000 kr. (2025-niveau)</text>`;
-  const ref = st.cmp ? null : (cur > 1 ? 1998 : null);
-  if (ref) o += `<path d="${pathOf(ref, g)}" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>`;
-  if (st.cmp) o += `<path d="${pathOf(st.cmp, g)}" fill="none" stroke="var(--slate)" stroke-width="2.5"/>`;
-  if (st.g) o += `<path d="${pathOf(st.g, g)}" fill="none" stroke="var(--ghost)" stroke-width="2"/>`;
-  o += `<path id="curP" d="${pathOf(st.y, g)}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
-  // notes
-  for (const [k, t] of st.notes){
-    const x = MODEL[st.y].k[k]; if (x >= XM) continue;
-    const px = g.xs(x), py = g.ys(mAt(st.y, x + 1)), est = t.length * 6.6, tx = Math.max(g.L + 2, Math.min(px + 6, g.W - g.R - est));
-    o += `<circle cx="${px}" cy="${py}" r="3.5" fill="var(--red)"/><text x="${tx}" y="${py - 8}" text-anchor="start" font-size="12" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`;
+  o += `<path id="dn" fill="var(--slate)" fill-opacity=".16"/><path id="up" fill="var(--red)" fill-opacity=".16"/>`;
+  if (v.ref) o += `<path d="${stepPath(fnOf(v.ref).b, fnOf(v.ref).v, g)}" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>`;
+  if (v.g) o += `<path d="${stepPath(fnOf(v.g).b, fnOf(v.g).v, g)}" fill="none" stroke="${v.cmp ? 'var(--slate)' : 'var(--ghost)'}" stroke-width="${v.cmp ? 2.5 : 2}"/>`;
+  o += `<path id="curP" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  for (const [k, t] of v.notes){
+    const x = MODEL[v.y].k[k]; if (x >= XM) continue;
+    const px = g.xs(x), py = g.ys(mAt(v.y, x + 1)), est = t.length * 6.6, tx = Math.max(g.L + 2, Math.min(px + 6, g.W - g.R - est));
+    o += `<circle cx="${px}" cy="${py}" r="3.5" fill="var(--red)"/><text x="${tx}" y="${py - 8}" font-size="12" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`;
   }
-  if (st.cmp){
+  if (v.cmp){
     const lx = g.xs(4.2e5);
     o += `<text x="${lx}" y="${g.ys(mAt(1998, 4.2e5)) - 8}" font-size="12" font-weight="600" fill="var(--slate)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">1998</text>`;
     o += `<text x="${lx}" y="${g.ys(mAt(2030, 4.2e5)) + 18}" font-size="12" font-weight="600" fill="var(--red)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">2030</text>`;
@@ -377,37 +474,102 @@ function draw(animate){
   o += `<line id="cross" y1="${g.T}" y2="${g.T + g.h}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
   svg.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`);
   svg.innerHTML = o;
-  const p = svg.querySelector('#curP');
-  if (animate && !reduce.matches){
-    const len = p.getTotalLength();
-    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
-    p.getBoundingClientRect();
-    p.style.transition = 'stroke-dashoffset .9s ease-out';
-    p.style.strokeDashoffset = 0;
+}
+
+// draw current curve + coloured area between ghost and current, morphing from what is shown
+function frame(U, a, z, gv, t){
+  const g = geo, cur = a.map((x, i) => x + (z[i] - x) * t);
+  svg.querySelector('#curP').setAttribute('d', stepPath(U, cur, g));
+  let dn = '', up = '';
+  if (gv) cur.forEach((m, i) => {
+    const d = m - gv[i]; if (Math.abs(d) < .0005) return;
+    const r = `M${g.xs(U[i]).toFixed(1)} ${g.ys(gv[i]).toFixed(1)}H${g.xs(U[i+1]).toFixed(1)}V${g.ys(m).toFixed(1)}H${g.xs(U[i]).toFixed(1)}Z`;
+    if (d < 0) dn += r; else up += r;
+  });
+  svg.querySelector('#dn').setAttribute('d', dn); svg.querySelector('#up').setAttribute('d', up);
+  return {up:!!up, dn:!!dn};
+}
+function render(animate, dur){
+  cancelAnimationFrame(anim);
+  view = viewFor();
+  drawStatic();
+  const target = fnOf(view.y), from = shown || target, gf = view.g ? fnOf(view.g) : null;
+  const U = [...new Set([...from.b, ...target.b, ...(gf ? gf.b : [])])].sort((x, y) => x - y);
+  const mid = i => (U[i] + U[i+1]) / 2, n = U.length - 1;
+  const a = Array.from({length:n}, (_, i) => valAt(from, mid(i))), z = Array.from({length:n}, (_, i) => valAt(target, mid(i)));
+  const gv = gf ? Array.from({length:n}, (_, i) => valAt(gf, mid(i))) : null;
+  const fin = frame(U, z, z, gv, 1);
+  legendFor(fin);
+  shown = target;
+  if (animate && !reduce.matches && dur){
+    const t0 = performance.now(), ease = t => 1 - (1 - t) ** 3;
+    const tick = now => { const t = Math.min(1, (now - t0) / dur); frame(U, a, z, gv, ease(t)); if (t < 1) anim = requestAnimationFrame(tick); };
+    anim = requestAnimationFrame(tick);
   }
-  const sw = (c, dash) => `<svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${c}" stroke-width="2.5"${dash ? ' stroke-dasharray="4 4"' : ''}/></svg>`;
-  const items = [[sw('var(--red)'), st.y + '-regler']];
-  if (st.cmp) items.push([sw('var(--slate)'), st.cmp + '-regler']);
-  if (st.g) items.push([sw('var(--ghost)'), st.g + '-regler']);
-  if (ref) items.push([sw('var(--slate)', 1), '1998-regler']);
+  rail.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === chapter));
+  const on = rail.querySelector('[aria-current=true]'); if (on) rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.clientWidth / 2;
+  cards.forEach((c, i) => c.classList.toggle('on', i === chapter));
+}
+function legendFor(fin){
+  const v = view, sw = (c, dash) => `<svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${c}" stroke-width="2.5"${dash ? ' stroke-dasharray="4 4"' : ''}/></svg>`;
+  const area = c => `<svg width="14" height="12"><rect width="14" height="12" fill="${c}" fill-opacity=".3"/></svg>`;
+  const items = [[sw('var(--red)'), (v.cmp ? 2030 : v.y) + '-regler']];
+  if (v.g) items.push([sw(v.cmp ? 'var(--slate)' : 'var(--ghost)'), v.g + '-regler']);
+  if (v.ref) items.push([sw('var(--slate)', 1), '1998-regler']);
+  if (v.g && fin.dn) items.push([area('var(--slate)'), 'Lavere end ' + v.g]);
+  if (v.g && fin.up) items.push([area('var(--red)'), 'Højere end ' + v.g]);
   legend.innerHTML = items.map(([s, t]) => `<span>${s}${t}</span>`).join('');
-  rail.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === cur));
-  const on = rail.children[cur]; if (on) rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.clientWidth / 2;
-  cards.forEach((c, i) => c.classList.toggle('on', i === cur));
 }
 
 function pick(){
   const line = innerWidth < 900 ? innerHeight * .72 : innerHeight * .55;
   let best = 0, bd = Infinity;
   cards.forEach((c, i) => { const r = c.querySelector('.card').getBoundingClientRect(); const d = r.top > line ? r.top - line : (r.bottom < line ? line - r.bottom : 0); if (d < bd) { bd = d; best = i; } });
-  if (best !== cur || lastDrawn < 0){ cur = best; lastDrawn = cur; draw(true); }
+  if (best !== chapter){ chapter = best; render(true, 750); }
 }
 let raf = 0;
 addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, {passive:true});
-const ro = new ResizeObserver(() => draw(false)); ro.observe(box);
-pick(); draw(false);
+let lastSize = '';
+const ro = new ResizeObserver(() => { const sz = box.clientWidth + 'x' + box.clientHeight; if (view && sz !== lastSize){ lastSize = sz; render(false); } }); ro.observe(box);
 
-// hover
+// ---------- alle år ----------
+const grid = document.getElementById('grid');
+const chIdx = y => STEPS.findIndex(st => st.y === y && !st.cmp);
+grid.innerHTML = PLAY.map((y, i) => {
+  const prev = i ? PLAY[i-1] : null, d = prev ? diff(prev, y) : [];
+  const txt = !prev ? 'Udgangspunkt: 1994-reformen fuldt indfaset' : d.length ? d.slice(0, 2).map(([l, v]) => `${l}: ${v}`).join(' · ') : 'Kun almindelig regulering af beløbsgrænserne';
+  const c = chIdx(y);
+  return `<div class="tile${c >= 0 ? ' ch' : ''}"><h3>${y}${c >= 0 ? `<button type="button" data-c="${c}">Kapitel ↑</button>` : ''}</h3><svg data-y="${y}" role="img" aria-label="Marginalskat efter løn i ${y}${prev ? ' sammenlignet med ' + prev : ''}"></svg><p>${txt}</p></div>`;
+}).join('');
+grid.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) cards[+b.dataset.c].scrollIntoView({behavior: smooth(), block: 'center'}); });
+function drawTiles(){
+  grid.querySelectorAll('svg').forEach(el => {
+    const y = +el.dataset.y, i = PLAY.indexOf(y), prev = i ? PLAY[i-1] : null;
+    const W = el.clientWidth, H = el.clientHeight, L = 26, R = 4, T = 4, B = 6, w = W - L - R, h = H - T - B;
+    const g = {xs: v => v <= BRK ? L + w * .8 * v / BRK : L + w * .8 + w * .2 * (Math.min(v, XM) - BRK) / (XM - BRK), ys: v => T + h - h * (v * 100) / 70};
+    let o = '';
+    for (const t of [0, 20, 40, 60]) o += `<line x1="${L}" x2="${W - R}" y1="${g.ys(t/100)}" y2="${g.ys(t/100)}" stroke="${t ? 'var(--grid)' : 'var(--ink)'}"/>` + (t ? `<text x="${L - 4}" y="${g.ys(t/100) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${t}</text>` : '');
+    const f = fnOf(y);
+    if (prev){
+      const pf = fnOf(prev), U = [...new Set([...f.b, ...pf.b])].sort((a, b) => a - b);
+      let dn = '', up = '';
+      for (let k = 0; k < U.length - 1; k++){
+        const m = (U[k] + U[k+1]) / 2, a = valAt(pf, m), b = valAt(f, m);
+        if (Math.abs(b - a) < .0005) continue;
+        const r = `M${g.xs(U[k]).toFixed(1)} ${g.ys(a).toFixed(1)}H${g.xs(U[k+1]).toFixed(1)}V${g.ys(b).toFixed(1)}H${g.xs(U[k]).toFixed(1)}Z`;
+        if (b < a) dn += r; else up += r;
+      }
+      o += `<path d="${dn}" fill="var(--slate)" fill-opacity=".22"/><path d="${up}" fill="var(--red)" fill-opacity=".22"/>`;
+      o += `<path d="${stepPath(pf.b, pf.v, g)}" fill="none" stroke="var(--ghost)" stroke-width="1.5"/>`;
+    }
+    o += `<path d="${stepPath(f.b, f.v, g)}" fill="none" stroke="var(--red)" stroke-width="2"/>`;
+    el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    el.innerHTML = o;
+  });
+}
+const gro = new ResizeObserver(drawTiles); gro.observe(grid);
+
+// ---------- hover ----------
 function inv(px){
   const g = geo, a = g.L + g.w * .8;
   if (px <= a) return Math.max(0, (px - g.L) / (g.w * .8) * BRK);
@@ -416,14 +578,16 @@ function inv(px){
 svg.addEventListener('pointermove', e => {
   const r = svg.getBoundingClientRect(), px = e.clientX - r.left, g = geo;
   if (px < g.L || px > g.W - g.R){ tip.style.opacity = 0; return; }
-  const w = inv(px), st = STEPS[cur];
-  const rows = [[st.y, 'var(--red)']]; if (st.cmp) rows.push([st.cmp, 'var(--slate)']); if (st.g) rows.push([st.g, 'var(--ghost)']);
+  const w = inv(px), v = view;
+  const rows = [[v.cmp ? 2030 : v.y, 'var(--red)']]; if (v.g) rows.push([v.g, v.cmp ? 'var(--slate)' : 'var(--ghost)']);
   tip.innerHTML = `<b>Løn ${nf0.format(Math.round(w / 1000) * 1000)} kr.</b>` + rows.map(([y, c]) => `<div><span style="color:${c}">■</span> ${y}: ${pct(mAt(y, w))}</div>`).join('');
   const cross = svg.querySelector('#cross'); cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('opacity', .3);
   tip.style.opacity = 1;
   const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tw) + 'px'; tip.style.top = '6px';
 });
 svg.addEventListener('pointerleave', () => { tip.style.opacity = 0; const c = svg.querySelector('#cross'); if (c) c.setAttribute('opacity', 0); });
+
+pick();
 }
 </script>
 </body>
