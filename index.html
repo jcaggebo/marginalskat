@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marginalskattens historie</title>
+<meta name="claude:search" content="En scrollende fortælling om, hvordan danske skattereformer fra 1998 til 2030 har ændret marginalskatten for en lønmodtager. Når man scroller, skifter en trinfigur over marginalskat efter løn, og et tekstkort forklarer hver reform med nøgletal. Avisagtig datahistorie, scrollytelling, reformtidslinje.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f3);--mute:light-dark(#5b6469,#a7b3b8);--rule:light-dark(#d9e0e3,#2a3a42);--panel:light-dark(#e3ecf0,#18262d);--red:light-dark(#e3120b,#ff5a47);--slate:light-dark(#2b6fa8,#5c9ed6);--ghost:light-dark(#9aa3a8,#5d6b72);--grid:light-dark(#e8edef,#22323a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-top:clamp(20px,3vw,40px);padding-bottom:8px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:4px 10px;margin-bottom:18px}
+h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
+.lede{font-size:17px;max-width:62ch;color:var(--mute);margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 4px 0;border-right:1px solid var(--rule)}
+.figs div+div{padding-left:16px}.figs div:last-child{border-right:0}
+.figs b{display:block;font:600 clamp(26px,4.4vw,40px)/1.05 "Source Serif 4",Georgia,serif}
+.figs span{display:block;font-size:14px;color:var(--mute)}
+.figs i{font-style:normal;color:var(--red);font-weight:600}
+@media(max-width:600px){.figs{grid-template-columns:minmax(0,1fr)}.figs div{border-right:0;border-bottom:1px solid var(--rule);padding:12px 0}.figs div+div{padding-left:0}}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="tab">Personskat 1998–2030</div>
+  <h1>Reformerne har sænket marginalskatten for næsten alle lønmodtagere siden 1998</h1>
+  <p class="lede">Elleve kapitler fra 1994-reformen til personskattereformen i 2026. Scroll ned, og se hvordan hver reform flytter trinene i skatten af den sidst tjente krone for en ugift lønmodtager i en gennemsnitskommune.</p>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<style>
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.steps{order:1;padding-bottom:40vh}
+.viz{order:2;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:16px}
+.rail{display:flex;gap:4px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.rail button{flex:none;font:500 13px Inter,sans-serif;color:var(--mute);background:none;border:0;padding:8px 7px;min-height:36px;border-radius:4px;cursor:pointer}
+.rail button[aria-current=true]{background:var(--red);color:#fff}
+.rail button:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:10px 0 2px;min-height:22px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+.chartbox{position:relative;flex:1;min-height:240px;max-height:560px}
+#chart{display:block;width:100%;height:100%;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--rule);box-shadow:0 2px 10px rgb(0 0 0/.12);padding:6px 9px;font-size:13px;line-height:1.4;border-radius:4px;opacity:0;transition:opacity .15s;white-space:nowrap}
+.step{min-height:85vh;display:flex;align-items:center}
+.card{border-top:2px solid var(--ink);padding-top:14px;opacity:.35;transition:opacity .3s}
+.step.on .card{opacity:1}
+.card .yr{font:600 clamp(40px,6vw,64px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+.card h2{font-size:clamp(22px,2.6vw,28px);margin:8px 0 10px}
+.card p{margin:0 0 12px;max-width:60ch}
+.card .ref{font-size:14px;color:var(--mute)}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;background:var(--panel)}
+.chips div{padding:10px 12px}
+.chips div+div{border-left:1px solid var(--bg)}
+.chips span{display:block;font-size:13px;color:var(--mute)}
+.chips b{display:block;font-size:20px;font-weight:600}
+.chips em{display:block;font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:899px){
+  .story{grid-template-columns:minmax(0,1fr);gap:0}
+  .viz{order:0;top:0;height:auto;z-index:2;background:var(--bg);padding:8px 0 6px;border-bottom:1px solid var(--rule)}
+  .chartbox{flex:none;height:clamp(230px,40vh,380px)}
+  .steps{order:1}
+  .step{min-height:70vh;align-items:flex-start;padding-top:8vh}
+}
+</style>
+<section class="story" id="story">
+  <div class="viz" id="viz">
+    <div class="rail scroll" id="rail" aria-label="Kapitler"></div>
+    <div class="legend" id="legend"></div>
+    <div class="chartbox" id="box">
+      <svg id="chart" role="img" aria-label="Marginalskat efter løn før AM-bidrag for de valgte skatteregler"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+  </div>
+  <div class="steps" id="steps">
+    <article class="step" data-i="0"><div class="card">
+      <div class="yr">1998</div>
+      <h2>1994-reformen er fuldt indfaset</h2>
+      <p>Arbejdsmarkedsbidraget på 8 pct. er nu fuldt indført, og statsskatten er delt i en bundskat på 8 pct., en mellemskat på 6 pct. og en topskat på 15 pct. Det skrå skatteloft på 58 pct. sætter en grænse for, hvor meget kommune- og statsskat der samlet kan tages af den sidste krone.</p>
+      <p>Resultatet er tre tydelige trin: ca. 44½ pct. fra personfradraget, ca. 50 pct. over mellemskattegrænsen og godt 61 pct. over topskattegrænsen.</p>
+      <p class="ref">Skattereformen fra 1993 (Ny kurs mod bedre tider)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="1"><div class="card">
+      <div class="yr">2002</div>
+      <h2>Lavere bundskat, men højere kommuneskat</h2>
+      <p>Pinsepakken sænker bundskatten gradvist fra 8 til 5,5 pct. og hæver mellemskattegrænsen med 8.000 kr. om året. Samtidig stiger den gennemsnitlige kommuneskat til 32,6 pct., så det nederste trin kun falder lidt.</p>
+      <p>Skatteloftet hæves fra 58 til 59 pct. Derfor stiger den højeste marginalskat en smule, mens mellemskatten først rammer ved en højere løn.</p>
+      <p class="ref">Pinsepakken (juni 1998) og stigende kommuneskatter</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="2"><div class="card">
+      <div class="yr">2004</div>
+      <h2>Beskæftigelsesfradraget kommer til</h2>
+      <p>Aftalen fra 2003 indfører et beskæftigelsesfradrag på 2,5 pct. af lønnen og hæver mellemskattegrænsen med 12.000 kr. om året. Forårspakke 1.0 rykker det hele frem, så det er fuldt indfaset allerede i 2004.</p>
+      <p>Fradraget gør, at de første kroner over personfradraget beskattes lidt lavere, og mellemskattetrinnet flytter længere til højre.</p>
+      <p class="ref">Lavere skat på arbejdsindkomst (2003) og Forårspakke 1.0 (2004)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="3"><div class="card">
+      <div class="yr">2009</div>
+      <h2>Mellemskatten flyttes op til topskatten</h2>
+      <p>Lavere skat på arbejde fra 2007 hæver personfradraget og beskæftigelsesfradraget (til 4,25 pct.), og mellemskattegrænsen løftes, så den falder sammen med topskattegrænsen. Mellemskatten rammer nu kun dem, der også betaler topskat.</p>
+      <p>Med kommunalreformen i 2007 forsvinder amtsskatten. I stedet kommer et sundhedsbidrag på 8 pct. til staten, men for lønmodtageren ændrer det næsten intet.</p>
+      <p class="ref">Lavere skat på arbejde (2007) og kommunalreformen</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="4"><div class="card">
+      <div class="yr">2010</div>
+      <h2>Forårspakke 2.0 sænker toppen markant</h2>
+      <p>Mellemskatten afskaffes, topskattegrænsen hæves fra 347.200 til 389.900 kr., og skatteloftet sænkes til 51,5 pct. Den højeste marginalskat falder dermed med knap 7 procentpoint.</p>
+      <p>Bundskatten sænkes også, og den automatiske regulering af beløbsgrænserne sættes på pause.</p>
+      <p class="ref">Forårspakke 2.0 (marts 2009)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="5"><div class="card">
+      <div class="yr">2014</div>
+      <h2>Frosne grænser, så et løft af topskattegrænsen</h2>
+      <p>Genopretningsaftalen udskyder den planlagte forhøjelse af topskattegrænsen til 2014 og fastfryser beløbsgrænserne i 2011–2013. I 2014 hæves grænsen til 449.100 kr.</p>
+      <p>Skattereformen fra 2012 begynder at virke: beskæftigelsesfradraget er på vej op (7,65 pct.), mens sundhedsbidraget trappes ned og bundskatten hæves tilsvarende.</p>
+      <p class="ref">Genopretningsaftalen (juni 2010) og Aftale om skattereform (juni 2012)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="6"><div class="card">
+      <div class="yr">2019</div>
+      <h2>Jobfradraget giver et lille hak</h2>
+      <p>Beskæftigelsesfradraget er nu 10,1 pct. og dækker løn op til omkring 430.000 kr. Aftalen fra 2018 indfører et jobfradrag, der giver et lille hak nedad fra ca. 225.000 kr.</p>
+      <p>Sundhedsbidraget er helt udfaset og erstattet af en højere bundskat. Det ændrer ikke den samlede marginalskat.</p>
+      <p class="ref">Skattereformen 2012 og Aftale om lavere skat på arbejdsindkomst (2018)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="7"><div class="card">
+      <div class="yr">2022</div>
+      <h2>2012-reformen er fuldt indfaset</h2>
+      <p>Beskæftigelsesfradraget når 10,65 pct., og topskattegrænsen er hævet ekstra med reformen fra 2012. Afskaffelsen af medielicensen finansieres blandt andet med et lavere personfradrag.</p>
+      <p>Kurven ligner nu den, mange kender: ca. 39 pct. i bunden, ca. 42 pct. når beskæftigelsesfradraget er brugt op, og knap 56 pct. med topskat.</p>
+      <p class="ref">Skattereformen 2012 og finansieringen af DR-aftalen (2018)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="8"><div class="card">
+      <div class="yr">2025</div>
+      <h2>Første skridt i personskattereformen</h2>
+      <p>Beskæftigelsesfradraget hæves til 12,3 pct. med et højere loft, så marginalskatten falder lidt for lønninger op til ca. 450.000 kr. Reformpakken fra 2022 har også løftet det maksimale fradrag.</p>
+      <p>Den højeste marginalskat er uændret, fordi topskatten stadig er 15 pct.</p>
+      <p class="ref">En ny reformpakke for dansk økonomi (2022) og Reform af personskat (dec. 2023)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="9"><div class="card">
+      <div class="yr">2026</div>
+      <h2>Ny mellemskat, topskat og toptopskat</h2>
+      <p>Den gamle topskat på 15 pct. bliver til en mellemskat på 7,5 pct. En ny topskat på 7,5 pct. rammer først ved godt 800.000 kr. i løn, og en toptopskat på 5 pct. kommer oven i over ca. 2,7 mio. kr.</p>
+      <p>Mellem ca. 665.000 og 807.000 kr. falder marginalskatten fra knap 56 til 49 pct. For de allerhøjeste lønninger stiger den til 60,5 pct. Beskæftigelsesfradraget hæves til 12,75 pct.</p>
+      <p class="ref">Reform af personskat (dec. 2023)</p>
+      <div class="chips"></div>
+    </div></article>
+    <article class="step" data-i="10"><div class="card">
+      <div class="yr">1998 mod 2030</div>
+      <h2>Lavere på næsten alle lønniveauer</h2>
+      <p>Med de fuldt indfasede 2030-regler ligger marginalskatten lavere end i 1998 på stort set hele lønskalaen. Den største forskel er for mellemindkomsterne, hvor mellemskatten fra 1998 og den gamle topskat er væk eller halveret.</p>
+      <p>Undtagelsen er et smalt bånd lige over personfradraget, hvor skatten begynder lidt tidligere i dag. Det er samme sammenligning som i Skatteministeriets figur 5.2.</p>
+      <p class="ref">2030-reglerne er her de fuldt indfasede 2026-regler. Seniorfradraget og fradraget for enlige forsørgere er ikke med.</p>
+      <div class="chips"></div>
+    </div></article>
+  </div>
+</section>
+
+<style>
+.method{background:var(--panel);margin-top:20px}
+.method h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.method p,.method li{max-width:68ch}
+.method ul{padding-left:18px;margin:0}
+.method li{margin-bottom:8px}
+table{border-collapse:collapse;font-size:14px;margin-top:8px;background:var(--bg)}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+thead th{font-weight:600}
+.method a{color:var(--slate)}
+footer{font-size:14px;color:var(--mute)}
+</style>
+<section class="band method"><div class="wrap">
+  <h2>Sådan er figuren beregnet</h2>
+  <div class="cols">
+    <div>
+      <p>Hver kurve er regnet ud i siden ud fra skattereglerne for året. Skatten følger arbejdsmarkedsbidrag, kommune- og amtsskat, sundhedsbidrag, bund-, mellem-, top- og toptopskat, personfradrag, beskæftigelsesfradrag, jobfradrag og det skrå skatteloft. Mellem to knækpunkter stiger skatten lineært, så marginalskatten på hvert trin er skattestigningen delt med lønforskellen.</p>
+      <p>Kronebeløb er omregnet til 2025-niveau med reguleringstallet i personskattelovens § 20. I 2010–2013 var reguleringen suspenderet, og her bruges den underliggende reguleringsprocent. Med den metode rammer 1998- og 2030-kurverne Skatteministeriets figur 5.2 inden for ca. 0,1 procentpoint.</p>
+    </div>
+    <div>
+      <ul>
+        <li>Ugift lønmodtager uden børn og uden andre indkomster eller fradrag.</li>
+        <li>Landsgennemsnitlig kommuneskat ekskl. kirkeskat. Før 2007 inklusive amtsskat.</li>
+        <li>Særlig pensionsopsparing, kirkeskat, grøn check og børneydelser er ikke med.</li>
+        <li>2030 er de fuldt indfasede 2026-regler i 2026-beløb. Seniorfradrag og fradrag for enlige forsørgere er ikke medregnet.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="font-size:22px;margin:28px 0 4px">Skatteregler pr. år</h3>
+  <div class="scroll"><table id="params"></table></div>
+  <h3 style="font-size:22px;margin:28px 0 8px">Kilder</h3>
+  <ul>
+    <li><a href="https://svmn.dk/tal-og-metode/satser/tidsserier/centrale-skattesatser-i-skattelovgivningen-2018-2024">Skatteministeriet: Centrale skattesatser i skattelovgivningen</a> (tidsserier 1994–2024) og tilsvarende tidsserier for beløbsgrænser.</li>
+    <li><a href="https://svmn.dk/tal-og-metode/satser/skattehistorik/reguleringstallet-i-psl-20-en-historisk-oversigt">Skatteministeriet: Reguleringstallet i PSL § 20 – en historisk oversigt</a>.</li>
+    <li><a href="https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat">Skattestyrelsen: Bundskat, mellemskat, topskat og toptopskat</a> (2026-satser).</li>
+    <li>Skatteministeriet: Marginal- og gennemsnitsskatter i Danmark, boks 3A.1 om reformer siden 1994, og figur 5.2.</li>
+    <li>Kommuneskat 1998: Indenrigsministeriet, Det kommunale budget 1999. Kommuneskat 2025: Skatteministeriets svar på SAU spm. 317 (2024-25).</li>
+  </ul>
+</div></section>
+<footer class="band"><div class="wrap">Beregninger i 2025-niveau. Tallene er afrundede og kan afvige en smule fra officielle opgørelser.</div></footer>
+
+<script>
+{
+const XM = 3e6, BRK = 1e6, LVL = 2025;
+const REG = {1999:2.9,2000:3.5,2001:3.5,2002:3.0,2003:3.5,2004:3.2,2005:2.2,2006:2.3,2007:2.7,2008:2.6,2009:3.4,2010:4.0,2011:1.9,2012:3.2,2013:1.6,2014:1.8,2015:1.5,2016:1.4,2017:2.2,2018:2.2,2019:2.2,2020:2.2,2021:2.3,2022:1.2,2023:3.0,2024:3.5,2025:3.9,2026:4.8,2027:2.9};
+const IDX = {1998:100};
+for (let y = 1999; y <= 2027; y++) IDX[y] = IDX[y-1] * (1 + REG[y]/100);
+const base = {am:.08,s:0,m:0,mg:0,tt:0,ttg:0,bf:0,bfmax:0,jf:0,jfg:0,jfmax:0,lf:'top'};
+const RULES = {
+  1998:{lvl:1998,pf:31400,k:.3169,b:.08,m:.06,mg:139000,t:.15,tg:251200,loft:.58},
+  2002:{lvl:2002,pf:34400,k:.326,b:.055,m:.06,mg:191200,t:.15,tg:285200,loft:.59},
+  2004:{lvl:2004,pf:36800,k:.326,b:.055,m:.06,mg:254000,t:.15,tg:304800,loft:.59,bf:.025,bfmax:7000},
+  2009:{lvl:2009,pf:42900,k:.248,s:.08,b:.0504,m:.06,mg:347200,t:.15,tg:347200,loft:.59,bf:.0425,bfmax:13600},
+  2010:{lvl:2010,pf:42900,k:.249,s:.08,b:.0367,t:.15,tg:389900,loft:.515,bf:.0425,bfmax:13600},
+  2014:{lvl:2014,pf:42800,k:.249,s:.05,b:.0683,t:.15,tg:449100,loft:.517,bf:.0765,bfmax:25000},
+  2019:{lvl:2019,pf:46200,k:.249,b:.1213,t:.15,tg:513400,loft:.5205,bf:.101,bfmax:37200,jf:.0375,jfg:191600,jfmax:2100},
+  2022:{lvl:2022,pf:46600,k:.25,b:.1209,t:.15,tg:552500,loft:.5207,bf:.1065,bfmax:43500,jf:.045,jfg:202700,jfmax:2700},
+  2025:{lvl:2025,pf:51600,k:.25068,b:.1201,t:.15,tg:611800,loft:.5207,bf:.123,bfmax:55600,jf:.045,jfg:224500,jfmax:2900},
+  2026:{lvl:2026,pf:54100,k:.25068,b:.1201,m:.075,mg:641200,t:.075,tg:777900,tt:.05,ttg:2592700,loft:.4457,lf:'mellem',bf:.1275,bfmax:63300,jf:.045,jfg:235200,jfmax:3100},
+};
+RULES[2030] = {...RULES[2026]};
+const YEARS = Object.keys(RULES).map(Number);
+
+function conv(y){
+  const p = {...base, ...RULES[y]}, f = IDX[LVL] / IDX[p.lvl];
+  for (const k of ['pf','mg','tg','ttg','bfmax','jfg','jfmax']) p[k] *= f;
+  p.me = p.loft && p.lf === 'mellem' ? Math.max(0, Math.min(p.m, p.loft - p.k - p.s - p.b)) : p.m;
+  p.te = p.loft && p.lf === 'top' ? Math.max(0, Math.min(p.t, p.loft - p.k - p.s - p.b - p.me)) : p.t;
+  return p;
+}
+function tax(w, p){
+  const pi = w * (1 - p.am);
+  const bfd = Math.min(p.bf * w, p.bfmax), jfd = Math.min(p.jf * Math.max(0, w - p.jfg), p.jfmax);
+  const si = pi - bfd - jfd;
+  const basic = Math.max(0, (p.k + p.s) * si + p.b * pi - (p.k + p.s + p.b) * p.pf);
+  return p.am * w + basic + p.me * Math.max(0, pi - p.mg) + p.te * Math.max(0, pi - p.tg) + p.tt * Math.max(0, pi - p.ttg);
+}
+function kinks(p){
+  const c = v => Math.min(XM, v);
+  return {
+    start: c(p.pf * (p.k + p.s + p.b) / ((p.k + p.s) * (1 - p.am - p.bf) + p.b * (1 - p.am))),
+    job0: p.jf ? c(p.jfg) : XM, job1: p.jf ? c(p.jfg + p.jfmax / p.jf) : XM,
+    besk: p.bf ? c(p.bfmax / p.bf) : XM,
+    mellem: p.m ? c(p.mg / (1 - p.am)) : XM, top: p.t ? c(p.tg / (1 - p.am)) : XM, toptop: p.tt ? c(p.ttg / (1 - p.am)) : XM
+  };
+}
+function segs(p){
+  const b = [0, ...Object.values(kinks(p)), XM].sort((x, y) => x - y), out = [];
+  for (let i = 0; i < b.length - 1; i++) if (b[i+1] > b[i]) out.push({x0:b[i], x1:b[i+1], m:(tax(b[i+1], p) - tax(b[i], p)) / (b[i+1] - b[i])});
+  return out;
+}
+const MODEL = {};
+for (const y of YEARS){ const p = conv(y); MODEL[y] = {p, s:segs(p), k:kinks(p)}; }
+const mAt = (y, w) => { const s = MODEL[y].s; return (s.find(g => w >= g.x0 && w < g.x1) || s.at(-1)).m; };
+const mMax = y => Math.max(...MODEL[y].s.map(g => g.m));
+
+const nf1 = new Intl.NumberFormat('da-DK', {minimumFractionDigits:1, maximumFractionDigits:1});
+const nf0 = new Intl.NumberFormat('da-DK', {maximumFractionDigits:0});
+const pct = v => nf1.format(v * 100) + ' %';
+const pp = v => { const d = Math.round(v * 1000) / 10; return d === 0 ? 'uændret' : (d > 0 ? '+' : '−') + nf1.format(Math.abs(d)) + ' point'; };
+
+const STEPS = [
+  {y:1998, notes:[['mellem','Mellemskat'],['top','Topskat']]},
+  {y:2002, g:1998, notes:[['mellem','Mellemskat flyttet op'],['top','Skatteloft 59 %']]},
+  {y:2004, g:2002, notes:[['start','Beskæftigelsesfradrag'],['mellem','Mellemskat flyttet op']]},
+  {y:2009, g:2004, notes:[['top','Mellem- og topskat samme grænse']]},
+  {y:2010, g:2009, notes:[['top','Topskattegrænse op, loft 51,5 %']]},
+  {y:2014, g:2010, notes:[['besk','Maks. fradrag'],['top','Topskattegrænse']]},
+  {y:2019, g:2014, notes:[['job0','Jobfradrag'],['top','Topskattegrænse']]},
+  {y:2022, g:2019, notes:[['besk','Maks. beskæftigelsesfradrag']]},
+  {y:2025, g:2022, notes:[['besk','Fradrag 12,3 %']]},
+  {y:2026, g:2025, notes:[['mellem','Mellemskat 7,5 %'],['top','Topskat 7,5 %'],['toptop','Toptopskat']]},
+  {y:2030, cmp:1998, notes:[]},
+];
+const PTS = [300000, 600000];
+
+// hero figures
+document.getElementById('figs').innerHTML = [
+  ['Marginalskat ved 300.000 kr.', mAt(1998, 3e5), mAt(2030, 3e5)],
+  ['Marginalskat ved 600.000 kr.', mAt(1998, 6e5), mAt(2030, 6e5)],
+  ['Højeste marginalskat', mMax(1998), mMax(2030)]
+].map(([l, a, b]) => `<div><b>${pct(b)}</b><span>${l} med 2030-regler</span><span>1998: ${pct(a)} · <i>${pp(b - a)}</i></span></div>`).join('');
+
+// chips on each card
+const cards = [...document.querySelectorAll('.step')];
+cards.forEach((el, i) => {
+  const st = STEPS[i], prev = st.cmp ?? st.g;
+  const vals = [['300.000 kr.', mAt(st.y, 3e5), prev && mAt(prev, 3e5)], ['600.000 kr.', mAt(st.y, 6e5), prev && mAt(prev, 6e5)], ['Højeste', mMax(st.y), prev && mMax(prev)]];
+  el.querySelector('.chips').innerHTML = vals.map(([l, v, o]) => `<div><span>${l}</span><b>${pct(v)}</b><em>${prev ? pp(v - o) + ' fra ' + prev : 'udgangspunkt'}</em></div>`).join('');
+});
+
+// rail
+const rail = document.getElementById('rail');
+rail.innerHTML = STEPS.map((s, i) => `<button type="button" data-i="${i}">${i === STEPS.length - 1 ? '1998 mod 2030' : s.y}</button>`).join('');
+rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) cards[+b.dataset.i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'}); });
+
+// parameter table
+const ROWS = [
+  ['Personfradrag (kr.)', p => nf0.format(p.pf)],
+  ['Kommuneskat inkl. amt', p => pct(p.k)],
+  ['Sundhedsbidrag', p => pct(p.s)],
+  ['Bundskat', p => pct(p.b)],
+  ['Mellemskat', p => p.m ? pct(p.m) + ' over ' + nf0.format(p.mg) : '–'],
+  ['Topskat', p => pct(p.t) + ' over ' + nf0.format(p.tg)],
+  ['Toptopskat', p => p.tt ? pct(p.tt) + ' over ' + nf0.format(p.ttg) : '–'],
+  ['Skatteloft', p => pct(p.loft)],
+  ['Beskæftigelsesfradrag', p => p.bf ? pct(p.bf) + ', maks. ' + nf0.format(p.bfmax) : '–'],
+  ['Jobfradrag', p => p.jf ? pct(p.jf) + ' over ' + nf0.format(p.jfg) + ', maks. ' + nf0.format(p.jfmax) : '–'],
+];
+document.getElementById('params').innerHTML = '<thead><tr><th>Nominelle kroner</th>' + YEARS.map(y => `<th>${y}</th>`).join('') + '</tr></thead><tbody>' +
+  ROWS.map(([l, f]) => `<tr><td>${l}</td>${YEARS.map(y => `<td>${f({...base, ...RULES[y]})}</td>`).join('')}</tr>`).join('') + '</tbody>';
+
+// chart
+const svg = document.getElementById('chart'), box = document.getElementById('box'), tip = document.getElementById('tip'), legend = document.getElementById('legend');
+const NS = 'http://www.w3.org/2000/svg';
+let cur = 0, lastDrawn = -1, geo = null;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+function layout(){
+  const W = box.clientWidth, H = box.clientHeight;
+  const L = 44, R = 14, T = 12, B = 46, w = W - L - R, h = H - T - B;
+  const xs = v => v <= BRK ? L + w * .8 * v / BRK : L + w * .8 + w * .2 * (Math.min(v, XM) - BRK) / (XM - BRK);
+  const ys = v => T + h - h * (v * 100) / 70;
+  return {W, H, L, R, T, B, w, h, xs, ys};
+}
+const pathOf = (y, g) => MODEL[y].s.map((s, j) => `${j ? 'L' : 'M'}${g.xs(s.x0).toFixed(1)} ${g.ys(s.m).toFixed(1)}L${g.xs(s.x1).toFixed(1)} ${g.ys(s.m).toFixed(1)}`).join('');
+
+function draw(animate){
+  const g = geo = layout(), st = STEPS[cur];
+  const narrow = g.w < 420, step = narrow ? 2e5 : 1e5;
+  let o = '';
+  for (let v = 0; v <= 70; v += 10) o += `<line x1="${g.L}" x2="${g.W - g.R}" y1="${g.ys(v/100)}" y2="${g.ys(v/100)}" stroke="${v ? 'var(--grid)' : 'var(--ink)'}"/><text x="${g.L - 8}" y="${g.ys(v/100) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v} %</text>`;
+  const ticks = []; for (let v = 0; v <= BRK; v += step) ticks.push(v); if (!narrow) ticks.push(2e6); ticks.push(3e6);
+  for (const v of ticks) o += `<text x="${g.xs(v)}" y="${g.T + g.h + 18}" text-anchor="${v === XM ? 'end' : 'middle'}" font-size="12" fill="var(--mute)">${nf0.format(v / 1000)}</text>`;
+  const bx = g.xs(BRK) + g.w * (narrow ? .06 : .03);
+  o += `<path d="M${bx - 6} ${g.T + g.h + 6}l5 -12M${bx} ${g.T + g.h + 6}l5 -12" stroke="var(--ink)" fill="none"/>`;
+  o += `<text x="${g.L + g.w / 2}" y="${g.H - 6}" text-anchor="middle" font-size="12" fill="var(--mute)">Løn før arbejdsmarkedsbidrag, 1.000 kr. (2025-niveau)</text>`;
+  const ref = st.cmp ? null : (cur > 1 ? 1998 : null);
+  if (ref) o += `<path d="${pathOf(ref, g)}" fill="none" stroke="var(--slate)" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>`;
+  if (st.cmp) o += `<path d="${pathOf(st.cmp, g)}" fill="none" stroke="var(--slate)" stroke-width="2.5"/>`;
+  if (st.g) o += `<path d="${pathOf(st.g, g)}" fill="none" stroke="var(--ghost)" stroke-width="2"/>`;
+  o += `<path id="curP" d="${pathOf(st.y, g)}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
+  // notes
+  for (const [k, t] of st.notes){
+    const x = MODEL[st.y].k[k]; if (x >= XM) continue;
+    const px = g.xs(x), py = g.ys(mAt(st.y, x + 1)), est = t.length * 6.6, tx = Math.max(g.L + 2, Math.min(px + 6, g.W - g.R - est));
+    o += `<circle cx="${px}" cy="${py}" r="3.5" fill="var(--red)"/><text x="${tx}" y="${py - 8}" text-anchor="start" font-size="12" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">${t}</text>`;
+  }
+  if (st.cmp){
+    const lx = g.xs(4.2e5);
+    o += `<text x="${lx}" y="${g.ys(mAt(1998, 4.2e5)) - 8}" font-size="12" font-weight="600" fill="var(--slate)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">1998</text>`;
+    o += `<text x="${lx}" y="${g.ys(mAt(2030, 4.2e5)) + 18}" font-size="12" font-weight="600" fill="var(--red)" paint-order="stroke" stroke="var(--bg)" stroke-width="4">2030</text>`;
+  }
+  o += `<line id="cross" y1="${g.T}" y2="${g.T + g.h}" stroke="var(--ink)" stroke-width="1" opacity="0"/>`;
+  svg.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`);
+  svg.innerHTML = o;
+  const p = svg.querySelector('#curP');
+  if (animate && !reduce.matches){
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+    p.getBoundingClientRect();
+    p.style.transition = 'stroke-dashoffset .9s ease-out';
+    p.style.strokeDashoffset = 0;
+  }
+  const sw = (c, dash) => `<svg width="22" height="10"><line x1="0" x2="22" y1="5" y2="5" stroke="${c}" stroke-width="2.5"${dash ? ' stroke-dasharray="4 4"' : ''}/></svg>`;
+  const items = [[sw('var(--red)'), st.y + '-regler']];
+  if (st.cmp) items.push([sw('var(--slate)'), st.cmp + '-regler']);
+  if (st.g) items.push([sw('var(--ghost)'), st.g + '-regler']);
+  if (ref) items.push([sw('var(--slate)', 1), '1998-regler']);
+  legend.innerHTML = items.map(([s, t]) => `<span>${s}${t}</span>`).join('');
+  rail.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-current', i === cur));
+  const on = rail.children[cur]; if (on) rail.scrollLeft = on.offsetLeft - rail.clientWidth / 2 + on.clientWidth / 2;
+  cards.forEach((c, i) => c.classList.toggle('on', i === cur));
+}
+
+function pick(){
+  const line = innerWidth < 900 ? innerHeight * .72 : innerHeight * .55;
+  let best = 0, bd = Infinity;
+  cards.forEach((c, i) => { const r = c.querySelector('.card').getBoundingClientRect(); const d = r.top > line ? r.top - line : (r.bottom < line ? line - r.bottom : 0); if (d < bd) { bd = d; best = i; } });
+  if (best !== cur || lastDrawn < 0){ cur = best; lastDrawn = cur; draw(true); }
+}
+let raf = 0;
+addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; pick(); }); }, {passive:true});
+const ro = new ResizeObserver(() => draw(false)); ro.observe(box);
+pick(); draw(false);
+
+// hover
+function inv(px){
+  const g = geo, a = g.L + g.w * .8;
+  if (px <= a) return Math.max(0, (px - g.L) / (g.w * .8) * BRK);
+  return Math.min(XM, BRK + (px - a) / (g.w * .2) * (XM - BRK));
+}
+svg.addEventListener('pointermove', e => {
+  const r = svg.getBoundingClientRect(), px = e.clientX - r.left, g = geo;
+  if (px < g.L || px > g.W - g.R){ tip.style.opacity = 0; return; }
+  const w = inv(px), st = STEPS[cur];
+  const rows = [[st.y, 'var(--red)']]; if (st.cmp) rows.push([st.cmp, 'var(--slate)']); if (st.g) rows.push([st.g, 'var(--ghost)']);
+  tip.innerHTML = `<b>Løn ${nf0.format(Math.round(w / 1000) * 1000)} kr.</b>` + rows.map(([y, c]) => `<div><span style="color:${c}">■</span> ${y}: ${pct(mAt(y, w))}</div>`).join('');
+  const cross = svg.querySelector('#cross'); cross.setAttribute('x1', px); cross.setAttribute('x2', px); cross.setAttribute('opacity', .3);
+  tip.style.opacity = 1;
+  const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tw) + 'px'; tip.style.top = '6px';
+});
+svg.addEventListener('pointerleave', () => { tip.style.opacity = 0; const c = svg.querySelector('#cross'); if (c) c.setAttribute('opacity', 0); });
+}
+</script>
+</body>
+</html>
