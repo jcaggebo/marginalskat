@@ -6,7 +6,7 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
 ## Indhold
 
-1. **Tidslinjen.** Når man scroller, bevæger man sig gennem de vigtigste reformår fra 1998 til 2029 og til sidst en sammenligning af 1998 og 2030. En fast figur skifter ved hvert år og viser de regler, der gjaldt i året. Grå kurve og farvede felter viser, hvad der ændrede sig siden sidste punkt. Hvert kort viser, hvornår reformen blev aftalt og indfaset, og om figuren viser den fuldt eller delvist indfaset. Årene mellem prikkerne viser, hvilke reformer der stadig indfases.
+1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år har et kort med reformen, hvornår den blev aftalt og indfaset, og et nøgletal for reformens samlede effekt. De øvrige år viser, hvad der indfases, og de konkrete ændringer.
 2. **Reformerne én for én.** Udfoldelig oversigt over 19 reformer og justeringer. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
 3. **År for år.** En lille figur for hvert år 1998–2029 med ændringen fra året før. En knap åbner den reform, der ændrede kurven.
 4. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
@@ -29,7 +29,8 @@ Antagelser:
 - Landsgennemsnitlig kommuneskat ekskl. kirkeskat. For 2026 og frem bruges 25,05 pct. som i Skatteøkonomisk redegørelse 2026.
 - Særlig pensionsopsparing (1 pct.) er med i 1999–2001.
 - Kronebeløb er omregnet til 2027-niveau med reguleringstallet i personskattelovens § 20. For 2010–2013, hvor reguleringen var suspenderet, bruges den underliggende reguleringsprocent.
-- 2027–2030 følger aftalen om skattereform af 12. november 2026. Det er en politisk aftale, som endnu ikke er vedtaget.
+- 2027–2030 følger aftalen om skattereform af 12. november 2026. Det er en politisk aftale, som endnu ikke er vedtaget (status pr. 19. december 2026). Figuren forudsætter aftalen.
+- Grænser for mellem-, top- og toptopskat vises som løn før AM-bidrag, ligesom figurens akse. Tabellen i metodeafsnittet viser dem som personlig indkomst.
 
 Modellen rammer Skatteministeriets laveste og højeste marginalskat for hvert år inden for ca. 0,1 procentpoint. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
 
