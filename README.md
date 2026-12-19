@@ -6,7 +6,7 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
 ## Indhold
 
-1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år har et kort med reformen, hvornår den blev aftalt og indfaset, og et nøgletal for reformens samlede effekt. De øvrige år viser, hvad der indfases, og de konkrete ændringer.
+1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år har et kort med reformen, hvornår den blev aftalt og indfaset, og et nøgletal for reformens samlede effekt. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Prikkerne markerer knæk på kurven, som er nye, har flyttet sig mindst 1,5 pct., eller hvor springet i marginalskatten er ændret mindst 1 point siden året før. Personfradraget markeres kun i 1998.
 2. **Reformerne én for én.** Udfoldelig oversigt over 19 reformer og justeringer. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
 3. **År for år.** En lille figur for hvert år 1998–2029 med ændringen fra året før. En knap åbner den reform, der ændrede kurven.
 4. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
@@ -44,6 +44,8 @@ Modellen rammer Skatteministeriets laveste og højeste marginalskat for hvert å
 - PwC: omtale af aftalen om skattereform af 12. november 2026.
 
 ## Udseende
+
+Figurens prikker glider med, når et knæk flytter sig, og nøgletallene tæller op, når et stort år nås. På telefon kan man trykke på figuren for at se tallene ved en bestemt løn. Alle animationer slås fra, hvis brugeren har valgt reduceret bevægelse.
 
 Farverne følger Skatteministeriets figurer: navy `#14143c`, vinrød `#97082e`, lavendelgrå `#72728a` og boksfarven `#f0eded`. Skriften er Archivo fra Google Fonts (SIL Open Font License).
 
