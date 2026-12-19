@@ -140,7 +140,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
   <div class="tl" id="tl">
     <div class="tlfill" id="tlfill"></div>
     <h2 class="sr">Tidslinjen</h2>
-    <p class="tlnote">Den grå kurve viser altid året før, og den stiplede kurve viser 1998. Prikkerne markerer knæk på kurven, som er nye eller har ændret sig siden året før. Kronebeløb er i 2027-niveau, så en grænse, der står stille i kroner, falder på tidslinjen, fordi lønningerne stiger.</p>
+    <p class="tlnote">Den grå kurve viser altid året før, og den stiplede kurve viser 1998. Prikkerne markerer knæk på kurven, som er nye, er flyttet eller er forsvundet siden året før. Kronebeløb er i 2027-niveau, så en grænse, der står stille i kroner, falder på tidslinjen, fordi lønningerne stiger.</p>
     <article class="step" data-pre="Regler i " data-i="0" data-ref="1994-reformen"><div class="card">
       <div class="yr">1998</div>
       <div class="meta"><b>1994-reformen</b> · aftalt 1993 · fuldt indfaset</div>
@@ -594,6 +594,8 @@ const FIELDS = [
   ['bf','Beskæftigelsesfradrag'],['bfmax','Maks. beskæftigelsesfradrag',1,'bf'],['jf','Jobfradrag'],['jfg','Jobfradrag fra løn',1,'jf'],['jfmax','Maks. jobfradrag',1,'jf'],
   ['pf','Personfradrag',1],['k','Kommuneskat (gns.)'],['sp','Særlig pensionsopsparing']
 ];
+// Beløb, der kun er reguleret og afrundet til 100 kr., tæller ikke som en ændring.
+const TOL = (y, v) => Math.max(200 * IDX[LVL] / IDX[Math.min(y, LVL)], .0005 * Math.abs(v || 0));
 const GRZ = {m:'mg', t:'tg', tt:'ttg', bf:'bfmax', jf:'jfg'};
 function diff(ya, yb){
   const a = MODEL[ya].p, b = MODEL[yb].p, out = [];
@@ -607,7 +609,8 @@ function diff(ya, yb){
     if (isKr){
       if (dep && (!a[dep] || !b[dep])) continue;
       const va = wage ? a[f] / (1 - a.bt) : a[f], vb = wage ? b[f] / (1 - b.bt) : b[f];
-      if (Math.abs(vb / va - 1) >= .015) out.push([l, kr(va) + ' → ' + kr(vb)]);
+      const tl = Number.isFinite(+yb) ? TOL(+yb, vb) : 300;
+      if (Math.abs(vb - va) > tl * (wage ? 1 / (1 - b.bt) : 1)) out.push([l, kr(va) + ' → ' + kr(vb)]);
     } else if (Math.abs(b[f] - a[f]) >= .00005){
       const g = GRZ[f], over = g && f !== 'bf' ? ' over ' + kr(b[g]) : '';
       if (!a[f]) out.push([l, 'indført, ' + rate(b[f]) + (f === 'bf' ? ' (maks. ' + kr(b.bfmax) + ')' : over)]);
@@ -793,29 +796,39 @@ function layout(){
 const stepPath = (b, v, g) => v.map((m, j) => `${j ? 'L' : 'M'}${g.xs(b[j]).toFixed(1)} ${g.ys(m).toFixed(1)}L${g.xs(b[j+1]).toFixed(1)} ${g.ys(m).toFixed(1)}`).join('');
 
 
-// Prikker og navne følger én regel: de markerer knæk på årets kurve, som er nye, har flyttet sig mindst 1,5 pct.,
-// eller hvor springet i marginalskatten er ændret mindst 1 point i forhold til året før. I 1998 vises alle knæk.
-// Personfradraget markeres kun i 1998; dets små flytninger ændrer kun skatten ved meget lave lønninger.
+// Prikker og navne følger én regel: de markerer alle knæk på årets kurve, som er nye, som har flyttet sig synligt
+// (mindst 2.000 kr., ligesom de farvede striber), eller som har flyttet sig, fordi reglerne bag dem er ændret ud over
+// almindelig regulering og afrunding til 100 kr. Også knæk, hvor springet i marginalskatten er ændret mindst 1 point,
+// markeres. Knæk, der er forsvundet, får en hul prik, hvor de lå. I 1998 vises alle knæk.
 const KN = {start:'Personfradrag', job0:'Jobfradrag', job1:'Maks. jobfradrag', besk:'Maks. beskæftigelsesfradrag', mellem:'Mellemskattegrænse', top:'Topskattegrænse', toptop:'Toptopskattegrænse'};
+// de regler, der bestemmer hvert knæks placering
+const KP = {start:[['pf'], []], job0:[['jfg'], []], job1:[['jfg', 'jfmax'], ['jf']], besk:[['bfmax'], ['bf']], mellem:[['mg'], ['bt']], top:[['tg'], ['bt']], toptop:[['ttg'], ['bt']]};
+const GONE = {start:'Personfradrag afskaffet', job0:'Jobfradrag afskaffet', job1:'Jobfradrag afskaffet', besk:'Beskæftigelsesfradrag afskaffet', mellem:'Mellemskat afskaffet', top:'Topskat afskaffet', toptop:'Toptopskat afskaffet'};
 function autoNotes(y, g){
   const ky = MODEL[y].k, kg = g ? MODEL[g].k : null, f = fnOf(y), fg = g ? fnOf(g) : null;
   const jump = (fn, x) => valAt(fn, x + 1) - valAt(fn, x - 1);
   const out = [];
   for (const k of Object.keys(KN)){
-    const x = ky[k]; if (x >= XM || (k === 'start' && kg)) continue;   // personfradraget markeres kun i 1998
-    let on = !kg || kg[k] >= XM;
-    let xo = null;
-    if (!on){ const xg = kg[k], moved = Math.abs(x / xg - 1) >= .015; on = moved || (k !== 'start' && Math.abs(jump(f, x) - jump(fg, xg)) >= .01); if (moved) xo = xg; }
+    const x = ky[k];
+    if (x >= XM){ if (kg && kg[k] < XM) out.push({k, x:kg[k], gone:true}); continue; }
+    let on = !kg || kg[k] >= XM, xo = null;
+    if (!on){
+      const xg = kg[k], pa = MODEL[g].p, pb = MODEL[y].p, [amts, rates] = KP[k];
+      const ruled = amts.some(q => Math.abs(pb[q] - pa[q]) > TOL(y, pb[q])) || rates.some(q => Math.abs(pb[q] - pa[q]) > 1e-9);
+      const moved = Math.abs(x - xg) >= 2000 || (Math.abs(x - xg) >= 1 && ruled);
+      on = moved || (k !== 'start' && Math.abs(jump(f, x) - jump(fg, xg)) >= .01);
+      if (moved) xo = xg;
+    }
     if (on) out.push({k, x, xo});
   }
   out.sort((a, b) => a.x - b.x);
   const res = [];
   for (const o of out){
     const p = res.at(-1);
-    if (p && Math.abs(o.x / p.x - 1) < .005) p.t = p.k === 'mellem' && o.k === 'top' ? 'Mellem- og topskattegrænse' : p.t + ' og ' + KN[o.k].toLowerCase();
-    else res.push({k:o.k, x:o.x, xo:o.xo, t:KN[o.k]});
+    if (p && !p.gone && !o.gone && Math.abs(o.x / p.x - 1) < .005) p.t = p.k === 'mellem' && o.k === 'top' ? 'Mellem- og topskattegrænse' : p.t + ' og ' + KN[o.k].toLowerCase();
+    else res.push({k:o.k, x:o.x, xo:o.xo ?? null, gone:!!o.gone, t:o.gone ? GONE[o.k] : KN[o.k]});
   }
-  return res.map(o => [o.k, o.t, o.xo]);
+  return res.map(o => [o.k, o.t, o.xo, o.gone ? o.x : null]);
 }
 function viewFor(){
   const s = stops[chapter];
@@ -891,7 +904,8 @@ function placeNotes(v, g){
       fixed.push({x0:lx - 2, x1:lx + tw + 2, y0:base - 10, y1:base + 3});
     }
   }
-  const pts = v.notes.map(([k, t, xo]) => {
+  const pts = v.notes.map(([k, t, xo, xgone]) => {
+    if (xgone != null) return v.g ? {t, px:g.xs(xgone), py:g.ys(mAt(v.g, xgone + 1)), gone:true} : null;
     const x = MODEL[v.y].k[k]; if (x >= XM) return null;
     const p = {t, px:g.xs(x), py:g.ys(mAt(v.y, x + 1))};
     if (xo != null && v.g) p.o = {x:g.xs(xo), y:g.ys(mAt(v.g, xo + 1))};
@@ -902,6 +916,7 @@ function placeNotes(v, g){
     marks.push({x0:p.o.x - 4, x1:p.o.x + 4, y0:p.o.y - 4, y1:p.o.y + 4});
   }
   for (const p of pts){
+    if (p.gone){ fade(add('circle', {cx:p.px, cy:p.py, r:3.5, fill:'var(--bg)', stroke:'var(--ghost)', 'stroke-width':1.5})); marks.push({x0:p.px - 4, x1:p.px + 4, y0:p.py - 4, y1:p.py + 4}); continue; }
     const c = add('circle', {cx:p.px, cy:p.py, r:3.5, fill:'var(--red)'});
     if (p.o) glide.push({el:c, x0:p.o.x, y0:p.o.y, x1:p.px, y1:p.py}); else fade(c);
     marks.push({x0:p.px - 4, x1:p.px + 4, y0:p.py - 4, y1:p.py + 4});
