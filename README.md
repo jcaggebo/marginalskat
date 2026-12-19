@@ -6,7 +6,7 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
 ## Indhold
 
-1. **Tidslinjen.** Når man scroller, bevæger man sig gennem de vigtigste reformår fra 1998 til 2029 og til sidst en sammenligning af 1998 og 2030. En fast figur skifter ved hvert år. Grå kurve og farvede felter viser, hvad der ændrede sig siden sidste punkt.
+1. **Tidslinjen.** Når man scroller, bevæger man sig gennem de vigtigste reformår fra 1998 til 2029 og til sidst en sammenligning af 1998 og 2030. En fast figur skifter ved hvert år og viser de regler, der gjaldt i året. Grå kurve og farvede felter viser, hvad der ændrede sig siden sidste punkt. Hvert kort viser, hvornår reformen blev aftalt og indfaset, og om figuren viser den fuldt eller delvist indfaset. Årene mellem prikkerne viser, hvilke reformer der stadig indfases.
 2. **Reformerne én for én.** Udfoldelig oversigt over 19 reformer og justeringer. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
 3. **År for år.** En lille figur for hvert år 1998–2029 med ændringen fra året før. En knap åbner den reform, der ændrede kurven.
 4. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
@@ -26,17 +26,24 @@ Mellem to knækpunkter stiger skatten lineært. Marginalskatten på hvert trin e
 Antagelser:
 
 - Ugift lønmodtager uden børn og uden andre indkomster eller fradrag.
-- Landsgennemsnitlig kommuneskat ekskl. kirkeskat.
+- Landsgennemsnitlig kommuneskat ekskl. kirkeskat. For 2026 og frem bruges 25,05 pct. som i Skatteøkonomisk redegørelse 2026.
 - Særlig pensionsopsparing (1 pct.) er med i 1999–2001.
 - Kronebeløb er omregnet til 2027-niveau med reguleringstallet i personskattelovens § 20. For 2010–2013, hvor reguleringen var suspenderet, bruges den underliggende reguleringsprocent.
 - 2027–2030 følger aftalen om skattereform af 12. november 2026. Det er en politisk aftale, som endnu ikke er vedtaget.
 
-Modellen rammer Skatteministeriets laveste og højeste marginalskat for hvert år inden for ca. 0,1 procentpoint. 1998- og 2030-kurverne svarer til figur 5.2 i *Marginal- og gennemsnitsskatter i Danmark*.
+Modellen rammer Skatteministeriets laveste og højeste marginalskat for hvert år inden for ca. 0,1 procentpoint. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
 
 ## Kilder
 
 - Skatteministeriet: tidsserier for centrale skattesatser og beløbsgrænser.
 - Skatteministeriet: *Reguleringstallet i PSL § 20 – en historisk oversigt*.
-- Skatteministeriet: *Marginal- og gennemsnitsskatter i Danmark*, boks 3A.1 og figur 5.2.
+- Skatteministeriet: *Skatteøkonomisk redegørelse 2026*, kapitel 3 og boks 3A.1.
+- Skatteministeriet: *Marginal- og gennemsnitsskatter i Danmark*, figur 5.2.
 - Skattestyrelsen: satser for bund-, mellem-, top- og toptopskat.
 - PwC: omtale af aftalen om skattereform af 12. november 2026.
+
+## Udseende
+
+Farverne følger Skatteministeriets figurer: navy `#14143c`, vinrød `#97082e`, lavendelgrå `#72728a` og boksfarven `#f0eded`. Skriften er Archivo fra Google Fonts (SIL Open Font License).
+
+Sidst i tidslinjen kan en opdeling af faldet 1998–2030 i syv trin, som i ministeriets figur 3.2, slås til ved at sætte `OPDELING = true` i `index.html`.
