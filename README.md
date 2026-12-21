@@ -8,10 +8,11 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
 1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år (1998, 2002, 2004, 2009, 2010, 2013, 2018, 2022, 2025, 2026 og 2029) har et kort med reformen, hvornår den blev aftalt og indfaset. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Slutkortet viser ændringen 1998–2030 fordelt på lønniveau, med og uden Aftale om skattereform (november 2026).
 
-   Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Almindelig regulering, afrunding, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag hver prik, og skal udvides, når der kommer nye aftaler. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering og afrunding.
+   Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Almindelig regulering, afrunding, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag hver prik, og skal udvides, når der kommer nye aftaler. Farvede felter tegnes kun, når de er brede nok til at kunne ses, og ikke når de kun skyldes afrunding. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering og afrunding.
+
+   Årstallene er links, så man kan sende et link til et bestemt år (`#y2010`). Aftalens navn på et kort åbner reformen i oversigten.
 2. **Reformerne én for én.** Udfoldelig oversigt over 20 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
-3. **År for år.** En lille figur for hvert år 1998–2029 med de to vigtigste ændringer fra året før. Et link åbner den reform, der ændrede kurven.
-4. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
+3. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
 
 ## Sprog
 
