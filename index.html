@@ -113,6 +113,8 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
 @media(max-height:500px),(max-width:359px){.card .fin{font-size:13px}}
 .fin .nej{color:var(--red);font-weight:600}
 .card .finnote{font-size:13px;color:var(--mute)}
+/* et link til et år (#y2010) lander, så året netop er nået: læselinjen (trig i JavaScript) minus scroll-padding og prikkens plads */
+#tl{--line:60svh}.step{scroll-margin-top:calc(var(--line) - 108px)}.ticks li{scroll-margin-top:calc(var(--line) - 89px)}
 .tlnote{font-size:13px;color:var(--mute);margin:0 0 6vh;max-width:46ch}
 @media(max-width:899px) and (min-height:501px){
   .story{grid-template-columns:minmax(0,1fr);gap:0}
@@ -120,6 +122,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
   .now{font-size:17px}
   .chartbox{flex:none;height:clamp(210px,36vh,340px);min-height:0}
   .tl{padding-top:4vh}
+  #tl{--line:72svh}
   .card{min-height:46vh}
   .ticks li{min-height:28vh}
 }
@@ -147,67 +150,67 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
     <div class="tlfill" id="tlfill"></div>
     <h2 class="sr">Tidslinjen</h2>
     <p class="tlnote">Den røde kurve er årets regler, den grå er året før, og den stiplede er 1998. Prikkerne markerer knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Beløb er i 2027-niveau, så en nulreguleret grænse rykker mod venstre, når lønningerne stiger.</p>
-    <article class="step" data-pre="Regler i " data-i="0" data-ref="1994-skattereformen"><div class="card">
+    <article class="step" id="y1998" data-pre="Regler i " data-i="0" data-ref="1994-skattereformen"><div class="card">
       <div class="yr">1998</div>
       <div class="meta"><b>1994-skattereformen (maj 1993)</b> · fuldt indfaset</div>
       <h3>Tre trin og et skatteloft på 58&nbsp;pct.</h3>
       <p>Skatten på løn består af arbejdsmarkedsbidrag, kommuneskat og tre statslige trin: bund-, mellem- og topskat. Over topskattegrænsen er marginalskatten 61,4 pct., når både skatteloftet på 58 pct. og arbejdsmarkedsbidraget på 8 pct. regnes med.</p>
-    </div><ol class="ticks"><li data-y="1999">1999</li><li data-y="2000">2000</li><li data-y="2001">2001</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="1" data-ref="Pinsepakken"><div class="card">
+    </div><ol class="ticks"><li id="y1999" data-y="1999">1999</li><li id="y2000" data-y="2000">2000</li><li id="y2001" data-y="2001">2001</li></ol></article>
+    <article class="step" id="y2002" data-pre="Regler i " data-i="1" data-ref="Pinsepakken"><div class="card">
       <div class="yr">2002</div>
       <div class="meta"><b>Pinsepakken (juni 1998)</b> · fuldt indfaset</div>
       <h3>Bundskatten sænkes, kommuneskatten stiger</h3>
       <p>Siden 1998 er bundskatten sænket fra 8 til 5,5 pct., og mellemskattegrænsen er hævet. Højere kommuneskatter opvejer en del af lettelsen, og skatteloftet er hævet til 59 pct. Den højeste marginalskat er derfor steget med 0,9 procentpoint.</p>
-    </div><ol class="ticks"><li data-y="2003">2003</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="2" data-ref="Lavere skat på arbejdsindkomst og Forårspakke 1.0"><div class="card">
+    </div><ol class="ticks"><li id="y2003" data-y="2003">2003</li></ol></article>
+    <article class="step" id="y2004" data-pre="Regler i " data-i="2" data-ref="Lavere skat på arbejdsindkomst og Forårspakke 1.0"><div class="card">
       <div class="yr">2004</div>
       <div class="meta"><b>Lavere skat på arbejdsindkomst (juni 2003)</b> og <b>Forårspakke 1.0 (marts 2004)</b> · fuldt indfaset</div>
       <h3>Beskæftigelsesfradraget indføres</h3>
       <p>Et beskæftigelsesfradrag på 2,5 pct. af lønnen sænker marginalskatten for lønninger op til ca. 500.000 kr. Samtidig hæves mellemskattegrænsen fra ca. 397.000 til 494.000 kr. i løn.</p>
-    </div><ol class="ticks"><li data-y="2005">2005</li><li data-y="2006">2006</li><li data-y="2007">2007</li><li data-y="2008">2008</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="3" data-ref="Lavere skat på arbejde"><div class="card">
+    </div><ol class="ticks"><li id="y2005" data-y="2005">2005</li><li id="y2006" data-y="2006">2006</li><li id="y2007" data-y="2007">2007</li><li id="y2008" data-y="2008">2008</li></ol></article>
+    <article class="step" id="y2009" data-pre="Regler i " data-i="3" data-ref="Lavere skat på arbejde"><div class="card">
       <div class="yr">2009</div>
       <div class="meta"><b>Lavere skat på arbejde (september 2007)</b> · fuldt indfaset</div>
       <h3>Mellemskattegrænsen sættes op til topskattegrænsen</h3>
       <p>Mellem- og topskatten begynder nu ved samme løn, ca. 593.000 kr. Både personfradraget og beskæftigelsesfradraget er også hævet.</p>
     </div><ol class="ticks"></ol></article>
-    <article class="step" data-pre="Regler i " data-i="4" data-ref="Forårspakke 2.0"><div class="card">
+    <article class="step" id="y2010" data-pre="Regler i " data-i="4" data-ref="Forårspakke 2.0"><div class="card">
       <div class="yr">2010</div>
       <div class="meta"><b>Forårspakke 2.0 (marts 2009)</b> · indfases frem til 2019</div>
       <h3>Mellemskatten afskaffes, og den højeste marginalskat falder</h3>
       <p>Topskattegrænsen hæves også, og skatteloftet sænkes fra 59 til 51,5 pct. Den højeste marginalskat falder med knap 7 procentpoint. Det er det største fald på et enkelt år i hele perioden.</p>
-    </div><ol class="ticks"><li data-y="2011">2011</li><li data-y="2012">2012</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="5" data-ref="Aftale om skattereform (juni 2012)"><div class="card">
+    </div><ol class="ticks"><li id="y2011" data-y="2011">2011</li><li id="y2012" data-y="2012">2012</li></ol></article>
+    <article class="step" id="y2013" data-pre="Regler i " data-i="5" data-ref="Aftale om skattereform (juni 2012)"><div class="card">
       <div class="yr">2013</div>
       <div class="meta"><b>Aftale om skattereform (juni 2012)</b> · indfases frem til 2022</div>
       <h3>Nulregulering, og så et løft</h3>
       <p>Genopretningsaftalen (juni 2010) nulregulerede beløbsgrænserne i 2011–2013, så topskattegrænsen i 2012 var faldet fra ca. 640.000 til 609.000 kr. i løn. I 2013 hæver Aftale om skattereform (juni 2012) den til ca. 647.000 kr. Samtidig hæves beskæftigelsesfradraget fra 4,4 til 6,95 pct.</p>
-    </div><ol class="ticks"><li data-y="2014">2014</li><li data-y="2015">2015</li><li data-y="2016">2016</li><li data-y="2017">2017</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="6" data-ref="Jobfradraget"><div class="card">
+    </div><ol class="ticks"><li id="y2014" data-y="2014">2014</li><li id="y2015" data-y="2015">2015</li><li id="y2016" data-y="2016">2016</li><li id="y2017" data-y="2017">2017</li></ol></article>
+    <article class="step" id="y2018" data-pre="Regler i " data-i="6" data-ref="Jobfradraget"><div class="card">
       <div class="yr">2018</div>
       <div class="meta"><b>Lavere skat på arbejdsindkomst og større fradrag for pensionsindbetalinger (februar 2018)</b> · indfases frem til 2020</div>
       <h3>Jobfradraget indføres</h3>
       <p>Det nye fradrag på 2,5 pct. af lønnen over ca. 242.000 kr. sænker marginalskatten lidt frem til ca. 315.000 kr., hvor fradraget når sit maksimum. Samtidig er beskæftigelsesfradraget hævet til 9,5 pct. som led i Aftale om skattereform (juni 2012).</p>
-    </div><ol class="ticks"><li data-y="2019">2019</li><li data-y="2020">2020</li><li data-y="2021">2021</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="7" data-ref="Aftale om skattereform (juni 2012)"><div class="card">
+    </div><ol class="ticks"><li id="y2019" data-y="2019">2019</li><li id="y2020" data-y="2020">2020</li><li id="y2021" data-y="2021">2021</li></ol></article>
+    <article class="step" id="y2022" data-pre="Regler i " data-i="7" data-ref="Aftale om skattereform (juni 2012)"><div class="card">
       <div class="yr">2022</div>
       <div class="meta"><b>Aftale om skattereform (juni 2012)</b> · fuldt indfaset</div>
       <h3>Beskæftigelsesfradraget når 10,65&nbsp;pct.</h3>
       <p>Satsen er mere end fordoblet siden 2012, og topskattegrænsen svarer nu til ca. 717.000 kr. i løn. Fra personfradraget og op til ca. 488.000 kr. i løn er marginalskatten 38,3–&#8288;39,5&nbsp;pct.</p>
-    </div><ol class="ticks"><li data-y="2023">2023</li><li data-y="2024">2024</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="8" data-ref="Reform af personskat, første trin"><div class="card">
+    </div><ol class="ticks"><li id="y2023" data-y="2023">2023</li><li id="y2024" data-y="2024">2024</li></ol></article>
+    <article class="step" id="y2025" data-pre="Regler i " data-i="8" data-ref="Reform af personskat, første trin"><div class="card">
       <div class="yr">2025</div>
       <div class="meta"><b>Reform af personskat (december 2023)</b> · første trin</div>
       <h3>Beskæftigelsesfradraget hæves til 12,3&nbsp;pct.</h3>
       <p>Loftet over fradraget hæves også, så marginalskatten falder lidt for lønninger op til knap 490.000 kr.</p>
     </div><ol class="ticks"></ol></article>
-    <article class="step" data-pre="Regler i " data-i="9" data-ref="Reform af personskat, andet trin"><div class="card">
+    <article class="step" id="y2026" data-pre="Regler i " data-i="9" data-ref="Reform af personskat, andet trin"><div class="card">
       <div class="yr">2026</div>
       <div class="meta"><b>Reform af personskat (december 2023)</b> · andet trin</div>
       <h3>Topskatten erstattes af tre trin</h3>
       <p>Den tidligere topskat på 15 pct. halveres til en mellemskat på 7,5 pct. En ny topskat på 7,5 pct. begynder ved ca. 870.000 kr. i løn, og en toptopskat på 5 pct. begynder ved ca. 2,9 mio. kr. Den højeste marginalskat stiger dermed fra 55,9 til 60,5 pct.</p>
-    </div><ol class="ticks"><li data-y="2027">2027</li><li data-y="2028">2028</li></ol></article>
-    <article class="step" data-pre="Regler i " data-i="10" data-ref="Aftale om skattereform (november 2026), ikke vedtaget"><div class="card">
+    </div><ol class="ticks"><li id="y2027" data-y="2027">2027</li><li id="y2028" data-y="2028">2028</li></ol></article>
+    <article class="step" id="y2029" data-pre="Regler i " data-i="10" data-ref="Aftale om skattereform (november 2026), ikke vedtaget"><div class="card">
       <div class="yr">2029</div>
       <div class="meta"><b>Aftale om skattereform (november 2026)</b> · <span class="no">ikke vedtaget</span></div>
       <h3>Mellem- og toptopskatten afskaffes</h3>
@@ -245,7 +248,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
 .rf li{margin-bottom:6px;max-width:62ch}
 .nf{font-size:13px;color:var(--mute);white-space:nowrap}
 .rf figure{margin:0}
-.rf .mini{display:block;width:100%;height:150px}
+.rf .mini{display:block;width:100%;height:170px}
 .rf figcaption{font-size:13px;color:var(--mute);margin-top:4px}
 .calc{margin-top:14px;border-top:1px solid var(--rule);padding-top:8px}
 .calc h3{font:600 semi-condensed 14px var(--font);margin:0 0 4px}
@@ -263,7 +266,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
 </style>
 <section class="band reforms" id="reformer"><div class="wrap">
   <h2>Reformerne én for én</h2>
-  <p class="lede">Fold en reform ud for at se de konkrete ændringer og kurven før og efter. Rækkefølgen følger det år, hvor ændringerne begynder at virke. Punkter mærket <span class="nf">ikke i figuren</span> gælder andre grupper eller andre skatter end skat af løn for en ugift uden børn.</p>
+  <p class="lede">Fold en reform ud for at se de konkrete ændringer og kurven før og efter. Rækkefølgen følger det år, hvor ændringerne begynder at virke. Punkter mærket <span class="nf">ikke i figuren</span> gælder andre grupper eller andre skatter end skat af løn for en ugift uden børn. Løn i figurerne er i 1.000 kr. (2027-niveau).</p>
   <div class="rlist">
 
 <details class="rf" id="r-1994"><summary><span class="when">1994–1998</span><span class="nm">1994-skattereformen <span class="dt">(maj 1993)</span></span><span class="ag">Ny kurs mod bedre tider</span></summary><div class="body"><div>
@@ -759,7 +762,6 @@ document.querySelectorAll('#tl .ticks li').forEach(li => {
 const steps = [...document.querySelectorAll('.step')];
 // alle stop på tidslinjen i rækkefølge: store år (kort) og de mellemliggende år
 const stops = [...document.querySelectorAll('#tl .step, #tl .ticks li')].map(el => el.matches('.step') ? {el, big:true, si:steps.indexOf(el)} : {el, big:false, y:+el.dataset.y});
-stops.forEach(s => { const y = s.big ? s.el.querySelector('.yr').textContent : String(s.y); if (/^\d{4}$/.test(y)) s.el.id = 'y' + y; });
 const smooth = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 // parameter table
 const ROWS = [
@@ -786,7 +788,7 @@ let geo = null, view = null, shown = null, anim = 0, chapter = -1;
 
 function layout(){
   const W = box.clientWidth, H = box.clientHeight;
-  const L = 44, R = 14, T = 12, B = 46, w = W - L - R, h = H - T - B;
+  const L = 44, R = 14, T = 28, B = 46, w = W - L - R, h = H - T - B;
   const xs = v => v <= BRK ? L + w * .8 * v / BRK : L + w * .8 + w * .2 * (Math.min(v, XM) - BRK) / (XM - BRK);
   const ys = v => T + h - h * (v * 100) / 70;
   return {W, H, L, R, T, B, w, h, xs, ys};
@@ -874,6 +876,7 @@ function drawStatic(){
   const narrow = g.w < 420, step = narrow ? 2e5 : 1e5;
   let o = '';
   for (let t = 0; t <= 70; t += 10) o += `<line x1="${g.L}" x2="${g.W - g.R}" y1="${g.ys(t/100)}" y2="${g.ys(t/100)}" stroke="${t ? 'var(--grid)' : 'var(--ink)'}"/><text x="${g.L - 8}" y="${g.ys(t/100) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${t} %</text>`;
+  o += `<text x="2" y="12" font-size="12" fill="var(--mute)">Marginalskat</text>`;
   const ticks = []; for (let x = 0; x <= BRK; x += step) ticks.push(x); if (!narrow) ticks.push(2e6); ticks.push(3e6);
   for (const x of ticks) o += `<text x="${g.xs(x)}" y="${g.T + g.h + 18}" text-anchor="middle" font-size="12" fill="var(--mute)">${axLab(x)}</text>`;
   const bx = g.xs(BRK) + g.w * (narrow ? .06 : .03);
@@ -1012,8 +1015,12 @@ function frame(U, a, z, gv, t){
   const g = geo, cur = a.map((x, i) => x + (z[i] - x) * t);
   svg.querySelector('#curP').setAttribute('d', stepPath(U, cur, g));
   let dn = '', up = '';
+  // Et felt tegnes og nævnes i forklaringen, når det er bredere end de to kurvers streger (2,25 px). I år uden en aftale
+  // skal det også være mindst 5.000 kr. bredt, så afrunding af beløbsgrænserne ikke ligner en ændring (2005 og 2006).
+  const minKr = view.cmp || AFTALT[view.y] || typeof view.y !== 'number' ? 2000 : 5000;
   if (gv) cur.forEach((m, i) => {
-    const d = m - gv[i]; if (Math.abs(d) < .001 || U[i+1] - U[i] < 2000) return;
+    const d = m - gv[i]; if (Math.abs(d) < .001 || U[i+1] - U[i] < minKr) return;
+    if (Math.min(g.xs(U[i+1]) - g.xs(U[i]), Math.abs(g.ys(m) - g.ys(gv[i]))) < 2.25) return;
     const r = `M${g.xs(U[i]).toFixed(1)} ${g.ys(gv[i]).toFixed(1)}H${g.xs(U[i+1]).toFixed(1)}V${g.ys(m).toFixed(1)}H${g.xs(U[i]).toFixed(1)}Z`;
     if (d < 0) dn += r; else up += r;
   });
@@ -1095,10 +1102,11 @@ const ro = new ResizeObserver(() => { const sz = box.clientWidth + 'x' + box.cli
 // ---------- små figurer ----------
 function drawSmall(el, y, prev, ax){
   const W = el.clientWidth, H = el.clientHeight; if (!W) return;
-  const L = 26, R = ax ? 10 : 4, T = 4, B = ax ? 22 : 6, w = W - L - R, h = H - T - B;
+  const L = ax ? 40 : 26, R = ax ? 10 : 4, T = ax ? 24 : 4, B = ax ? 22 : 6, w = W - L - R, h = H - T - B;
   const g = {xs: v => v <= BRK ? L + w * .8 * v / BRK : L + w * .8 + w * .2 * (Math.min(v, XM) - BRK) / (XM - BRK), ys: v => T + h - h * (v * 100) / 70};
   let o = '';
-  for (const t of [0, 20, 40, 60]) o += `<line x1="${L}" x2="${W - R}" y1="${g.ys(t/100)}" y2="${g.ys(t/100)}" stroke="${t ? 'var(--grid)' : 'var(--ink)'}"/>` + (t ? `<text x="${L - 4}" y="${g.ys(t/100) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${t}</text>` : '');
+  for (const t of [0, 20, 40, 60]) o += `<line x1="${L}" x2="${W - R}" y1="${g.ys(t/100)}" y2="${g.ys(t/100)}" stroke="${t ? 'var(--grid)' : 'var(--ink)'}"/>` + (t ? `<text x="${L - 4}" y="${g.ys(t/100) + 4}" text-anchor="end" font-size="13" fill="var(--mute)">${t}${ax ? ' %' : ''}</text>` : '');
+  if (ax) o += `<text x="0" y="11" font-size="13" fill="var(--mute)">Marginalskat</text>`;
   if (ax) for (const x of [0, 5e5, 1e6, 3e6]) o += `<text x="${g.xs(x)}" y="${H - 5}" text-anchor="${x ? 'middle' : 'start'}" font-size="13" fill="var(--mute)">${axLab(x)}</text>`;
   const bx = g.xs(BRK) + 4;
   o += `<path d="M${bx - 3} ${T + h + 4}l3 -8M${bx + 1} ${T + h + 4}l3 -8" stroke="var(--ink)" fill="none"/>`;
