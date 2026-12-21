@@ -12,7 +12,13 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
    Årstallene er links, så man kan sende et link til et bestemt år (`#y2010`). Aftalens navn på et kort åbner reformen i oversigten.
 2. **Reformerne én for én.** Udfoldelig oversigt over 20 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
-3. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
+3. **Metode og kilder.** Antagelser, skatteregler for alle år, kilder og et link til regnearket.
+
+## Regneark
+
+`marginalskat.xlsx` er dokumentation og supplement til siden. Det regner kurverne ud med formler fra de samme skatteregler og har også et regelsæt uden Aftale om skattereform (november 2026). På arkene *Figur* og *Over tid* vælger man selv år og lønninger og kopierer figuren til et notat. Arket *Kontrol* sammenligner med ministeriets tal og med siden.
+
+Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser reglerne i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres.
 
 ## Sprog
 

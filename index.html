@@ -54,7 +54,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:30ch}
   <p class="lede">Marginalskatten er skatten af den sidst tjente krone. Faldet siden 1998 skyldes især tre ændringer: Den tidligere mellemskat er afskaffet, topskattegrænsen er hævet, og beskæftigelsesfradraget er indført og forhøjet. Følg ændringerne år for år for en ugift lønmodtager i en gennemsnitskommune.</p>
   <div class="figs" id="figs"></div>
   <p class="fignote" id="fignote"></p>
-  <nav class="nav" aria-label="Sektioner"><a href="#tidslinje">Tidslinjen</a><a href="#reformer">Reformerne én for én</a><a href="#metode">Metode og kilder</a></nav>
+  <nav class="nav" aria-label="Sektioner"><a href="#tidslinje">Tidslinjen</a><a href="#reformer">Reformerne én for én</a><a href="#metode">Metode og kilder</a><a href="#regneark">Regneark</a></nav>
   <p class="hint" id="hint">Rul ned og følg reformerne år for år <span aria-hidden="true">↓</span></p>
 </div></header>
 
@@ -442,6 +442,10 @@ th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:
 thead th{font-weight:600}
 .method a{color:var(--navy)}
 @media(max-width:600px){#params{font-size:13px}#params th:first-child,#params td:first-child{white-space:normal;width:9.5em;min-width:9.5em;hyphens:auto}}
+.ark{background:var(--bg);padding:18px 20px 20px;margin-top:28px;max-width:720px}
+.ark h3{font-size:22px;margin:0 0 6px}.ark p{margin:0 0 14px}
+.method .hent{display:inline-block;background:var(--navy);color:var(--bg);font-weight:600;text-decoration:none;padding:11px 18px;min-height:44px}
+.method .hent:hover{background:var(--red)}.method .hent:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 footer{font-size:14px;color:var(--mute)}
 </style>
 <section class="band method" id="metode"><div class="wrap">
@@ -462,6 +466,11 @@ footer{font-size:14px;color:var(--mute)}
         <li><b>Mulig nulregulering:</b> Regeringsgrundlaget foreslår at fastholde beløbsgrænserne nominelt i to år. Det er ikke besluttet og ikke regnet med. Det ville sænke topskattegrænsen og loftet over beskæftigelsesfradraget i 2027-niveau og give nogle lønmodtagere en højere marginalskat.</li>
       </ul>
     </div>
+  </div>
+  <div class="ark" id="regneark">
+    <h3>Regnearket bag figurerne</h3>
+    <p>Alle skatteregler og beregninger med formler. Vælg selv år, sammenlign med og uden Aftale om skattereform (november 2026), og kopiér figuren til et notat.</p>
+    <a class="hent" href="https://github.com/jcaggebo/marginalskat/raw/main/marginalskat.xlsx">Hent regnearket (Excel)</a>
   </div>
   <h3 style="font-size:22px;margin:28px 0 4px">Skatteregler pr. år</h3>
   <p style="margin:0 0 4px;font-size:14px">Nominelle kroner. Grænserne for mellem-, top- og toptopskat er personlig indkomst efter arbejdsmarkedsbidrag. Beløb for 2028–2030 er i 2027-niveau.</p>
