@@ -6,10 +6,16 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
 ## Indhold
 
-1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år har et kort med reformen, hvornår den blev aftalt og indfaset, og et nøgletal for reformens samlede effekt. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Prikkerne markerer alle knæk på kurven, som er nye, er forsvundet eller har flyttet sig siden året før – både synlige flytninger (mindst 2.000 kr.) og flytninger, der skyldes ændrede regler. Kun bittesmå flytninger, der alene skyldes afrunding af regulerede beløb til 100 kr., markeres ikke. Listerne med årets ændringer bruger samme princip.
-2. **Reformerne én for én.** Udfoldelig oversigt over 19 reformer og justeringer. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
-3. **År for år.** En lille figur for hvert år 1998–2029 med ændringen fra året før. En knap åbner den reform, der ændrede kurven.
+1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år har et kort med reformen, hvornår den blev aftalt og indfaset, og et nøgletal, der sammenligner med forrige kort ved en løn, hvor ændringen slår igennem. Slutkortet viser ændringen 1998–2030 fordelt på lønniveau, med og uden Aftale om skattereform (november 2026). De øvrige år viser, hvad der indfases, og de konkrete ændringer. Prikkerne markerer alle knæk på kurven, som er nye, er forsvundet eller har flyttet sig siden året før – både synlige flytninger (mindst 2.000 kr.) og flytninger, der skyldes ændrede regler. Kun bittesmå flytninger, der alene skyldes afrunding af regulerede beløb til 100 kr., markeres ikke. Listerne med årets ændringer bruger samme princip.
+2. **Reformerne én for én.** Udfoldelig oversigt over 20 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
+3. **År for år.** En lille figur for hvert år 1998–2029 med de to vigtigste ændringer fra året før. Et link åbner den reform, der ændrede kurven.
 4. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
+
+## Sprog
+
+- Aftaler nævnes med ministeriets navn og (måned år), som i Skatteøkonomisk redegørelse 2026, boks 3A.1: "Forårspakke 2.0 (marts 2009)". I figurens overskrift og andre korte steder kan datoen udelades. Det gælder ikke Aftale om skattereform, som altid har dato, fordi der er to: juni 2012 og november 2026.
+- Forskelle i marginalskat er i procentpoint.
+- Skatter og fradrag "indføres" og "afskaffes", og grænser "hæves", "sættes op" eller "nulreguleres".
 
 ## Beregning
 
@@ -28,20 +34,21 @@ Antagelser:
 - Ugift lønmodtager uden børn og uden andre indkomster eller fradrag.
 - Landsgennemsnitlig kommuneskat ekskl. kirkeskat. For 2026 og frem bruges 25,05 pct. som i Skatteøkonomisk redegørelse 2026.
 - Særlig pensionsopsparing (1 pct.) er med i 1999–2001.
-- Kronebeløb er omregnet til 2027-niveau med reguleringstallet i personskattelovens § 20. For 2010–2013, hvor reguleringen var suspenderet, bruges den underliggende reguleringsprocent.
-- 2027–2030 følger aftalen om skattereform af 12. november 2026. Det er en politisk aftale, som endnu ikke er vedtaget (status pr. 19. december 2026). Figuren forudsætter aftalen.
+- Kronebeløb er omregnet til 2027-niveau med reguleringstallet i personskattelovens § 20, som omtrent følger lønudviklingen. Årene sammenlignes altså ved samme relative løn, ikke samme købekraft. For 2010–2013, hvor reguleringen var suspenderet, bruges den underliggende reguleringsprocent.
+- 2027–2030 følger Aftale om skattereform (november 2026). Den er ikke vedtaget (status pr. 21. december 2026). Et lovudkast, der bl.a. afskaffer mellemskatten, er i høring til 11. januar 2027. Figuren forudsætter aftalen.
 - Grænser for mellem-, top- og toptopskat vises som løn før AM-bidrag, ligesom figurens akse. Tabellen i metodeafsnittet viser dem som personlig indkomst.
 
-Modellen rammer Skatteministeriets laveste og højeste marginalskat for hvert år inden for ca. 0,1 procentpoint. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
+Modellen rammer ministeriets laveste og højeste marginalskat for hvert år inden for ca. 0,1 procentpoint. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
 
 ## Kilder
 
-- Skatteministeriet: tidsserier for centrale skattesatser og beløbsgrænser.
-- Skatteministeriet: *Reguleringstallet i PSL § 20 – en historisk oversigt*.
-- Skatteministeriet: *Skatteøkonomisk redegørelse 2026*, kapitel 3 og boks 3A.1.
+- Skatte- og Vækstministeriet: tidsserier for centrale skattesatser og beløbsgrænser.
+- Skatte- og Vækstministeriet: *Reguleringstallet i PSL § 20 – en historisk oversigt*.
+- Skatte- og Vækstministeriet: *Skatteøkonomisk redegørelse 2026*, kapitel 3 og boks 3A.1.
 - Skatteministeriet: *Marginal- og gennemsnitsskatter i Danmark*, figur 5.2.
 - Skattestyrelsen: satser for bund-, mellem-, top- og toptopskat.
-- PwC: omtale af aftalen om skattereform af 12. november 2026.
+- PwC: omtale af Aftale om skattereform (november 2026).
+- Høringsportalen: Lov om ændring af personskatteloven, selskabsskatteloven m.fl. (høringsfrist 11. januar 2027).
 
 ## Udseende
 
