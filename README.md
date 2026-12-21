@@ -6,7 +6,9 @@ Hele siden ligger i `index.html`. Den har ingen afhængigheder ud over Google Fo
 
 ## Indhold
 
-1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år har et kort med reformen, hvornår den blev aftalt og indfaset, og et nøgletal, der sammenligner med forrige kort ved en løn, hvor ændringen slår igennem. Slutkortet viser ændringen 1998–2030 fordelt på lønniveau, med og uden Aftale om skattereform (november 2026). De øvrige år viser, hvad der indfases, og de konkrete ændringer. Prikkerne markerer alle knæk på kurven, som er nye, er forsvundet eller har flyttet sig siden året før – både synlige flytninger (mindst 2.000 kr.) og flytninger, der skyldes ændrede regler. Kun bittesmå flytninger, der alene skyldes afrunding af regulerede beløb til 100 kr., markeres ikke. Listerne med årets ændringer bruger samme princip.
+1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år (1998, 2002, 2004, 2009, 2010, 2013, 2018, 2022, 2025, 2026 og 2029) har et kort med reformen, hvornår den blev aftalt og indfaset. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Slutkortet viser ændringen 1998–2030 fordelt på lønniveau, med og uden Aftale om skattereform (november 2026).
+
+   Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Almindelig regulering, afrunding, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag hver prik, og skal udvides, når der kommer nye aftaler. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering og afrunding.
 2. **Reformerne én for én.** Udfoldelig oversigt over 20 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Hver har de konkrete ændringer, en figur før og efter og en beregnet liste over ændrede satser og grænser.
 3. **År for år.** En lille figur for hvert år 1998–2029 med de to vigtigste ændringer fra året før. Et link åbner den reform, der ændrede kurven.
 4. **Metode og kilder.** Antagelser, skatteregler for alle år og kilder.
@@ -48,11 +50,12 @@ Modellen rammer ministeriets laveste og højeste marginalskat for hvert år inde
 - Skatteministeriet: *Marginal- og gennemsnitsskatter i Danmark*, figur 5.2.
 - Skattestyrelsen: satser for bund-, mellem-, top- og toptopskat.
 - PwC: omtale af Aftale om skattereform (november 2026).
+- Aftaletekst: Kompensation af borgere for stigende energipriser (juni 2022), og lovforslag L 52 (2000-01) om uændret personfradrag i 2001.
 - Høringsportalen: Lov om ændring af personskatteloven, selskabsskatteloven m.fl. (høringsfrist 11. januar 2027).
 
 ## Udseende
 
-Figurens prikker glider med, når et knæk flytter sig, og nøgletallene tæller op, når et stort år nås. På telefon kan man trykke på figuren for at se tallene ved en bestemt løn. Alle animationer slås fra, hvis brugeren har valgt reduceret bevægelse.
+Figurens prikker glider med, når et knæk flytter sig, og årstallet over figuren tæller til det nye år. På telefon kan man trykke på figuren for at se tallene ved en bestemt løn. Alle animationer slås fra, hvis brugeren har valgt reduceret bevægelse.
 
 Farverne følger Skatteministeriets figurer: navy `#14143c`, vinrød `#97082e`, lavendelgrå `#72728a` og boksfarven `#f0eded`. Skriften er Archivo fra Google Fonts (SIL Open Font License).
 
