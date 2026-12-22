@@ -277,7 +277,7 @@ def build(path,vals=None):
         w.write(42+j,0,nm,TB if j==0 else T); w.write(42+j,4,t,F(font_color=GREY,indent=1,**LB))
     w.freeze_panes(5,1)
     # ---------------- Aftaler ----------------
-    w=ws['Aftaler']; w.write(0,0,'Aftaler og ændringer i personskatten',H1); w.write(1,0,'Samme oversigt som på hjemmesiden, ordnet efter det år, ændringerne begynder at virke. Navnene følger Skatteøkonomisk redegørelse 2026, boks 3A.1.',SUB)
+    w=ws['Aftaler']; w.write(0,0,'Aftaler og ændringer i personskatten',H1); w.write(1,0,'Samme oversigt som på hjemmesiden, ordnet efter det år, ændringerne begynder at virke. Til sidst står fire aftaler, der ikke ændrer figuren. Navnene følger Skatteøkonomisk redegørelse 2026, boks 3A.1.',SUB)
     for c,(h,wd) in enumerate([('Virker i',12),('Aftale eller ændring',44),('Bemærkning',22),('Kort fortalt',48),('Konkrete ændringer',110)]): w.write(3,c,h,HDL); w.set_column(c,c,wd)
     for i,x in enumerate(D['rf']):
         li='\n'.join('• '+l['t']+(' (påvirker ikke figurerne)' if l['nf'] else '') for l in x['li'])

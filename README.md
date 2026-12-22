@@ -4,6 +4,12 @@ En side, der viser, hvordan skattereformerne siden 1998 har ændret marginalskat
 
 Hele siden ligger i `index.html`, også skriften. Den henter intet udefra og kan åbnes direkte i en browser. Lavet af Jens Christian Bendixen Aggebo. Siden er ikke udgivet eller godkendt af Skatte- og Vækstministeriet.
 
+## Offentlig adresse
+
+Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert push til `main` opdaterer den inden for få minutter.
+
+`ikon.png` er ikonet i browserens fane og på hjemmeskærmen. `delebillede.png` (1200 × 630) vises, når linket deles. Det viser 1998 og 2026, så det ikke afhænger af Aftale om skattereform (november 2026).
+
 ## Indhold
 
 1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år (1998, 2002, 2004, 2009, 2010, 2013, 2018, 2022, 2025, 2026 og 2029) har et kort med reformen, hvornår den blev aftalt og indfaset. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Slutkortet viser ændringen siden 1998 fordelt på lønniveau, med Aftale om skattereform (november 2026) og med gældende regler.
@@ -11,7 +17,7 @@ Hele siden ligger i `index.html`, også skriften. Den henter intet udefra og kan
    Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Almindelig regulering, afrunding, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag det meste af ændringen, og skal udvides, når der kommer nye aftaler. Hvad der ellers sker i et lille år, står i `EVENTS` og `HEAD`. Farvede felter tegnes kun, når de er brede nok til at kunne ses, og ikke når de kun skyldes afrunding. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering og afrunding. Kommuneskatten vises, når den ændrer sig mindst 0,05 procentpoint.
 
    Årstallene er links, så man kan sende et link til et bestemt år (`#y2010`). Aftalens navn på et kort åbner reformen i oversigten, og hver reform har links tilbage til tidslinjen.
-2. **Reformerne én for én.** Udfoldelig oversigt over 21 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Alle har de konkrete ændringer, og de største har også en figur før og efter og en beregnet liste over ændrede satser og grænser. Teksten bruger aftalernes prisniveau og personlig indkomst, mens figurer og lister bruger 2027-niveau og løn.
+2. **Reformerne én for én.** Udfoldelig oversigt over 17 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Til sidst er fire aftaler, der ikke ændrer figuren, samlet i ét punkt. Alle har de konkrete ændringer, og de største har også en figur før og efter og en beregnet liste over ændrede satser og grænser. Teksten bruger aftalernes prisniveau og personlig indkomst, mens figurer og lister bruger 2027-niveau og løn.
 3. **Metode og kilder.** Antagelser, skatteregler for alle år, kilder og et link til regnearket.
 
 ## Regneark
@@ -21,6 +27,8 @@ Hele siden ligger i `index.html`, også skriften. Den henter intet udefra og kan
 Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser regler, reformtekster og statusdato i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres.
 
 ## Før hvert push
+
+Et push udgiver også siden på den offentlige adresse.
 
 1. Kør `python3 byg_regneark.py`. Den skal skrive "Kontrol: Alt OK".
 2. Tjek statusdatoen. Kommandoen skal give én linje; er der to, er en dato glemt:
@@ -57,7 +65,7 @@ Antagelser:
 - Særlig pensionsopsparing (1 pct.) er med i 1999–2001.
 - Kronebeløb er omregnet til 2027-niveau med reguleringstallet i personskattelovens § 20, som omtrent følger lønudviklingen. Årene sammenlignes altså ved samme relative løn, ikke samme købekraft. For 2010–2013, hvor reguleringen var suspenderet, bruges den underliggende reguleringsprocent.
 - 2027–2030 følger Aftale om skattereform (november 2026). Den er ikke vedtaget (status pr. 22. december 2026). Et lovudkast, der bl.a. afskaffer mellemskatten, er i høring til 11. januar 2027. Toptopskatten skal afskaffes i et senere lovforslag. Figuren forudsætter aftalen.
-- Grænser for mellem-, top- og toptopskat vises som løn før AM-bidrag, ligesom figurens akse. Tabellen i metodeafsnittet viser dem som personlig indkomst.
+- Grænser for mellem-, top- og toptopskat vises som løn før arbejdsmarkedsbidrag, ligesom figurens akse. Tabellen i metodeafsnittet viser dem som personlig indkomst.
 
 Modellen rammer ministeriets laveste og højeste marginalskat for hvert år 1998–2026 inden for 0,1 procentpoint. Ministeriets laveste er uden jobfradrag. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
 
@@ -82,4 +90,8 @@ Farverne følger Skatteministeriets figurer: navy `#14143c`, vinrød `#97082e`, 
 
 For skærmlæsere har hvert år en skjult sætning med alle trin på kurven.
 
-Sidst i tidslinjen kan en opdeling af faldet 1998–2030 i syv trin, som i ministeriets figur 3.2, slås til ved at sætte `OPDELING = true` i `index.html`.
+Ved udskrift, og når siden gemmes som PDF, vises slutfiguren én gang, tidslinjen som tekst og alle reformer foldet ud med deres figur. Tabellen med skatteregler pr. år er udeladt, fordi den er for bred til papir. Den står i regnearket.
+
+Kører JavaScript ikke, eller fejler scriptet, før figuren er tegnet, vises en besked øverst i stedet for tomme felter.
+
+En opdeling af faldet 1998–2030 i syv trin, som i ministeriets figur 3.2, er prøvet og fravalgt. Koden ligger i git-historikken til og med commit `c5fffa6` (søg efter `OPDELING`).
