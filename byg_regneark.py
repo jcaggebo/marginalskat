@@ -245,105 +245,120 @@ def build(path,vals=None):
     note(sh,R0+N+1,STJ+' Marginalskat på trin, der ikke bruges, er grå og lig med den højeste.',11,1096)
 
     # ---------------- Figurdata: tallene bag figurerne ----------------
-    # Kurverne er punkter for hver 2.500 kr. op til 1 mio. kr. og hver 25.000 kr. derover, så aksen er trykket sammen som på hjemmesiden
-    sh='Figurdata'; w=ws[sh]; G0=24; GITTER=[2.5*i for i in range(401)]+[1000+25*i for i in range(1,101)]; GN=G0+len(GITTER)-1; g1,gN=G0+1,GN+1
-    SP={n:i for i,n in enumerate('x tekst k1 k2 k3 mindste fald stigning n1o n1u n2o n2u n3o n3u p1o p1u p2o p2u brud akse akse1 _ a98 a30 fmindste ffald fstigning fn98 fn30 fakse _ aar l400 l650 top slut4 slut6 sluttop aarakse _ plads12 stoed1 stoed2 pris _ nr plads over afstand sidste traek _ d3'.split())}      # kolonnerne
-    B=lambda n: cn(SP[n]); omr=lambda n: f'${B(n)}${g1}:${B(n)}${gN}'
-    tabel(sh,'Tallene bag figurerne','Her er intet, du behøver at rette. Kurverne beregnes for hver 2.500 kr. i løn op til 1 mio. kr. og for hver 25.000 kr. derover. #I/T betyder, at der ikke skal tegnes noget i punktet.',12,10)
-    w.freeze_panes(1,1); w.set_column_pixels(0,0,210); w.set_column_pixels(1,len(SP)+3,92); rk(sh,{3:14})
+    # Hvert knæk har to punkter ved samme løn, ét før og ét efter, så kurverne springer lodret. Excel tegner kun to punkter på samme sted,
+    # når aksen er en datoakse, så aksen regnes i "dage": 1 dag er 1.000 kr. op til 1 mio. kr. og derefter 10.000 kr. Aksen er dermed trykket sammen som på hjemmesiden
+    sh='Figurdata'; w=ws[sh]; G0=24; g1=G0+1
+    SP={n:i for i,n in enumerate('x sted k1 k2 k3 mindste fald stigning n1o n1u n2o n2u n3o n3u p1o p1u p2o p2u brud kilde _ fx fsted a98 a30 fmindste ffald fstigning fn98 fn30 fbrud fkilde _ aar o1 o2 o3 otop l400 l650 top slut4 slut6 sluttop _ hx hk1 hk2 hk3 hd3 _ plads12 stoed1 stoed2 pris _ nr plads over afstand sidste traek'.split())}      # kolonnerne
+    HX=[2.5*i for i in range(401)]; B=lambda n: cn(SP[n]); omr=lambda n,antal=len(HX): f'${B(n)}${g1}:${B(n)}${G0+antal}'
+    tabel(sh,'Tallene bag figurerne','Her er intet, du behøver at rette. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Over 1 mio. kr. er aksen trykket sammen. #I/T betyder, at der ikke skal tegnes noget i punktet.',12,10)
+    w.freeze_panes(1,1); w.set_column_pixels(0,0,210); w.set_column_pixels(1,len(SP)+8,92); rk(sh,{3:14})
     F_KURVE,F_NIV,F_NAVN,F_TITEL,F_LOEN=['Figur!$B$8','Figur!$E$8','Figur!$H$8'],'Figur!$K$8',['Figur!$B$9','Figur!$E$9','Figur!$H$9'],'Figur!$D$11','Figur!$I$15'
-    B_REGEL=['Beregn!$E$8','Beregn!$H$8','Beregn!$K$8']; O_LOEN=["$B$8","$E$8","$H$8"]
+    B_REGEL=['Beregn!$E$8','Beregn!$H$8','Beregn!$K$8']; O_LOEN=["$B$8","$E$8","$H$8"]; T0=12        # T0: første år på arket Over tid
     DL=F(font_size=9,font_color=MUTE); DN=lambda nf='General': F(font_size=9,num_format=nf,align='right'); DH=F(font_size=9,bold=True,align='right',valign='bottom',text_wrap=True,**LN); DHL=F(font_size=9,bold=True,valign='bottom',**LN)
     for c,h in enumerate(['Trinene på kurverne','Række i Regler','Faktor']+[f'Trin {n}' for n in range(1,9)]): w.write(4,c,h,DH if c else DHL)
-    for k in range(5):                                             # tre valgte kurver, 1998 og 2030
-        r=5+2*k; e=r+1; valgt=k<3; navn=f'{F_NAVN[k]}' if valgt else f'"{(1998,2030)[k-3]}"'
-        f(sh,r,0,f'="Løn fra, "&{navn}',DL); f(sh,r+1,0,f'="Marginalskat, "&{navn}',DL)
+    for k in range(5):                                             # tre valgte kurver, 1998 og 2030: først lønnen, hvor hvert trin begynder, så marginalskatten
+        r=5+k; e=r+1; valgt=k<3; navn=f'{F_NAVN[k]}' if valgt else f'"{(1998,2030)[k-3]}"'
+        f(sh,r,0,f'="Løn fra, "&{navn}',DL); f(sh,r+5,0,f'="Marginalskat, "&{navn}',DL)
         f(sh,r,1,f'=IF({F_KURVE[k]}="Ingen",0,{MATCH(F_KURVE[k])})' if valgt else f'={MATCH((1998,2030)[k-3])}',DN())
         f(sh,r,2,f'=INDEX(Regler!$D${Y1}:$D${YN},{MATCH(F_NIV)})/INDEX(Regler!$D${Y1}:$D${YN},{MATCH(2027)})' if valgt else '=1',DN('0.0000'))
         for n in range(1,9):
-            f(sh,r,2+n,f'=IF($B{e}=0,NA(),'+('0' if n==1 else f'INDEX({K}$I${Y1}:$O${YN},$B{e},{n-1})*$C{e}')+')',DN('#,##0')); f(sh,r+1,2+n,f'=IF($B{e}=0,NA(),INDEX({K}$P${Y1}:$W${YN},$B{e},{n}))',DN(P1))
-    fra=lambda k: f'{FD}$D${6+2*k}:$K${6+2*k}'; sats=lambda k: f'{FD}$D${7+2*k}:$K${7+2*k}'; opslag=lambda k,x: f'LOOKUP({x},{fra(k)},{sats(k)})'
+            if n==1: w.write(r,3,0,DN('#,##0'))
+            else: f(sh,r,2+n,f'=IF($B{e}=0,{XM},INDEX({K}$I${Y1}:$O${YN},$B{e},{n-1})*$C{e})',DN('#,##0'))
+            f(sh,r+5,2+n,f'=IF($B{e}=0,NA(),INDEX({K}$P${Y1}:$W${YN},$B{e},{n}))',DN(P1))
+    TR=lambda k: f'{FD}$B${6+k}'; fra=lambda k: f'{FD}$D${6+k}:$K${6+k}'; sats=lambda k: f'{FD}$D${11+k}:$K${11+k}'; opslag=lambda k,x: f'LOOKUP({x},{fra(k)},{sats(k)})'; her_=lambda t: t.replace(FD,'')
     w.write(16,0,'Beregn: rækker i arket Regler',DL)
     for j in range(3): f(sh,16,1+j,f'={MATCH(B_REGEL[j])}',DN())
     w.write(17,0,'Navn på kurve 1 og 2 står ved (1.000 kr.)',DL)
     for k in range(3): f(sh,17,2+k,f'=8.2*LEN({F_NAVN[k]})+5',DN('0.0'))                                            # navnenes halve bredde i 1.000 kr.
     w.write(18,0,'Navn på kurve 3 står ved (1.000 kr.)',DL)
-    w.write(19,0,'Prikkerne står ved (1.000 kr.)',DL); f(sh,19,1,f'=IF(N({F_LOEN})=0,-1,INDEX({omr("x")},MATCH({F_LOEN}/1000,{omr("x")},1)))',DN('#,##0.0'))
-    for k in range(2): f(sh,19,2+k,f'=IF($B${6+2*k}=0,NA(),{opslag(k,F_LOEN)})',DN(P1))
+    w.write(19,0,'Prikkerne står ved (1.000 kr.)',DL); f(sh,19,1,f'=IF(N({F_LOEN})=0,-1,{F_LOEN}/1000)',DN('#,##0.0'))
+    for k in range(2): f(sh,19,2+k,f'=IF({her_(TR(k))}=0,NA(),{opslag(k,F_LOEN)})',DN(P1))
     w.write(20,0,'Titel på den vandrette akse',DL); f(sh,20,1,f'="Løn før arbejdsmarkedsbidrag, 1.000 kr. ("&{F_NIV}&"-niveau)"',DL)
-    hoved=dict(x='Løn, 1.000 kr.',tekst='Tekst på aksen',k1='Kurve 1',k2='Kurve 2',k3='Kurve 3',mindste='Mindste af 1 og 2',fald='Fald',stigning='Stigning',n1o='Navn 1 over',n1u='Navn 1 under',n2o='Navn 2 over',n2u='Navn 2 under',n3o='Navn 3 over',n3u='Navn 3 under',p1o='Prik 1 over',p1u='Prik 1 under',p2o='Prik 2 over',p2u='Prik 2 under',
-      brud='//',akse='Hele aksen',akse1='Til 1 mio. kr.',a98='1998',a30='2030',fmindste='Mindste',ffald='Fald',fstigning='Stigning',fn98='Navn 1998',fn30='Navn 2030',fakse='Aksen',aar='År',l400='400.000 kr.',l650='650.000 kr.',top='Højeste',slut4='2030',slut6='2030',sluttop='2030',aarakse='Årstal på aksen',plads12='Mulig plads, 1.000 kr.',stoed1='Navn 1 rammer en streg',stoed2='Navn 2 rammer en streg',pris='Pris',nr='Nr.',plads='Mulig plads, 1.000 kr.',over='Over kurven',afstand='Afstand til resten',sidste='Nr., hvis bedst',traek='Bedste i træk',d3='Kurve 3 til nærmeste')
-    for n,t in (('k1','Figur: kurver'),('mindste','Felter mellem kurve 1 og 2'),('n1o','Kurvernes navne'),('p1o','Prikker ved den valgte løn'),('brud','Akse'),('a98','Forsidens figur'),('aar','Forsidens nøgletal og årstal på arket Over tid'),('plads12','Plads til navnene på kurve 1 og 2'),('nr','Plads til navnet på kurve 3')): w.write(22,SP[n],t,GR)
+    hoved=dict(x='Løn, kr.',sted='Sted på aksen',k1='Kurve 1',k2='Kurve 2',k3='Kurve 3',mindste='Mindste af 1 og 2',fald='Fald',stigning='Stigning',n1o='Navn 1 over',n1u='Navn 1 under',n2o='Navn 2 over',n2u='Navn 2 under',n3o='Navn 3 over',n3u='Navn 3 under',p1o='Prik 1 over',p1u='Prik 1 under',p2o='Prik 2 over',p2u='Prik 2 under',
+      brud='//',kilde='Usorteret løn',fx='Løn, kr.',fsted='Sted på aksen',a98='1998',a30='2030',fmindste='Mindste',ffald='Fald',fstigning='Stigning',fn98='Navn 1998',fn30='Navn 2030',fbrud='//',fkilde='Usorteret løn',aar='År',o1='Løn 1',o2='Løn 2',o3='Løn 3',otop='Højeste',l400='400.000 kr.',l650='650.000 kr.',top='Højeste',slut4='2030',slut6='2030',sluttop='2030',
+      hx='Løn, 1.000 kr.',hk1='Kurve 1',hk2='Kurve 2',hk3='Kurve 3',hd3='Kurve 3 til nærmeste',plads12='Mulig plads, 1.000 kr.',stoed1='Navn 1 rammer en streg',stoed2='Navn 2 rammer en streg',pris='Pris',nr='Nr.',plads='Mulig plads, 1.000 kr.',over='Over kurven',afstand='Afstand til resten',sidste='Nr., hvis bedst',traek='Bedste i træk')
+    for n,t in (('k1','Figur: kurver'),('mindste','Felter mellem kurve 1 og 2'),('n1o','Kurvernes navne'),('p1o','Prikker ved den valgte løn'),('brud','Akse'),('fx','Forsidens figur'),('aar','Over tid og forsidens nøgletal: to punkter pr. år'),('hx','Hjælp til at finde plads til navnene'),('plads12','Plads til navnene på kurve 1 og 2'),('nr','Plads til navnet på kurve 3')): w.write(22,SP[n],t,GR)
     w.set_row_pixels(23,30)
     for n,h in hoved.items(): w.write(23,SP[n],h,DH if SP[n] else DHL)
-    p1=DN(P1); AKSE={0:'0',200:'200',400:'400',600:'600',800:'800',1000:'1.000',2000:'2 mio.',3000:'3 mio.'}
-    for i,x in enumerate(GITTER):
-        r=G0+i; e=r+1; K1,K2,K3=(f'{B(n)}{e}' for n in ('k1','k2','k3')); g=lambda n,formel,fm=p1: f(sh,r,SP[n],'='+formel,fm)
-        w.write(r,0,x,F(font_size=9,num_format='#,##0.0',align='left')); w.write_string(r,1,AKSE.get(x,f'{x:,.1f}'.replace(',','.')[::-1].replace('.',',',1)[::-1].removesuffix(',0')),F(font_size=9,font_color=MUTE,align='right'))
-        for k in range(3): g(('k1','k2','k3')[k],opslag(k,f'$A{e}*1000').replace(FD,''))
-        g('mindste',f'IF(ISNA({K2}),0,MIN({K1},{K2}))'); g('fald',f'IF(ISNA({K2}),0,MAX({K2}-{K1},0))'); g('stigning',f'IF(ISNA({K2}),0,MAX({K1}-{K2},0))')
-        her=lambda n,x_: f'IF($A{e}=$B${n},{x_},NA())'
-        if 160<=x<=950 and x%10==0: g('n1o',her(18,f'IF(ISNA({K2}),NA(),IF({K1}>{K2},{K1},NA()))')); g('n1u',her(18,f'IF(ISNA({K2}),{K1},IF({K1}<={K2},{K1},NA()))')); g('n2o',her(18,f'IF(ISNA({K2}),NA(),IF({K1}<={K2},{K2},NA()))')); g('n2u',her(18,f'IF(ISNA({K2}),NA(),IF({K1}>{K2},{K2},NA()))'))
-        if x<=1000: g('d3',f'IF($B$10=0,0,MIN(ABS({K3}-{K1}),IF($B$8=0,1,ABS({K3}-{K2}))))')      # afstand fra kurve 3 til den nærmeste af de to andre
-        if 200<=x<=900 and (x-200)%12.5==0: g('n3o',her(19,f'IF($F$19,{K3},NA())')); g('n3u',her(19,f'IF($F$19,NA(),{K3})'))
-        g('p1o',her(20,'IF(ISNA($D$20),$C$20,IF($C$20>$D$20,$C$20,NA()))')); g('p1u',her(20,'IF(ISNA($D$20),NA(),IF($C$20<=$D$20,$C$20,NA()))')); g('p2o',her(20,'IF(ISNA($D$20),NA(),IF($C$20<=$D$20,$D$20,NA()))')); g('p2u',her(20,'IF(ISNA($D$20),NA(),IF($C$20>$D$20,$D$20,NA()))'))
-        if x==1400: w.write(r,SP['brud'],0,p1)                     # her står //, som viser, at aksen er trykket sammen
-        for n,vis in (('akse',x in AKSE),('akse1',x<=1000 and x%100==0),('fakse',x in AKSE and x!=2000)):       # her står tallene på aksen
-            if vis: w.write(r,SP[n],0,p1)
-        g('a98',opslag(3,f'$A{e}*1000').replace(FD,'')); g('a30',opslag(4,f'$A{e}*1000').replace(FD,'')); U,V=f'{B("a98")}{e}',f'{B("a30")}{e}'
-        g('fmindste',f'MIN({U},{V})'); g('ffald',f'MAX({U}-{V},0)'); g('fstigning',f'MAX({V}-{U},0)')
-        if x==450: g('fn98',U); g('fn30',V)
-    w.conditional_format(5,2,GN,SP['p2u'],{'type':'formula','criteria':'=ISNA(C6)','format':wb.add_format({'font_color':'#E3E1E8'})})
-    for i,y in enumerate(YEARS):
-        r=G0+i; e=R0+i+1; f(sh,r,SP['aar'],f'=Regler!A{e}',DN('0'))
+    p1,KRF=DN(P1),DN('#,##0')
+    def punkter(kn,x_,sted_,kilde_,faste):                         # sorteret liste med knækkene to gange og de faste steder én gang. Returnerer antal rækker og en formel for en kurve i en række
+        kil=[f'={cn(1+n)}${6+k}' for k in kn for n in range(3,10)]*2+faste
+        for i,v in enumerate(kil):
+            r=G0+i; e=r+1; f(sh,r,SP[kilde_],v,KRF) if isinstance(v,str) else w.write(r,SP[kilde_],v,KRF)
+            f(sh,r,SP[x_],f'=SMALL({omr(kilde_,len(kil))},{i+1})',KRF if SP[x_] else F(font_size=9,num_format='#,##0',align='left')); x=f'${B(x_)}{e}'; f(sh,r,SP[sted_],f'=ROUND(IF({x}<=1000000,{x}/1000,1000+({x}-1000000)/10000),0)',DN('0'))
+        def kurve(k,e): x=f'${B(x_)}{e}'; return her_(opslag(k,f'IF({x}=${B(x_)}{e-1},{x},MAX(0,{x}-0.001))'))      # første punkt ved et knæk er satsen før, næste er satsen efter
+        return len(kil),kurve,lambda e,ved,v: f'IF(AND(${B(x_)}{e}={ved},${B(x_)}{e-1}<>${B(x_)}{e}),{v},NA())'
+    N1,kurve,ved=punkter((0,1,2),'x','sted','kilde',[0,1000000,1400000,3500000,'=$B$18*1000','=MAX(0,$B$19*1000)','=MAX(0,$B$20*1000)'])
+    for r in range(G0,G0+N1):
+        e=r+1; K1,K2,K3=(f'{B(n)}{e}' for n in ('k1','k2','k3')); g=lambda n,formel: f(sh,r,SP[n],'='+formel,p1)
+        for k in range(3): g(('k1','k2','k3')[k],f'IF({her_(TR(k))}=0,NA(),{kurve(k,e)})')
+        g('mindste',f'IF($B$7=0,0,MIN({K1},{K2}))'); g('fald',f'IF($B$7=0,0,MAX({K2}-{K1},0))'); g('stigning',f'IF($B$7=0,0,MAX({K1}-{K2},0))')
+        her=lambda n,x_: ved(e,f'$B${n}*1000',x_)
+        g('n1o',her(18,f'IF($B$7=0,NA(),IF({K1}>{K2},{K1},NA()))')); g('n1u',her(18,f'IF($B$7=0,{K1},IF({K1}<={K2},{K1},NA()))')); g('n2o',her(18,f'IF($B$7=0,NA(),IF({K1}<={K2},{K2},NA()))')); g('n2u',her(18,f'IF($B$7=0,NA(),IF({K1}>{K2},{K2},NA()))'))
+        g('n3o',her(19,f'IF($F$19,{K3},NA())')); g('n3u',her(19,f'IF($F$19,NA(),{K3})'))
+        g('p1o',her(20,'IF($B$7=0,$C$20,IF($C$20>$D$20,$C$20,NA()))')); g('p1u',her(20,'IF($B$7=0,NA(),IF($C$20<=$D$20,$C$20,NA()))')); g('p2o',her(20,'IF($B$7=0,NA(),IF($C$20<=$D$20,$D$20,NA()))')); g('p2u',her(20,'IF($B$7=0,NA(),IF($C$20>$D$20,$D$20,NA()))'))
+        g('brud',ved(e,'1400000','0'))                             # her står //, som viser, at aksen er trykket sammen
+    N2,kurve,ved=punkter((3,4),'fx','fsted','fkilde',[0,450000,1000000,1400000,3500000])
+    for r in range(G0,G0+N2):
+        e=r+1; U,V=f'{B("a98")}{e}',f'{B("a30")}{e}'; g=lambda n,formel: f(sh,r,SP[n],'='+formel,p1); g('a98',kurve(3,e)); g('a30',kurve(4,e))
+        g('fmindste',f'MIN({U},{V})'); g('ffald',f'MAX({U}-{V},0)'); g('fstigning',f'MAX({V}-{U},0)'); g('fn98',ved(e,'450000',U)); g('fn30',ved(e,'450000',V)); g('fbrud',ved(e,'1400000','0'))
+    N3=2*len(YEARS)                                                # reglerne gælder hele året, så hvert år har et punkt ved årets begyndelse og ét ved dets slutning
+    for i in range(N3):
+        r=G0+i; e=R0+i//2+1; w.write(r,SP['aar'],YEARS[i//2]+i%2,DN('0'))
+        for n,c in (('o1','J'),('o2','K'),('o3','L'),('otop','M')): f(sh,r,SP[n],f"='Over tid'!{c}{T0+i//2+1}",p1)
         for n,l in (('l400',400000),('l650',650000)): f(sh,r,SP[n],f'={margr(e,l)}',p1)
         f(sh,r,SP['top'],f'={K}X{e}',p1)
-        if (y-1998)%4==0: w.write(r,SP['aarakse'],.3,p1)
-        if y==2030:
+        if i==N3-1:
             for n,k in (('slut4','l400'),('slut6','l650'),('sluttop','top')): f(sh,r,SP[n],f'={B(k)}{r+1}',p1)
+    for i,x in enumerate(HX):                                      # kurverne for hver 2.500 kr., kun til at finde plads til navnene
+        r=G0+i; e=r+1; w.write(r,SP['hx'],x,DN('#,##0.0')); h1,h2,h3=(f'{B(n)}{e}' for n in ('hk1','hk2','hk3'))
+        for k in range(3): f(sh,r,SP[('hk1','hk2','hk3')[k]],f'={her_(opslag(k,f"$"+B("hx")+f"{e}*1000"))}',p1)
+        f(sh,r,SP['hd3'],f'=IF($B$8=0,0,MIN(ABS({h3}-{h1}),IF($B$7=0,1,ABS({h3}-{h2}))))',p1)
+    w.conditional_format(5,2,G0+len(HX),len(SP)+4,{'type':'formula','criteria':'=ISNA(C6)','format':wb.add_format({'font_color':'#E3E1E8'})})
     # Navnene på kurve 1 og 2 står over og under hinanden så tæt på 450.000 kr. som muligt, uden at de rammer en streg eller prikkerne
-    PL=[160+10*i for i in range(80)]; q1,qN=G0+1,G0+len(PL); raekke_=lambda x: g1+round(x/2.5)
+    PL=[160+10*i for i in range(80)]; q1,qN=G0+1,G0+len(PL); raekke_=lambda x: g1+round(x/2.5); vin=lambda x,n,h: f'INDEX({omr(n)},MATCH({x}-{h},{omr("hx")},1)):INDEX({omr(n)},MATCH({x}+{h},{omr("hx")},1))'
     for i,x in enumerate(PL):
-        r=G0+i; e=r+1; a,b=(f'${B(n)}${raekke_(x)}' for n in ('k1','k2')); w.write(r,SP['plads12'],x,DN('#,##0.0'))
-        vin=lambda n,h: f'INDEX({omr(n)},MATCH({x}-{h},{omr("x")},1)):INDEX({omr(n)},MATCH({x}+{h},{omr("x")},1))'
-        f(sh,r,SP['stoed1'],f'=IF(IF(ISNA({b}),FALSE,{a}>{b}),IF(MAX({vin("k1","$C$18")})-{a}>0.004,1,0),IF({a}-MIN({vin("k1","$C$18")})>0.004,1,0))',DN())
-        f(sh,r,SP['stoed2'],f'=IF(ISNA({b}),0,IF({a}>{b},IF({b}-MIN({vin("k2","$D$18")})>0.004,1,0),IF(MAX({vin("k2","$D$18")})-{b}>0.004,1,0)))',DN())
+        r=G0+i; e=r+1; a,b=(f'${B(n)}${raekke_(x)}' for n in ('hk1','hk2')); w.write(r,SP['plads12'],x,DN('#,##0.0'))
+        f(sh,r,SP['stoed1'],f'=IF(IF($B$7=0,FALSE,{a}>{b}),IF(MAX({vin(x,"hk1","$C$18")})-{a}>0.004,1,0),IF({a}-MIN({vin(x,"hk1","$C$18")})>0.004,1,0))',DN())
+        f(sh,r,SP['stoed2'],f'=IF($B$7=0,0,IF({a}>{b},IF({b}-MIN({vin(x,"hk2","$D$18")})>0.004,1,0),IF(MAX({vin(x,"hk2","$D$18")})-{b}>0.004,1,0)))',DN())
         f(sh,r,SP['pris'],f'={B("stoed1")}{e}+{B("stoed2")}{e}+IF($B$20<0,0,IF(ABS({x}-$B$20)<MAX($C$18,$D$18)+45,1,0))+ABS({x}-450)/2000',DN('0.000'))
     PR=f'${B("pris")}${q1}:${B("pris")}${qN}'; f(sh,17,1,f'=INDEX(${B("plads12")}${q1}:${B("plads12")}${qN},MATCH(MIN({PR}),{PR},0))',DN('#,##0.0'))
     # Navnet på kurve 3 står dér, hvor kurven er længst fra de to andre. Er den øverst, må navnet gerne rage ud til venstre, ellers til højre
     MUL=[200+12.5*i for i in range(57)]; m1,mN=G0+1,G0+len(MUL); P_,O_,A_=(f'${B(n)}${m1}:${B(n)}${mN}' for n in ('plads','over','afstand'))
     for i,x in enumerate(MUL):
-        r=G0+i; e=r+1; a,b,c=(f'${B(n)}${raekke_(x)}' for n in ('k1','k2','k3')); w.write(r,SP['nr'],i+1,DN()); w.write(r,SP['plads'],x,DN('#,##0.0'))
-        f(sh,r,SP['over'],f'=IF($B$10=0,FALSE,IF(ISNA({b}),{c}>{a},IF({c}>=MAX({a},{b}),TRUE,IF({c}<=MIN({a},{b}),FALSE,MAX({a},{b})-{c}>={c}-MIN({a},{b})))))',DN())
-        afst=lambda fra_,til_: f'MIN(${B("d3")}${raekke_(fra_)}:${B("d3")}${raekke_(til_)})'
-        f(sh,r,SP['afstand'],f'=IF($B$10=0,0,ROUND(IF({B("over")}{e},{afst(x-20,x+95)},{afst(x-95,x+20)})-IF(ABS({x}-$B$18)<$E$18+MAX($C$18,$D$18),0.06,0)-IF(AND($B$20>0,ABS({x}-$B$20)<$E$18+45),0.05,0)-IF({B("over")}{e},IF(MAX({vin("k3","$E$18")})-{c}>0.004,0.08,0),IF({c}-MIN({vin("k3","$E$18")})>0.004,0.08,0)),6))',DN('0.000'))
+        r=G0+i; e=r+1; a,b,c=(f'${B(n)}${raekke_(x)}' for n in ('hk1','hk2','hk3')); w.write(r,SP['nr'],i+1,DN()); w.write(r,SP['plads'],x,DN('#,##0.0'))
+        f(sh,r,SP['over'],f'=IF($B$8=0,FALSE,IF($B$7=0,{c}>{a},IF({c}>=MAX({a},{b}),TRUE,IF({c}<=MIN({a},{b}),FALSE,MAX({a},{b})-{c}>={c}-MIN({a},{b})))))',DN())
+        afst=lambda fra_,til_: f'MIN(${B("hd3")}${raekke_(fra_)}:${B("hd3")}${raekke_(til_)})'
+        f(sh,r,SP['afstand'],f'=IF($B$8=0,0,ROUND(IF({B("over")}{e},{afst(x-20,x+95)},{afst(x-95,x+20)})-IF(ABS({x}-$B$18)<$E$18+MAX($C$18,$D$18),0.06,0)-IF(AND($B$20>0,ABS({x}-$B$20)<$E$18+45),0.05,0)-IF({B("over")}{e},IF(MAX({vin(x,"hk3","$E$18")})-{c}>0.004,0.08,0),IF({c}-MIN({vin(x,"hk3","$E$18")})>0.004,0.08,0)),6))',DN('0.000'))
         f(sh,r,SP['sidste'],f'=IF({B("afstand")}{e}=$G$19,{B("nr")}{e},0)',DN()); f(sh,r,SP['traek'],f'=IF({B("afstand")}{e}=$G$19,1{"+"+B("traek")+str(e-1) if i else ""},0)',DN())
     # midten af de sidste pladser i træk med den største afstand
     f(sh,18,6,f'=MAX({A_})',DN('0.000')); f(sh,18,7,f'=MAX(${B("sidste")}${m1}:${B("sidste")}${mN})',DN()); f(sh,18,8,f'=INDEX(${B("traek")}${m1}:${B("traek")}${mN},$H$19)',DN())
-    f(sh,18,1,f'=IF($B$10=0,-1,INDEX({P_},$H$19-INT(($I$19-1)/2)))',DN('#,##0.0'))
-    for c,n in ((2,'k3'),(3,'k1'),(4,'k2')): f(sh,18,c,f'=IF($B$19<0,NA(),INDEX({omr(n)},MATCH($B$19,{omr("x")},0)))',DN(P1))
+    f(sh,18,1,f'=IF($B$8=0,-1,INDEX({P_},$H$19-INT(($I$19-1)/2)))',DN('#,##0.0'))
+    for c,n in ((2,'hk3'),(3,'hk1'),(4,'hk2')): f(sh,18,c,f'=IF($B$19<0,NA(),INDEX({omr(n)},MATCH($B$19,{omr("hx")},0)))',DN(P1))
     f(sh,18,5,f'=IF($B$19<0,FALSE,INDEX({O_},MATCH($B$19,{P_},0)))',DN())
 
     def tal(r,c):                                                  # gemte tal til figurerne, så de også vises, før Excel har regnet
         v=vals.get(('Figurdata',r,c)); return v if isinstance(v,(int,float)) and not isinstance(v,bool) else None
-    def trinfigur(kol,bredde,hoej,titel=None,til=GN):               # kol: hvad figuren viser, med navne på kolonnerne i Figurdata
-        flade,linje=wb.add_chart({'type':'area','subtype':'stacked'}),wb.add_chart({'type':'line'})
-        def serie(ch,n,**o):
-            if vals is not None: o.update(values_data=[tal(r,SP[n]) for r in range(G0,til+1)])
-            ch.add_series({'categories':['Figurdata',G0,1,til,1],'values':['Figurdata',G0,SP[n],til,SP[n]],**o})
-        usynlig=dict(line={'none':True},marker={'type':'none'})
-        serie(flade,kol['mindste'],name='Hjælp',fill={'none':True},border={'none':True})
-        serie(flade,kol['fald'],name='Fald',fill={'color':GREY,'transparency':65},border={'none':True})
-        serie(flade,kol['stigning'],name='Stigning',pattern={'pattern':'wide_upward_diagonal','fg_color':'#CF8FA2','bg_color':'#FBF1F4'},border={'none':True})
-        for n,navn,farve,bred,streg in kol['kurver']: serie(linje,n,name=navn,line={'color':farve,'width':bred,'dash_type':streg},marker={'type':'none'})
-        for n,navn,farve,plads in kol['navne']: serie(linje,n,name=navn,data_labels={'series_name':True,'position':plads,'font':fnt(10,True,farve)},**usynlig)
-        for n,farve,plads in kol.get('prikker',[]): serie(linje,n,name='Valgt løn',line={'none':True},marker={'type':'circle','size':8,'fill':{'color':farve},'border':{'color':'#FFFFFF','width':1.25}},data_labels={'value':True,'num_format':P1,'position':plads,'font':fnt(10,True,farve)})
-        serie(linje,kol['akse'],name='Løn',data_labels={'category':True,'position':'below','font':fnt()},**usynlig)      # tallene på aksen er etiketter, så de er runde i alle programmer
-        if til==GN: serie(linje,'brud',name=f"=Figurdata!${B('brud')}$24",data_labels={'series_name':True,'position':'center','font':fnt(11,True,NAVY)},**usynlig)
+    def serie(ch,kat,n,antal,**o):                                 # en kurve i Figurdata: kat er kolonnen med stedet på aksen
+        if vals is not None: o.update(values_data=[tal(r,SP[n]) for r in range(G0,G0+antal)],categories_data=[tal(r,SP[kat]) for r in range(G0,G0+antal)])
+        ch.add_series({'categories':['Figurdata',G0,SP[kat],G0+antal-1,SP[kat]],'values':['Figurdata',G0,SP[n],G0+antal-1,SP[n]],**o})
+    def datoakse(ch,mindst,stoerst,trin,**o):                      # xlsxwriter skriver ikke selv, at aksen altid er en datoakse, og at enheden er dage
+        ch.set_x_axis({'date_axis':True,'min':mindst,'max':stoerst,'major_unit':trin,'major_unit_type':'days','position_axis':'on_tick','major_tick_mark':'none','minor_tick_mark':'none',**o})
+        ch._write_auto=lambda v: ch._xml_empty_tag('c:auto',[('val',0)]); ch._write_label_offset=lambda v: (ch._xml_empty_tag('c:lblOffset',[('val',v)]),ch._xml_empty_tag('c:baseTimeUnit',[('val','days')]))
+    usynlig=dict(line={'none':True},marker={'type':'none'})
+    def trinfigur(kol,bredde,hoej,titel=None,til=1250,trin=200):    # kol: hvad figuren viser, med navne på kolonnerne i Figurdata
+        flade,linje=wb.add_chart({'type':'area','subtype':'stacked'}),wb.add_chart({'type':'line'}); kat,antal=kol['kat']; ny=lambda ch,n,**o: serie(ch,kat,n,antal,**o)
+        ny(flade,kol['mindste'],name='Hjælp',fill={'none':True},border={'none':True})
+        ny(flade,kol['fald'],name='Fald',fill={'color':GREY,'transparency':65},border={'none':True})
+        ny(flade,kol['stigning'],name='Stigning',pattern={'pattern':'wide_upward_diagonal','fg_color':'#CF8FA2','bg_color':'#FBF1F4'},border={'none':True})
+        for n,navn,farve,bred,streg in kol['kurver']: ny(linje,n,name=navn,line={'color':farve,'width':bred,'dash_type':streg},marker={'type':'none'})
+        for n,navn,farve,plads in kol['navne']: ny(linje,n,name=navn,data_labels={'series_name':True,'position':plads,'font':fnt(10,True,farve)},**usynlig)
+        for n,farve,plads in kol.get('prikker',[]): ny(linje,n,name='Valgt løn',line={'none':True},marker={'type':'circle','size':8,'fill':{'color':farve},'border':{'color':'#FFFFFF','width':1.25}},data_labels={'value':True,'num_format':P1,'position':plads,'font':fnt(10,True,farve)})
+        if til>1000: ny(linje,kol['brud'],name=f"=Figurdata!${B('brud')}$24",data_labels={'series_name':True,'position':'center','font':fnt(11,True,NAVY)},**usynlig)
         flade.combine(linje); top=64 if titel else 34; bund=52
         if titel: flade.set_title({'name':'='+titel,'name_font':fnt(13,True,NAVY),'overlay':True,'layout':{'x':.012,'y':10/hoej}})
         else: flade.set_title({'none':True})
-        flade.set_x_axis({'name':kol['titel'],'name_font':fnt(),'name_layout':{'x':kol['tx'],'y':(hoej-22)/hoej},'position_axis':'on_tick','line':{'color':NAVY,'width':1.25},'major_tick_mark':'none','minor_tick_mark':'none','label_position':'none'})
+        datoakse(flade,0,til,trin,name=kol['titel'],name_font=fnt(),name_layout={'x':kol['tx'],'y':(hoej-22)/hoej},num_font=fnt(rotation=0),num_format='[=1200]"3 mio.";#,##0',line={'color':NAVY,'width':1.25},label_position='low')
         flade.set_y_axis({'name':'Marginalskat','name_font':fnt(rotation=0),'name_layout':{'x':.012,'y':(top-30)/hoej},'num_font':fnt(),'min':0,'max':.7,'major_unit':.1,'num_format':'0 %','major_gridlines':{'visible':True,'line':{'color':GRID,'width':1}},'line':{'none':True},'major_tick_mark':'none','minor_tick_mark':'none'})
         flade.set_plotarea({'layout':{'x':50/bredde,'y':top/hoej,'width':(bredde-50-20)/bredde,'height':(hoej-top-bund)/hoej}}); flade.set_legend({'none':True}); flade.set_size({'width':bredde,'height':hoej}); flade.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
         flade.show_na_as_empty_cell(); flade.show_blanks_as('gap'); return flade
@@ -359,16 +374,16 @@ def build(path,vals=None):
     w.set_selection(7,1,7,2)
     put(sh,10,1,'Figurens titel',F(bg_color=BOX,font_size=9.5,bold=True,font_color=MUTE),2); put(sh,10,3,VALG['titel'],valgfelt('@',align='left',indent=1),11)
     rk(sh,{12:20,13:28,14:32,15:12,16:36,17:36,18:36,19:36,20:16,21:24,22:182,23:10,24:22,25:24,26:36,27:22,28:8,29:26,30:24,**{31+n:24 for n in range(8)},39:30,40:36,41:22})
-    N1,N2,N3=('='+n for n in F_NAVN)
-    kol={'mindste':'mindste','fald':'fald','stigning':'stigning','kurver':[('k3',N3,GREY,2,'dash'),('k2',N2,NAVY,2.5,'solid'),('k1',N1,RED,2.5,'solid')],'akse':'akse','titel':'=Figurdata!$B$21','tx':.25,
-         'navne':[('n3o',N3,MUTE,'above'),('n3u',N3,MUTE,'below'),('n2o',N2,NAVY,'above'),('n2u',N2,NAVY,'below'),('n1o',N1,RED,'above'),('n1u',N1,RED,'below')],'prikker':[('p2o',NAVY,'above'),('p2u',NAVY,'below'),('p1o',RED,'above'),('p1u',RED,'below')]}
+    M1,M2,M3=('='+n for n in F_NAVN)
+    kol={'kat':('sted',N1),'brud':'brud','mindste':'mindste','fald':'fald','stigning':'stigning','kurver':[('k3',M3,GREY,2,'dash'),('k2',M2,NAVY,2.5,'solid'),('k1',M1,RED,2.5,'solid')],'titel':'=Figurdata!$B$21','tx':.25,
+         'navne':[('n3o',M3,MUTE,'above'),('n3u',M3,MUTE,'below'),('n2o',M2,NAVY,'above'),('n2u',M2,NAVY,'below'),('n1o',M1,RED,'above'),('n1u',M1,RED,'below')],'prikker':[('p2o',NAVY,'above'),('p2u',NAVY,'below'),('p1o',RED,'above'),('p1u',RED,'below')]}
     w.insert_chart(13,1,trinfigur(kol,584,430,F_TITEL),{'object_position':2,'description':'Marginalskat efter løn for de valgte regler'})
     put(sh,13,8,'Aflæs figuren ved en løn',H3,12)
     put(sh,14,8,VALG['loen'],valgfelt(LOEN),9); w.data_validation(14,8,14,8,{'validate':'decimal','criteria':'between','minimum':0,'maximum':3499999,'error_title':'Løn','error_message':'Skriv en løn mellem 0 og 3.499.999 kr.'})
     put(sh,14,10,'Slet lønnen, hvis prikkerne ikke skal med.',F(font_size=9,font_color=MUTE,text_wrap=True,indent=1),12)
     for k in range(3):
         farve=(RED,NAVY,MUTE)[k]; put(sh,16+k,8,f'={adr(8,PLADS[k][0])}',F(bold=True,font_size=11,font_color=farve,**LB),10)
-        put(sh,16+k,11,f'=IF(OR(N($I$15)=0,{FD}$B${6+2*k}=0),"",{opslag(k,"$I$15")})',F(bold=True,font_size=16,font_color=farve,align='right',num_format=P1,**LB),12)
+        put(sh,16+k,11,f'=IF(OR(N($I$15)=0,{TR(k)}=0),"",{opslag(k,"$I$15")})',F(bold=True,font_size=16,font_color=farve,align='right',num_format=P1,**LB),12)
     put(sh,19,8,'Forskel mellem kurve 1 og 2',F(font_color=MUTE,**LB),10); put(sh,19,11,'=IF(OR(L17="",L18=""),"",(L17-L18)*100)',F(bold=True,align='right',num_format=PP,**LB),12)
     put(sh,21,8,'Note til figuren',H3,12)
     put(sh,22,8,'="Anm.: Marginalskat af løn inkl. arbejdsmarkedsbidrag for en ugift lønmodtager uden børn. Gennemsnitlig kommuneskat ekskl. kirkeskat. Beløb er omregnet til "&K8&"-niveau med reguleringstallet i personskattelovens § 20. Aksen er trykket sammen over 1 mio. kr."'
@@ -383,14 +398,14 @@ def build(path,vals=None):
         c0=2+3*k; farve,streg=FARVER[k]; put(sh,29,c0,f'={adr(8,PLADS[k][0])}',F(bold=True,font_size=11,font_color=(RED,NAVY,MUTE)[k],align='right',bottom=streg,bottom_color=farve),c0+2)
         for j,h in enumerate(['Løn fra, kr.','Løn til, kr.','Marginalskat']): w.write(30,c0+j,h,HD)
         for n in range(1,9):
-            r=30+n; w.write(r,1,n,YR); lo=f'{FD}${cn(2+n)}${6+2*k}'; hi=f'{XM}*{FD}$C${6+2*k}' if n==8 else f'{FD}${cn(3+n)}${6+2*k}'; tom=f'IF(ISNA({lo}),TRUE,{lo}>={hi})'
-            f(sh,r,c0,f'=IF({tom},"",ROUND({lo},-2))',cal('#,##0')); f(sh,r,c0+1,f'=IF({tom},"",IF({hi}>={XM}*{FD}$C${6+2*k},"og derover",ROUND({hi},-2)))',cal('#,##0')); f(sh,r,c0+2,f'=IF({tom},"",{FD}${cn(2+n)}${7+2*k})',cal(P1,bold=True))
+            r=30+n; w.write(r,1,n,YR); lo=f'{FD}${cn(2+n)}${6+k}'; hi=f'{XM}*{FD}$C${6+k}' if n==8 else f'{FD}${cn(3+n)}${6+k}'; tom=f'IF({TR(k)}=0,TRUE,{lo}>={hi})'
+            f(sh,r,c0,f'=IF({tom},"",ROUND({lo},-2))',cal('#,##0')); f(sh,r,c0+1,f'=IF({tom},"",IF({hi}>={XM}*{FD}$C${6+k},"og derover",ROUND({hi},-2)))',cal('#,##0')); f(sh,r,c0+2,f'=IF({tom},"",{FD}${cn(2+n)}${11+k})',cal(P1,bold=True))
     put(sh,40,1,'Samme figur op til 1 mio. kr.',H2,12); put(sh,41,1,'Uden den del af aksen, der er trykket sammen.',LEDE,12)
-    w.insert_chart(43,1,trinfigur({**kol,'akse':'akse1'},584,400,F_TITEL,til=G0+400),{'object_position':2,'description':'Marginalskat efter løn op til 1 mio. kr. for de valgte regler'})
+    w.insert_chart(43,1,trinfigur(kol,584,400,F_TITEL,til=1000,trin=100),{'object_position':2,'description':'Marginalskat efter løn op til 1 mio. kr. for de valgte regler'})
 
     # ---------------- Over tid ----------------
     sh='Over tid'; w=ws[sh]; net(sh,'Følg en løn over tid','Skriv tre lønninger i felterne, og se marginalskatten år for år.')
-    O_FARVER=[(GREY,TYK),(RED,TYK),(NAVY,TYK)]; T0=12
+    O_FARVER=[(GREY,TYK),(RED,TYK),(NAVY,TYK)]
     panel(sh,5,(12,24,34,26,8),[('Løn 1',MUTE,TYK),('Løn 2',RED,TYK),('Løn 3',NAVY,TYK),('Højeste marginalskat',NAVY,STIPLET)])
     for k,(a,b) in enumerate(PLADS[:3]):
         put(sh,7,a,VALG['over_tid'][k],valgfelt(LOEN,**kant(*O_FARVER[k])),b); w.data_validation(7,a,7,a,{'validate':'decimal','criteria':'between','minimum':0,'maximum':3499999,'error_title':'Løn','error_message':'Skriv en løn mellem 0 og 3.499.999 kr.'})
@@ -406,13 +421,12 @@ def build(path,vals=None):
         for c in range(3): f(sh,r,9+c,f'={margr(e,O_LOEN[c])}',cal(P1,**ov))
         f(sh,r,12,f'={K}X{e}',cal(P1,**ov))
     ch=wb.add_chart({'type':'line'})
-    for c,(farve,bred,streg) in enumerate([(GREY,2.25,'solid'),(RED,2.5,'solid'),(NAVY,2.25,'solid'),(NAVY,1.75,'dash')]):
-        ch.add_series({'name':['Over tid',11,9+c] if c<3 else 'Højeste marginalskat','categories':['Figurdata',G0,SP['aar'],G0+32,SP['aar']],'values':['Over tid',T0,9+c,T0+32,9+c],'line':{'color':farve,'width':bred,'dash_type':streg}})
-    ch.add_series({'name':'År','categories':['Figurdata',G0,SP['aar'],G0+32,SP['aar']],'values':['Figurdata',G0,SP['aarakse'],G0+32,SP['aarakse']],'line':{'none':True},'marker':{'type':'none'},'data_labels':{'category':True,'position':'below','font':fnt()}})
+    for n,(farve,bred,streg) in zip(('o1','o2','o3','otop'),[(GREY,2.25,'solid'),(RED,2.5,'solid'),(NAVY,2.25,'solid'),(NAVY,1.75,'dash')]):
+        serie(ch,'aar',n,N3,name='Højeste marginalskat' if n=='otop' else ['Over tid',11,8+int(n[1])],line={'color':farve,'width':bred,'dash_type':streg})
     B_,H_=584,430; ch.set_title({'name':'Marginalskat fra 1998 til 2030','name_font':fnt(13,True,NAVY),'overlay':True,'layout':{'x':.012,'y':10/H_}})
-    ch.set_x_axis({'position_axis':'on_tick','line':{'color':NAVY,'width':1.25},'major_tick_mark':'none','minor_tick_mark':'none','label_position':'none'})
+    datoakse(ch,1998,2031,4,num_font=fnt(rotation=0),num_format='0',line={'color':NAVY,'width':1.25},label_position='low')
     ch.set_y_axis({'name':'Marginalskat','name_font':fnt(rotation=0),'name_layout':{'x':.012,'y':58/H_},'num_font':fnt(),'min':.3,'max':.7,'major_unit':.1,'num_format':'0 %','major_gridlines':{'visible':True,'line':{'color':GRID,'width':1}},'line':{'none':True},'major_tick_mark':'none'})
-    ch.set_plotarea({'layout':{'x':50/B_,'y':86/H_,'width':(B_-70)/B_,'height':(H_-86-30)/H_}}); ch.set_legend({'position':'top','delete_series':[4],'font':fnt(9,False,NAVY),'layout':{'x':.0,'y':34/H_,'width':.98,'height':22/H_}}); ch.set_size({'width':B_,'height':H_}); ch.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
+    ch.set_plotarea({'layout':{'x':50/B_,'y':86/H_,'width':(B_-70)/B_,'height':(H_-86-30)/H_}}); ch.set_legend({'position':'top','font':fnt(9,False,NAVY),'layout':{'x':.0,'y':34/H_,'width':.98,'height':22/H_}}); ch.set_size({'width':B_,'height':H_}); ch.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
     w.insert_chart(11,1,ch,{'object_position':2,'description':'Marginalskat 1998–2030 ved de valgte lønninger og den højeste marginalskat'})
     r=T0+20; put(sh,r,1,'Fra 1998 til 2030',H3,6); r+=1
     put(sh,r,1,'Løn',HDL,2); w.write(r,3,1998,HD); w.write(r,4,2030,HD); put(sh,r,5,'Ændring',HD,6)
@@ -553,15 +567,14 @@ def build(path,vals=None):
     put(sh,6,1,'Regnearket bag hjemmesiden. Lav dine egne figurer, beregn skatten af en løn, og slå reglerne op år for år. Tallene gælder en ugift lønmodtager uden børn i en gennemsnitskommune.',F(font_size=12,font_color=MUTE,text_wrap=True,valign='top'),6)
     put(sh,7,1,'Se hjemmesiden  →',F(bold=True,font_color=RED,valign='top'),2,url=SIDE,tip=SIDE); put(sh,7,3,'Nyeste version på GitHub  →',F(bold=True,font_color=RED,valign='top'),5,url='https://github.com/jcaggebo/marginalskat',tip='https://github.com/jcaggebo/marginalskat')
     rig(sh,2,7,[F(bold=True,font_size=11,font_color=RED),'1998 mod 2030',F(bold=True,font_size=11),' · Alle reformer, inkl. Aftale om skattereform (november 2026), ikke vedtaget'],F(text_wrap=True,valign='top'),12,3)
-    w.insert_chart(4,7,trinfigur({'mindste':'fmindste','fald':'ffald','stigning':'fstigning','kurver':[('a98','1998',NAVY,2.5,'solid'),('a30','2030',RED,2.5,'solid')],'navne':[('fn98','1998',NAVY,'above'),('fn30','2030',RED,'below')],'akse':'fakse','titel':'Løn, 1.000 kr. (2027-niveau)','tx':.36},516,276),{'object_position':2,'description':'Marginalskat efter løn i 1998 og 2030. Kurven for 2030 ligger under kurven for 1998 på næsten alle lønniveauer'})
+    w.insert_chart(4,7,trinfigur({'kat':('fsted',N2),'brud':'fbrud','mindste':'fmindste','fald':'ffald','stigning':'fstigning','kurver':[('a98','1998',NAVY,2.5,'solid'),('a30','2030',RED,2.5,'solid')],'navne':[('fn98','1998',NAVY,'above'),('fn30','2030',RED,'below')],'titel':'Løn, 1.000 kr. (2027-niveau)','tx':.36},516,276),{'object_position':2,'description':'Marginalskat efter løn i 1998 og 2030. Kurven for 2030 ligger under kurven for 1998 på næsten alle lønniveauer'})
     for c in range(1,13): w.write_blank(9,c,None,F(top=2,top_color=NAVY))
     def udvikling(n,slut):                                         # lille kurve 1998–2030 uden akser
-        ch=wb.add_chart({'type':'line'}); kat=['Figurdata',G0,SP['aar'],G0+32,SP['aar']]
-        ch.add_series({'name':'Marginalskat','categories':kat,'values':['Figurdata',G0,SP[n],G0+32,SP[n]],'line':{'color':RED,'width':1.75}})
-        ch.add_series({'name':'2030','categories':kat,'values':['Figurdata',G0,SP[slut],G0+32,SP[slut]],'line':{'none':True},'marker':{'type':'circle','size':6,'fill':{'color':RED},'border':{'color':'#FFFFFF','width':1}}})
-        ch.set_x_axis({'visible':False,'position_axis':'on_tick'}); ch.set_y_axis({'visible':False,'min':.33,'max':.67,'major_gridlines':{'visible':False}}); ch.set_title({'none':True}); ch.set_legend({'none':True}); ch.set_size({'width':150,'height':46}); ch.set_plotarea({'layout':{'x':.03,'y':.06,'width':.92,'height':.88}}); ch.set_chartarea({'border':{'none':True},'fill':{'none':True}}); return ch
+        ch=wb.add_chart({'type':'line'}); serie(ch,'aar',n,N3,name='Marginalskat',line={'color':RED,'width':1.75})
+        serie(ch,'aar',slut,N3,name='2030',line={'none':True},marker={'type':'circle','size':6,'fill':{'color':RED},'border':{'color':'#FFFFFF','width':1}})
+        datoakse(ch,1998,2031,4,visible=False); ch.set_y_axis({'visible':False,'min':.33,'max':.67,'major_gridlines':{'visible':False}}); ch.set_title({'none':True}); ch.set_legend({'none':True}); ch.set_size({'width':150,'height':46}); ch.set_plotarea({'layout':{'x':.03,'y':.06,'width':.92,'height':.88}}); ch.set_chartarea({'border':{'none':True},'fill':{'none':True}}); return ch
     for j,(n,t) in enumerate([(('l400','slut4'),'Marginalskat ved en løn på 400.000 kr. i 2030'),(('l650','slut6'),'Marginalskat ved en løn på 650.000 kr. i 2030'),(('top','sluttop'),'Højeste marginalskat i 2030, hvis aftalen vedtages')]):
-        c=1+4*j; v=dict(left=1,left_color=RULE,indent=1) if j else {}; a,b=(f'{FD}${B(n[0])}${G0+q}' for q in (1,33))
+        c=1+4*j; v=dict(left=1,left_color=RULE,indent=1) if j else {}; a,b=(f'{FD}${B(n[0])}${G0+q}' for q in (1,N3))
         put(sh,10,c,f'={b}',F(bold=True,font_size=30,align='left',num_format=P1,**v),c+1); w.insert_chart(10,c+2,udvikling(*n),{'x_offset':4,'y_offset':2,'object_position':2,'description':t.split(' i 2030')[0]+' år for år 1998–2030'})
         put(sh,11,c,t,F(font_color=MUTE,**v),c+3); put(sh,12,c,f'={a}',F(font_color=MUTE,align='left',num_format='"1998: "0.0 %',**v),c+3); put(sh,13,c,f'=({b}-{a})*100',F(bold=True,align='left',num_format='+0.0" procentpoint siden 1998";"−"0.0" procentpoint siden 1998"',**v),c+3)
     put(sh,15,1,f'Beløb er i 2027-niveau, så 1998 og 2030 sammenlignes ved samme relative løn. 2030 forudsætter {PLAN} (status pr. {DATO}). De små kurver viser udviklingen år for år.',SMW,12)

@@ -30,7 +30,7 @@ Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert 
 - *Regler*, *Regler 2027-niveau* og *Knæk og trin*: alle regler og mellemregninger. Rosa felter er ændret siden året før efter de samme grænser som på siden (`diff` i `index.html`).
 - *Aftaler* og *Metode*: reformoversigten, forudsætninger og kilder.
 - *Kontrol*: sammenligning med Skatteøkonomisk redegørelse 2026, med ministeriets laveste og højeste marginalskat for hvert år 1998–2026 og med siden.
-- *Figurdata*: punkterne bag figurerne. `#I/T` er med vilje og betyder, at der ikke tegnes noget i punktet.
+- *Figurdata*: punkterne bag figurerne. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Det kræver, at aksen er en datoakse. `#I/T` er med vilje og betyder, at der ikke tegnes noget i punktet.
 
 Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser regler, reformtekster og statusdato i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres. Det, der er valgt, når regnearket åbnes, står i `VALG` i scriptet.
 
