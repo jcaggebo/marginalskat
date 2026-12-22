@@ -84,7 +84,11 @@ Modellen rammer ministeriets laveste og højeste marginalskat for hvert år 1998
 
 ## Udseende
 
-Figurens prikker glider med, når et knæk flytter sig, og årstallet over figuren tæller til det nye år. På telefon kan man trykke på figuren eller trække fingeren hen over den for at se tallene ved en bestemt løn. Drejes telefonen, bliver man ved det samme år. Alle animationer slås fra, hvis brugeren har valgt reduceret bevægelse.
+Bevægelsen følger reglerne: Grænser glider til siden, satser går op og ned, og prikkerne følger kurven. Kurven er derfor beskrevet som et grundniveau og et hop ved hvert knæk (`hopFor` i koden). Et skift begynder altid, hvor kurven er lige nu, også når man ruller hurtigt. Slutfiguren begynder ved 1998 og falder på plads ved 2030. Alle animationer slås fra, hvis brugeren har valgt reduceret bevægelse.
+
+Et tryk på figuren vælger en løn. Linjen og tallet bliver stående, mens man ruller gennem årene. Et træk til siden (eller piletasterne) flytter lønnen, og krydset eller Esc fjerner den. Årstallet over figuren tæller til det nye år og er også en menu med alle år. Drejes telefonen, bliver man ved det samme år.
+
+En lille figur i toppen viser 1998 mod 2030. Den tegnes af samme funktion som reformernes små figurer (`drawSmall`).
 
 Farverne følger Skatteministeriets figurer: navy `#14143c`, vinrød `#97082e`, lavendelgrå `#72728a` og boksfarven `#f0eded`. Stigninger er skraverede, så de kan skelnes fra fald ved nedsat farvesyn. Skriften er Archivo (SIL Open Font License), som ligger i `index.html` skåret til én bredde, vægt 400–700 og dansk tekst. Browsere, der ikke kender `light-dark()`, får det lyse tema.
 

@@ -57,6 +57,16 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
 .figs span{display:block;font-size:.875rem;color:var(--mute)}
 .figs i{font-style:normal;color:var(--ink);font-weight:600}
 .fignote{font-size:.8125rem;color:var(--mute);margin:10px 0 0;max-width:70ch}
+/* figuren i toppen: under overskriften på telefon, til højre for teksten på computer */
+.topfig{margin:16px 0 0}.topfig svg{display:block;width:100%;height:clamp(180px,27vh,230px)}
+.topfig figcaption{font-size:.8125rem;line-height:1.4;color:var(--mute);margin-top:4px}
+@media(min-width:900px){
+  .top .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(24px,4vw,56px)}
+  .top .wrap>*{grid-column:1/-1}
+  .top .wrap>.tab,.top .wrap>h1,.top .wrap>.lede{grid-column:1}.top .tab{justify-self:start}
+  .top .wrap>.topfig{grid-column:2;grid-row:1/4;margin:0;display:flex;flex-direction:column}
+  .topfig svg{flex:1 1 0;height:0;min-height:230px}
+}
 .nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:22px;padding-top:12px;border-top:1px solid var(--rule);font-size:.9375rem;font-weight:500}
 .nav a{color:var(--ink);text-decoration:none;padding:11px 0;flex:none}
 .nav a:hover,.nav a:focus-visible{color:var(--red)}
@@ -69,6 +79,7 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
 <header class="band top"><div class="wrap">
   <div class="tab">Personskat 1998–2030</div>
   <h1>Reformerne siden 1998 har sænket marginalskatten på næsten alle lønniveauer</h1>
+  <figure class="topfig"><svg id="topfig" role="img" aria-label="Marginalskat efter løn i 1998 og 2030. Kurven for 2030 ligger under kurven for 1998 på næsten alle lønniveauer."></svg><figcaption>Løn før arbejdsmarkedsbidrag, 1.000 kr. (2027-niveau). 2030 er med Aftale om skattereform (november 2026), som ikke er vedtaget.</figcaption></figure>
   <p class="lede">Marginalskatten er skatten af den sidst tjente krone, ikke den samlede skat. Den er især faldet, fordi den tidligere mellemskat på 6 pct. er afskaffet, topskattegrænsen er hævet, og beskæftigelsesfradraget er indført og forhøjet. Kommune- og bundskatten er også tilsammen lavere. Tallene gælder en ugift lønmodtager uden børn i en gennemsnitskommune.</p>
   <div class="figs" id="figs"></div>
   <p class="fignote" id="fignote"></p>
@@ -82,6 +93,16 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
 .viz{order:2;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:16px}
 .now{font:600 semi-condensed 1.25rem/1.2 var(--font);min-height:2.4em}
 .now b{color:var(--red);font-variant-numeric:tabular-nums}
+/* årstallet over figuren er også en menu med alle år: en usynlig select oven på tallet */
+.spring{position:relative;display:inline-block;white-space:nowrap;color:var(--red)}
+.spring svg{margin-left:4px;vertical-align:.1em}
+.spring select{position:absolute;left:-8px;top:-10px;width:calc(100% + 16px);height:calc(100% + 26px);font-size:16px;opacity:0;cursor:pointer;color:var(--ink);background:var(--bg)}
+.spring:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.spring:has(select:focus-visible){outline:2px solid var(--navy);outline-offset:3px}
+/* mærket med den løn, læseren følger. Trykfladen er større end mærket */
+.fast{position:absolute;top:2px;left:0;z-index:1;font:600 semi-condensed .8125rem/1.25 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:4px;padding:2px 7px;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.fast::after{content:"";position:absolute;inset:-14px -8px -9px}
+.fast:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .legend{display:flex;flex-wrap:wrap;align-content:flex-start;gap:4px 16px;font-size:.875rem;margin:8px 0 2px;min-height:48px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend svg{flex:none}
@@ -134,8 +155,10 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
 .yr a{display:inline-block;padding:6px 0;margin:-6px 0}.ticks b a{display:inline-block;padding:15px 10px;margin:-15px -10px}
 .yr a,.ticks b a{color:inherit;text-decoration:none}.yr a:hover,.ticks b a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
 .meta a{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-decoration-thickness:1px;text-underline-offset:3px}.meta a:hover{color:var(--red)}
-#tl a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+#tl a:focus-visible,#tl button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .tlnote{font-size:.8125rem;color:var(--mute);margin:0 0 6vh;max-width:46ch}
+.tlnote.brug{color:var(--ink);margin-bottom:12px}
+.tlnote button{font:inherit;font-weight:600;color:var(--navy);background:none;border:0;padding:12px 0;margin:-12px 0;white-space:nowrap;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:899px) and (min-height:501px),(max-width:479px){
   .story{grid-template-columns:minmax(0,1fr);gap:0}
   .viz{order:0;height:auto;z-index:2;background:var(--bg);padding:8px max(5vw,16px) 6px;margin-inline:calc(-1 * max(5vw,16px));border-bottom:1px solid var(--rule)}
@@ -143,7 +166,7 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
   .chartbox{flex:none;height:clamp(210px,36vh,340px);min-height:0}
   .tl{padding-top:4vh}
   #tl{--line:72svh}
-  #tl a{scroll-margin-top:calc(clamp(210px,36vh,340px) + 124px)}
+  #tl a,#tl button{scroll-margin-top:calc(clamp(210px,36vh,340px) + 124px)}
   .card{min-height:46vh}
   .ticks li{min-height:28vh}.ticks li.rolig{min-height:14vh}
 }
@@ -164,17 +187,19 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="stig" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="var(--red)" fill-opacity=".16"/><path d="M0 0V5" stroke="var(--red)" stroke-width="2.4" stroke-opacity=".5"/></pattern></defs></svg>
 <section class="story" id="tidslinje">
   <div class="viz" id="viz">
-    <div class="now" id="now"></div>
+    <div class="now" id="now"><span id="nowf"></span><label class="spring"><b id="nowb"></b><svg width="11" height="8" viewBox="0 0 11 8" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><select id="spring" aria-label="Spring til et år"></select></label><span id="nowt"></span></div>
     <div class="legend" id="legend"></div>
     <div class="chartbox" id="box">
       <svg id="chart" role="img" aria-label="Marginalskat efter løn før arbejdsmarkedsbidrag for de valgte skatteregler"></svg>
+      <button type="button" class="fast" id="fast" hidden><span></span> <span aria-hidden="true">×</span></button>
       <div class="tip" id="tip"></div>
     </div>
   </div>
   <div class="tl" id="tl">
     <div class="tlfill" id="tlfill"></div>
     <h2 class="sr">Tidslinjen</h2>
-    <p class="tlnote">Prikkerne viser grænser og fradrag, som en aftale har ændret, ved den løn, hvor de slår igennem. En hul prik er året før. Løn er før arbejdsmarkedsbidrag og i 2027-niveau: Topskattegrænsen for 2026 på 777.900 kr. svarer til ca. 870.000 kr. En grænse, der nulreguleres (holdes uændret i kroner), rykker mod venstre, når lønningerne stiger. Aksen er trykket sammen over 1 mio. kr. Tryk på figuren for at aflæse tallene.</p>
+    <p class="tlnote brug">Tryk på figuren for at følge en løn gennem årene, fx <button type="button" data-lon="400000">400.000 kr.</button> eller <button type="button" data-lon="650000">650.000 kr.</button> Tryk på årstallet for at springe til et andet år.</p>
+    <p class="tlnote">Prikkerne viser grænser og fradrag, som en aftale har ændret, ved den løn, hvor de slår igennem. En hul prik er året før. Løn er før arbejdsmarkedsbidrag og i 2027-niveau: Topskattegrænsen for 2026 på 777.900 kr. svarer til ca. 870.000 kr. En grænse, der nulreguleres (holdes uændret i kroner), rykker mod venstre, når lønningerne stiger. Aksen er trykket sammen over 1 mio. kr.</p>
     <article class="step" id="y1998" data-ref="1994-skattereformen"><div class="card">
       <div class="yr"><a href="#y1998">1998</a></div>
       <div class="meta"><b><a href="#r-1994">1994-skattereformen (maj 1993)</a></b> · fuldt indfaset</div>
@@ -241,7 +266,7 @@ h1{font-size:clamp(1.875rem,4.4vw,3rem);max-width:30ch}
       <h3>Mellem- og toptopskatten afskaffes</h3>
       <p>Mellemskatten afskaffes fra 2029. Tilbage er én topskat fra ca. 870.000 kr. i løn, og den hæves fra 7,5 til 15 pct. Siden 2026 er marginalskatten faldet fra 49,0 til 42,1 pct. mellem ca. 717.000 og 870.000 kr. Toptopskatten afskaffes fra 2028, men modellen, der skal finansiere det, er ikke udformet endnu. Ministeriet skønner, at ca. 619.000 personer slipper for mellemskat i 2030. Omtrent halvdelen af dem betaler topskat.</p>
     </div></article>
-    <article class="step" data-ref="Alle reformer, inkl. aftalen (ikke vedtaget)"><div class="card">
+    <article class="step" id="slut" data-ref="Alle reformer, inkl. aftalen (ikke vedtaget)"><div class="card">
       <div class="yr">1998 mod 2030</div>
       <div class="meta">Alle reformer fuldt indfaset, inkl. <b><a href="#r-sa2026">Aftale om skattereform (november 2026)</a></b> · <span class="no">ikke vedtaget</span></div>
       <h3>Lavere marginalskat på næsten hele lønskalaen</h3>
@@ -467,14 +492,14 @@ thead th{font-weight:600}tbody th{font-weight:400}
 footer{font-size:.875rem;color:var(--mute)}
 /* uden JavaScript, eller hvis scriptet fejler: en besked øverst i stedet for tomme felter */
 .fejl .besked{display:block;margin:0;padding-block:12px;background:var(--panel)}.besked a{color:inherit}
-.fejl .viz,.fejl .hint,.fejl .ticks,.fejl .tlnote,.fejl .regelboks,.fejl #fin,.fejl .figs:empty,.fejl .fignote:empty{display:none}
+.fejl .viz,.fejl .topfig,.fejl .hint,.fejl .ticks,.fejl .tlnote,.fejl .regelboks,.fejl #fin,.fejl .figs:empty,.fejl .fignote:empty{display:none}
 .fejl .story{display:block}.fejl .card{min-height:0;padding-bottom:28px}.fejl .card .yr{opacity:1}.fejl .tl{padding-block:32px}
 /* udskrift og PDF: slutfiguren én gang, tidslinjen som tekst og alle reformer foldet ud. Regeltabellen er for bred til papir og står i regnearket */
 @page{margin:15mm}
 @media print{
   html{font-size:13px}:root{color-scheme:light!important}
   .band{padding:0}.wrap{max-width:none}
-  .nav,.hint,.tip,.tlnote,.tlfill,.tl::before,.step::before,.step::after,.ticks li::before,.rf summary::after,.hjem,.regelboks,.kunskaerm{display:none!important}
+  .nav,.hint,.tip,.topfig,.spring svg,.tlnote,.tlfill,.tl::before,.step::before,.step::after,.ticks li::before,.rf summary::after,.hjem,.regelboks,.kunskaerm{display:none!important}
   .tab{background:none;color:var(--red);padding:0;margin-bottom:8px}
   .lede,.card p,.card .meta,.ticks li div,.rf li,.method p,.method li,.fignote{max-width:none}
   .story{display:block;padding:0}
@@ -799,9 +824,9 @@ document.getElementById('params').innerHTML = '<caption class="sr">Skatteregler 
 
 // ---------- chart ----------
 const svg = document.getElementById('chart'), box = document.getElementById('box'), tip = document.getElementById('tip'), legend = document.getElementById('legend');
-const now = document.getElementById('now'), tl = document.getElementById('tl'), tlfill = document.getElementById('tlfill');
+const fast = document.getElementById('fast'), spring = document.getElementById('spring'), tl = document.getElementById('tl'), tlfill = document.getElementById('tlfill');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let geo = null, view = null, shown = null, anim = 0, chapter = -1, udskrift = null;
+let geo = null, view = null, shown = null, anim = 0, chapter = -1, udskrift = null, fulgt = null;   // fulgt: den løn, læseren følger
 
 function layout(){
   const W = box.clientWidth, H = box.clientHeight;
@@ -902,13 +927,19 @@ function drawStatic(){
   svg.setAttribute('viewBox', `0 0 ${g.W} ${g.H}`);
   svg.innerHTML = o;
   placeNotes(v, g);
+  // mærket med lønnen over linjen er en knap, der fjerner den igen
+  fast.hidden = fulgt === null;
+  if (fulgt !== null){
+    fast.firstElementChild.textContent = nf0.format(fulgt) + '\u00a0kr.'; fast.setAttribute('aria-label', `Følger en løn på ${nf0.format(fulgt)} kr. Tryk for at fjerne linjen`);
+    fast.style.left = Math.max(80, Math.min(g.xs(fulgt) - fast.offsetWidth / 2, g.W - fast.offsetWidth)) + 'px';
+  }
 }
 
 // Tekster i figuren placeres i fri luft tæt på deres punkt: de må ikke krydse kurverne, de farvede felter
 // eller hinanden, og hjælpelinjerne må ikke krydse hinanden eller andre tekster. Alle teksters placering vælges samlet.
 // Den stiplede 1998-kurve må krydses, men det koster. Knæk, der har flyttet sig, får en hul prik, hvor de var året før,
-// og den røde prik glider fra den gamle til den nye plads, mens kurven skifter.
-let glide = [], noteDelay = 0;
+// og den røde prik følger kurven, mens grænsen glider. Navne, der også stod der året før, glider med; nye toner frem til sidst.
+let foelger = [], noteDelay = 0, navne = new Map();
 function placeNotes(v, g){
   const NS = 'http://www.w3.org/2000/svg', cross = svg.querySelector('#cross');
   const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [a, val] of Object.entries(attrs)) e.setAttribute(a, val); if (text) e.textContent = text; svg.insertBefore(e, cross); return e; };
@@ -937,17 +968,35 @@ function placeNotes(v, g){
   const over = (a, c, mx, my) => a.x0 < c.x1 + mx && a.x1 > c.x0 - mx && a.y0 < c.y1 + my && a.y1 > c.y0 - my;
   const bad = b => b.y0 < g.T - 2 || b.y1 > g.T + g.h - 4 || cut(b, hard) || inRect(b) || fixed.some(c => over(b, c, 3, 2)) || marks.some(c => over(b, c, 0, 0));
   if (v.cmp){
-    const lx = g.xs(4.2e5);
+    const lw = fulgt !== null && fulgt < 5.6e5 ? 7e5 : 4.2e5, lx = g.xs(lw);   // kurvernes navne viger for den løn, læseren følger
     for (const [y, fill, up] of [[1998, 'var(--navy)', 1], [2030, 'var(--red)', 0]]){
-      const e = label(String(y), fill), tw = e.getComputedTextLength(), base = g.ys(mAt(y, 4.2e5)) + (up ? -8 : 19);
+      const e = label(String(y), fill), tw = e.getComputedTextLength(), base = g.ys(mAt(y, lw)) + (up ? -8 : 19); if (!up) fade(e);
       e.setAttribute('x', lx); e.setAttribute('y', base);
       fixed.push({x0:lx - 2, x1:lx + tw + 2, y0:base - 10, y1:base + 3});
+    }
+  }
+  // den løn, læseren følger: en linje, en ring på kurven og marginalskatten som tal. Tal og ring følger kurven under et skift
+  const pin = fulgt === null ? null : g.xs(fulgt);
+  if (pin !== null){
+    add('line', {x1:pin, x2:pin, y1:g.T - 4, y2:g.T + g.h, stroke:'var(--ink)', 'stroke-width':1, opacity:.5});
+    for (const [y, fill, ret] of v.cmp && pct(mAt(v.g, fulgt)) !== pct(mAt(v.y, fulgt)) ? [[v.g, 'var(--navy)', -1], [v.y, 'var(--red)', 1]] : [[v.y, 'var(--red)', 1]]){
+      const m = mAt(y, fulgt), py = g.ys(m), ring = add('circle', {cx:pin, cy:py, r:4.5, fill:'var(--bg)', stroke:fill, 'stroke-width':2.5});
+      const e = label(pct(m), fill), tw = e.getComputedTextLength(); let bedst = null;
+      // tallet skal stå tæt på sin ring, helst i fri luft, ellers i et farvet felt
+      for (const felt of [0, 1]) for (const d of [0, 4, 8, 12, 16]) for (const op of [ret, -ret]) for (const tx of [pin + 9, pin - 9 - tw]){
+        const B = op < 0 ? py - 9 - d : py + 19 + d, b = {x0:tx - 2, x1:tx + tw + 2, y0:B - 10, y1:B + 3};
+        if (!bedst && b.x0 >= g.L && b.x1 <= g.W - g.R + 2 && b.y0 >= 24 && b.y1 <= g.T + g.h - 4 && !cut(b, hard) && (felt || !inRect(b)) && !fixed.some(c => over(b, c, 3, 2))) bedst = {tx, B, b};
+      }
+      if (!bedst){ const tx = pin + 9 + tw > g.W - g.R ? pin - 9 - tw : pin + 9; bedst = {tx, B:py - 9, b:{x0:tx - 2, x1:tx + tw + 2, y0:py - 19, y1:py - 6}}; }
+      e.setAttribute('x', bedst.tx); e.setAttribute('y', bedst.B);
+      fixed.push(bedst.b); marks.push({x0:pin - 5, x1:pin + 5, y0:py - 5, y1:py + 5});
+      if (y === v.y) foelger.push((s, f) => { const q = valAt(f, fulgt), yy = g.ys(q); ring.setAttribute('cy', yy); e.setAttribute('y', bedst.B + yy - py); e.textContent = pct(q); });
     }
   }
   const pts = v.notes.map(([k, t, xo, xgone]) => {
     if (xgone != null) return v.g ? {t, px:g.xs(xgone), py:g.ys(mAt(v.g, xgone + 1)), gone:true} : null;
     const x = MODEL[v.y].k[k]; if (x >= XM) return null;
-    const p = {t, px:g.xs(x), py:g.ys(mAt(v.y, x + 1))};
+    const p = {t, k, px:g.xs(x), py:g.ys(mAt(v.y, x + 1))};
     if (xo != null && v.g) p.o = {x:g.xs(xo), y:g.ys(mAt(v.g, xo + 1))};
     return p;
   }).filter(Boolean);
@@ -958,7 +1007,7 @@ function placeNotes(v, g){
   for (const p of pts){
     if (p.gone){ fade(add('circle', {cx:p.px, cy:p.py, r:3.5, fill:'var(--bg)', stroke:'var(--ghost)', 'stroke-width':1.5})); marks.push({x0:p.px - 4, x1:p.px + 4, y0:p.py - 4, y1:p.py + 4}); continue; }
     const c = add('circle', {cx:p.px, cy:p.py, r:3.5, fill:'var(--red)'});
-    if (p.o) glide.push({el:c, x0:p.o.x, y0:p.o.y, x1:p.px, y1:p.py}); else fade(c);
+    if (p.o){ const ret = p.py - g.ys(niveau(hopFor(v.y), p.k)); foelger.push((s, f, e) => { c.setAttribute('cx', g.xs(s.x[p.k])); c.setAttribute('cy', g.ys(niveau(s, p.k)) + ret * e); }); } else fade(c);
     marks.push({x0:p.px - 4, x1:p.px + 4, y0:p.py - 4, y1:p.py + 4});
   }
   // kandidater for hver tekst: tæt på punktet, i fri luft
@@ -974,7 +1023,7 @@ function placeNotes(v, g){
           const b = {x0:tx - 2, x1:tx + tw + 2, y0:B - 10, y1:B + 3};
           if (bad(b)) continue;
           const ax = Math.max(b.x0 + 2, Math.min(p.px, b.x1 - 2)), ay = dir < 0 ? b.y1 : b.y0;
-          cands.push({b, B, tx, ax, ay, d:Math.hypot(ax - p.px, ay - p.py) + pen + cp + (cut(b, soft) ? 20 : 0)});
+          cands.push({b, B, tx, ax, ay, d:Math.hypot(ax - p.px, ay - p.py) + pen + cp + (cut(b, soft) ? 20 : 0) + (pin !== null && b.x0 < pin && b.x1 > pin ? 15 : 0)});
           last = B; if (++n >= 3) break;
         }
       }
@@ -996,6 +1045,7 @@ function placeNotes(v, g){
     for (const c of items[i].cands){
       let extra = c.d, ok = true;
       const li = lead(items[i], c);
+      if (li && fixed.some(b => segBox(li, b))) extra += 60;
       for (let q = 0; q < i; q++){
         const cq = pick[q];
         if (over(c.b, cq.b, 3, 2)){ ok = false; break; }
@@ -1011,60 +1061,88 @@ function placeNotes(v, g){
   dfs(0, 0);
   if (!best) best = items.map(it => it.cands[0]);
   items.forEach((it, i) => {
-    const c = best[i];
-    it.e.setAttribute('x', c.tx); it.e.setAttribute('y', c.B); fade(it.e);
+    // navnet glider kun med, når det ligger på samme side af sin prik som før. Ellers ville det krydse kurven
+    const c = best[i], n = noteDelay && navne.get(it.p.t);
+    it.e.setAttribute('x', c.tx); it.e.setAttribute('y', c.B);
+    if (n && Math.hypot(n.tx - n.px - c.tx + it.p.px, n.B - n.py - c.B + it.p.py) < 12) foelger.push((s, f, e) => { it.e.setAttribute('x', n.tx + (c.tx - n.tx) * e); it.e.setAttribute('y', n.B + (c.B - n.B) * e); }); else fade(it.e);
     const L = Math.hypot(c.ax - it.p.px, c.ay - it.p.py);
     if (L > 9){
       const ux = (c.ax - it.p.px) / L, uy = (c.ay - it.p.py) / L;
       fade(add('line', {x1:it.p.px + ux * 5, y1:it.p.py + uy * 5, x2:c.ax, y2:c.ay, stroke:'var(--ink)', 'stroke-width':1, opacity:.55}));
     }
   });
+  navne = new Map(items.map((it, i) => [it.p.t, {...best[i], px:it.p.px, py:it.p.py}]));
 }
 
 
-// draw current curve + coloured area between ghost and current, morphing from what is shown
-function frame(U, a, z, gv, t){
-  const g = geo, cur = a.map((x, i) => x + (z[i] - x) * t);
-  svg.querySelector('#curP').setAttribute('d', stepPath(U, cur, g));
-  let dn = '', up = '';
+// Kurven beskrives som et grundniveau og et hop ved hvert knæk. Så kan en grænse glide til siden, og en sats kan gå op eller ned,
+// hver for sig. Et knæk, der kun findes i det ene af de to år, vokser frem eller forsvinder på sin plads.
+const hopFor = y => {
+  const {p, k} = MODEL[y], a = 1 - p.bt, ks = p.k + p.s;
+  return {u:p.bt, x:k, j:{start:(ks + p.b) * a - ks * p.bf, job0:-ks * p.jf, job1:ks * p.jf, besk:ks * p.bf, mellem:p.me * a, top:p.te * a, toptop:p.tt * a}};
+};
+const mix = (a, z, e) => {
+  const l = (p, q) => p + (q - p) * e, x = {}, j = {};
+  for (const k in z.j){ x[k] = !a.j[k] ? z.x[k] : !z.j[k] ? a.x[k] : l(a.x[k], z.x[k]); j[k] = l(a.j[k], z.j[k]); }
+  return {u:l(a.u, z.u), x, j};
+};
+const kurve = s => {
+  const b = [0], v = [s.u];
+  for (const k of Object.keys(s.j).filter(k => s.j[k]).sort((p, q) => s.x[p] - s.x[q])){ b.push(s.x[k]); v.push(v.at(-1) + s.j[k]); }
+  b.push(XM); return {b, v};
+};
+// højden lige efter et knæk. Kommer et andet knæk tæt på fra højre, løftes prikken gradvist de sidste 6 px, så den ikke hopper
+const niveau = (s, k) => {
+  const X = geo.xs(s.x[k]); let m = s.u;
+  for (const o in s.j) if (s.j[o]) m += s.j[o] * Math.max(0, Math.min(1, 1 + (X - geo.xs(s.x[o])) / 6));
+  return m;
+};
+// felterne »Fald« og »Stigning« mellem kurven f og sammenligningen gf. Undervejs i et skift er vis de felter, det færdige billede har
+function felter(f, gf, vis){
+  let dn = '', up = ''; if (!gf) return {dn, up};
+  const g = geo, U = [...new Set([...f.b, ...gf.b])].sort((p, q) => p - q);
   // Et felt tegnes og nævnes i forklaringen, når det er bredere end de to kurvers streger (2,25 px). I år uden en aftale
   // skal det også være mindst 5.000 kr. bredt, så afrunding af beløbsgrænserne ikke ligner en ændring (2005 og 2006). I 1999 og
   // 2002 er grænsen 7.000 kr., fordi særlig pensionsopsparing flytter topskattegrænsen lidt, når den regnes om til løn.
   const minKr = view.y === 1999 || view.y === 2002 ? 7000 : view.cmp || AFTALT[view.y] ? 2000 : 5000;
-  if (gv) cur.forEach((m, i) => {
-    const d = m - gv[i]; if (Math.abs(d) < .001 || U[i+1] - U[i] < minKr) return;
+  for (let i = 0; i < U.length - 1; i++){
+    const w = (U[i] + U[i+1]) / 2, m = valAt(f, w), o = valAt(gf, w), d = m - o;
+    if (Math.abs(d) < .001) continue;
     const x0 = g.xs(U[i]), x1 = g.xs(U[i+1]);
+    if (vis){ if (!(d < 0 ? vis.dn : vis.up)) continue; }
     // slutfigurens eneste stigning (ca. 67.000–74.000 kr.) vises også, når den er smallere end stregerne, for teksten omtaler den
-    if (Math.min(x1 - x0, Math.abs(g.ys(m) - g.ys(gv[i]))) < 2.25 && !(view.cmp && d > 0)) return;
-    const r = `M${x0.toFixed(1)} ${g.ys(gv[i]).toFixed(1)}H${x1.toFixed(1)}V${g.ys(m).toFixed(1)}H${x0.toFixed(1)}Z`;
+    else if (U[i+1] - U[i] < minKr || (Math.min(x1 - x0, Math.abs(g.ys(m) - g.ys(o))) < 2.25 && !(view.cmp && d > 0))) continue;
+    const r = `M${x0.toFixed(1)} ${g.ys(o).toFixed(1)}H${x1.toFixed(1)}V${g.ys(m).toFixed(1)}H${x0.toFixed(1)}Z`;
     if (d < 0) dn += r; else up += r;
-  });
-  svg.querySelector('#dn').setAttribute('d', dn); svg.querySelector('#up').setAttribute('d', up);
-  return {up:!!up, dn:!!dn};
+  }
+  return {dn, up};
 }
-function render(animate, dur){
+// Skiftet mellem to år begynder, hvor kurven er lige nu, også midt i et andet skift. Slutfiguren begynder ved 1998 og falder på plads ved 2030
+function render(animate){
   cancelAnimationFrame(anim);
   view = viewFor();
-  glide = []; noteDelay = animate && !reduce.matches && dur ? Math.round(dur * .8) : 0;
+  const glid = animate && shown && !reduce.matches, vent = view.cmp ? 200 : 0, dur = view.cmp ? 1200 : 750;
+  noteDelay = glid ? vent + Math.round(dur * .8) : 0; foelger = [];
   drawStatic();
-  const target = fnOf(view.y), from = shown || target, gf = view.g ? fnOf(view.g) : null;
-  const U = [...new Set([...from.b, ...target.b, ...(gf ? gf.b : [])])].sort((x, y) => x - y);
-  const mid = i => (U[i] + U[i+1]) / 2, n = U.length - 1;
-  const a = Array.from({length:n}, (_, i) => valAt(from, mid(i))), z = Array.from({length:n}, (_, i) => valAt(target, mid(i)));
-  const gv = gf ? Array.from({length:n}, (_, i) => valAt(gf, mid(i))) : null;
-  const fin = frame(U, z, z, gv, 1);
-  legendFor(fin);
-  shown = target;
-  const slide = e => glide.forEach(d => { d.el.setAttribute('cx', d.x0 + (d.x1 - d.x0) * e); d.el.setAttribute('cy', d.y0 + (d.y1 - d.y0) * e); });
-  if (animate && !reduce.matches && dur){
-    const t0 = performance.now(), ease = t => 1 - (1 - t) ** 3;
-    frame(U, a, z, gv, 0); slide(0);   // ellers ville den færdige kurve blinke i ét billede
-    const tick = now => { const t = Math.max(0, Math.min(1, (now - t0) / dur)); frame(U, a, z, gv, ease(t)); slide(ease(t)); if (t < 1) anim = requestAnimationFrame(tick); };
+  const z = hopFor(view.y), a = !glid ? z : view.cmp ? hopFor(view.g) : shown, gf = view.g ? fnOf(view.g) : null, vis = felter(kurve(z), gf);
+  legendFor(vis);
+  const billede = e => {
+    shown = mix(a, z, e);
+    const f = kurve(shown), felt = e < 1 ? felter(f, gf, vis) : vis;
+    svg.querySelector('#curP').setAttribute('d', stepPath(f.b, f.v, geo));
+    svg.querySelector('#dn').setAttribute('d', felt.dn); svg.querySelector('#up').setAttribute('d', felt.up);
+    foelger.forEach(q => q(shown, f, e));
+  };
+  billede(glid ? 0 : 1);
+  if (glid){
+    const t0 = performance.now() + vent, ease = view.cmp ? t => t < .5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2 : t => 1 - (1 - t) ** 3;
+    const tick = now => { const t = Math.max(0, Math.min(1, (now - t0) / dur)); billede(ease(t)); if (t < 1) anim = requestAnimationFrame(tick); };
     anim = requestAnimationFrame(tick);
   }
   stops.forEach((s, i) => { s.el.classList.toggle('on', i === chapter); s.el.classList.toggle('past', i < chapter); });
   setNow(stops[chapter]);
-  svg.setAttribute('aria-label', `Marginalskat efter løn, regler i ${view.y}${view.g ? ' sammenlignet med ' + view.g : ''}. Højeste marginalskat ${pct(mMax(view.y))}${view.g ? ' mod ' + pct(mMax(view.g)) : ''}.`);
+  const ved = fulgt === null ? '' : ` Ved en løn på ${nf0.format(fulgt)} kr. er den ${pct(mAt(view.y, fulgt))}${view.cmp ? ' mod ' + pct(mAt(view.g, fulgt)) : ''}.`;
+  svg.setAttribute('aria-label', `Marginalskat efter løn, regler i ${view.y}${view.g ? ' sammenlignet med ' + view.g : ''}. Højeste marginalskat ${pct(mMax(view.y))}${view.g ? ' mod ' + pct(mMax(view.g)) : ''}.${ved}`);
 }
 function legendFor(fin){
   const v = view, sw = (c, dash) => `<svg width="22" height="10" aria-hidden="true"><line x1="0" x2="22" y1="5" y2="5" stroke="${c}" stroke-width="2.5"${dash ? ' stroke-dasharray="4 4"' : ''}/></svg>`;
@@ -1079,19 +1157,22 @@ function legendFor(fin){
 
 
 
-// årstallet over figuren tæller op eller ned til det nye år. Slutkortet har ikke ét år
+// årstallet over figuren tæller op eller ned til det nye år. Slutkortet har ikke ét år. Årstallet er også en menu med alle år
+spring.innerHTML = stops.map((s, i) => `<option value="${i}">${!s.big ? s.y : STEPS[s.si].cmp ? '1998 mod 2030' : STEPS[s.si].y + ' · ' + s.el.dataset.ref}</option>`).join('');
+spring.addEventListener('change', () => { const el = stops[spring.value].el, h = '#' + el.id; if (location.hash === h) el.scrollIntoView(); else location.hash = h; });
+const nowf = document.getElementById('nowf'), nowb = document.getElementById('nowb'), nowt = document.getElementById('nowt');
 let nowYear = null, cnt = 0;
 function setNow(s){
   const st = s.big ? STEPS[s.si] : s, y = st.cmp ? null : st.y, from = nowYear;
-  now.innerHTML = `${y ? 'Regler i ' : ''}<b>${y ?? s.el.querySelector('.yr').textContent}</b> · ${s.big ? s.el.dataset.ref : s.el.dataset.lab}`;
-  cancelAnimationFrame(cnt);
-  if (y && from && y !== from && !reduce.matches){
-    const b = now.querySelector('b'), t0 = performance.now(), dur = Math.min(700, 250 + 60 * Math.abs(y - from));
+  nowf.textContent = y ? 'Regler i ' : ''; nowt.textContent = ' · ' + (s.big ? s.el.dataset.ref : s.el.dataset.lab); spring.value = chapter;
+  if (y && y === from) return;
+  cancelAnimationFrame(cnt); nowYear = y;
+  if (y && from && !reduce.matches){
+    const t0 = performance.now(), dur = Math.min(700, 250 + 60 * Math.abs(y - from));
     // det første billede kan have et tidsstempel før t0, så k holdes mellem 0 og 1
-    const tick = t => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); b.textContent = Math.round(from + (y - from) * (1 - (1 - k) ** 3)); if (k < 1) cnt = requestAnimationFrame(tick); };
-    b.textContent = from; cnt = requestAnimationFrame(tick);
-  }
-  nowYear = y;
+    const tick = t => { const k = Math.max(0, Math.min(1, (t - t0) / dur)); nowb.textContent = Math.round(from + (y - from) * (1 - (1 - k) ** 3)); if (k < 1) cnt = requestAnimationFrame(tick); };
+    nowb.textContent = from; cnt = requestAnimationFrame(tick);
+  } else nowb.textContent = y ?? '1998 mod 2030';
 }
 // prikken slår et pulsslag, når et nyt år nås
 function pulse(el){ el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
@@ -1107,7 +1188,7 @@ function pick(){
   stops.forEach((s, i) => { if (dotY(s) <= line) best = i; });
   const r = tl.getBoundingClientRect();
   tlfill.style.height = Math.max(0, Math.min(r.height, line - r.top)) + 'px';
-  if (best !== chapter){ const first = chapter < 0; chapter = best; render(true, 750); if (!first && stops[best].big) pulse(stops[best].el); }
+  if (best !== chapter){ const first = chapter < 0; chapter = best; render(true); if (!first && stops[best].big) pulse(stops[best].el); }
 }
 // læserens sted: hvilket stop og hvor langt mod det næste. Genskabes, når telefonen drejes, eller vinduet får en anden bredde
 const rod = document.documentElement, nextY = i => stops[i + 1] ? dotY(stops[i + 1]) : tl.getBoundingClientRect().bottom;
@@ -1127,7 +1208,7 @@ let lastSize = '';
 const ro = new ResizeObserver(() => { const sz = box.clientWidth + 'x' + box.clientHeight; if (view && !udskrift && sz !== lastSize){ lastSize = sz; render(false); } }); ro.observe(box);
 
 // ---------- små figurer ----------
-function drawSmall(el, y, prev, W = el.clientWidth, H = el.clientHeight){
+function drawSmall(el, y, prev, W = el.clientWidth, H = el.clientHeight, slut){   // slut: 1998 mod 2030 i toppen, med navne på kurverne
   if (!W) return;
   const L = 40, R = 10, T = 24, B = 22, w = W - L - R, h = H - T - B;
   const g = {xs: v => v <= BRK ? L + w * .8 * v / BRK : L + w * .8 + w * .2 * (Math.min(v, XM) - BRK) / (XM - BRK), ys: v => T + h - h * (v * 100) / 70};
@@ -1148,12 +1229,16 @@ function drawSmall(el, y, prev, W = el.clientWidth, H = el.clientHeight){
       if (b < a) dn += r; else up += r;
     }
     o += `<path d="${dn}" fill="var(--down)" fill-opacity=".35"/><path d="${up}" fill="url(#stig)"/>`;
-    o += `<path d="${stepPath(pf.b, pf.v, g)}" fill="none" stroke="var(--ghost)" stroke-width="1.5"/>`;
+    o += `<path d="${stepPath(pf.b, pf.v, g)}" fill="none" stroke="${slut ? 'var(--navy)' : 'var(--ghost)'}" stroke-width="${slut ? 2.5 : 1.5}"/>`;
   }
-  o += `<path d="${stepPath(f.b, f.v, g)}" fill="none" stroke="var(--red)" stroke-width="2"/>`;
+  o += `<path d="${stepPath(f.b, f.v, g)}" fill="none" stroke="var(--red)" stroke-width="${slut ? 2.5 : 2}"/>`;
+  if (slut) for (const [a, c, d] of [[prev, 'var(--navy)', -8], [y, 'var(--red)', 19]]) o += `<text x="${g.xs(4.2e5)}" y="${g.ys(mAt(a, 4.2e5)) + d}" font-size="14" font-weight="600" fill="${c}">${a}</text>`;
   el.setAttribute('viewBox', `0 0 ${W} ${H}`);
   el.innerHTML = o;
 }
+
+const topfig = document.getElementById('topfig');
+new ResizeObserver(() => drawSmall(topfig, 2030, 1998, undefined, undefined, true)).observe(topfig);
 
 // ---------- reformerne ----------
 const li = rows => rows.map(([l, v]) => `<li><span>${l}</span><span>${v}</span></li>`).join('');
@@ -1196,7 +1281,7 @@ addEventListener('click', e => { const a = e.target.closest?.('a[href^="#r-"]'),
 // fra en reform tilbage til tidslinjen: kortene, der omtaler den, og det første år, den ændrer figuren
 const TILBAGE = {'r-stop':[2005], 'r-kommunal':[2007]};
 const tilbage = (id, y) => { TILBAGE[id] ??= []; if (!TILBAGE[id].includes(y)) TILBAGE[id].push(y); };
-document.querySelectorAll('#tl .step[id] .meta a[href^="#r-"]').forEach(a => tilbage(a.hash.slice(1), +a.closest('.step').id.slice(1)));
+document.querySelectorAll('#tl .step[id^="y"] .meta a[href^="#r-"]').forEach(a => tilbage(a.hash.slice(1), +a.closest('.step').id.slice(1)));
 const set = new Set(); for (const [y, k] of Object.entries(AFTALT)) for (const id of Object.values(k)) if (!set.has(id)){ set.add(id); tilbage(id, +y); }
 for (const [id, ys] of Object.entries(TILBAGE)) document.getElementById(id)?.querySelector('.body > div').insertAdjacentHTML('beforeend', '<p class="hjem">På tidslinjen: ' + ys.sort().map(y => `<a href="#y${y}">${y}</a>`).join(' ') + '</p>');
 
@@ -1217,14 +1302,32 @@ function showTip(e){
   const tw = tip.offsetWidth; tip.style.left = Math.min(Math.max(0, px + 12), r.width - tw) + 'px'; tip.style.top = '6px';
 }
 const hideTip = () => { tip.style.opacity = 0; const c = svg.querySelector('#cross'); if (c) c.setAttribute('opacity', 0); };
-// på telefon: tryk på figuren, eller træk fingeren hen over den. Tallene bliver stående, til man ruller eller trykker et andet sted
-svg.addEventListener('pointermove', showTip);
-svg.addEventListener('pointerdown', showTip);
-addEventListener('pointerdown', e => { if (!svg.contains(e.target)) hideTip(); });
+svg.addEventListener('pointerleave', hideTip);
 addEventListener('scroll', () => { if (tip.style.opacity === '1') hideTip(); }, {passive:true});
-svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hideTip(); });
 
-
+// ---------- følg én løn ----------
+// Et tryk på figuren vælger en løn, og et træk til siden flytter den. Linjen bliver stående, mens man ruller gennem årene,
+// og fjernes med krydset eller Esc. Med musen vises tallene også, når man holder den over figuren. Lønnen rundes til 5.000 kr.
+function foelg(w){
+  const trin = w > BRK ? 5e4 : 5e3;
+  fulgt = w === null ? null : Math.max(5e3, Math.min(3.4e6, Math.round(w / trin) * trin));
+  render(false);
+}
+const loen = e => { const r = svg.getBoundingClientRect(); return inv(Math.max(geo.L, Math.min(e.clientX - r.left, geo.W - geo.R))); };
+let tryk = null;
+svg.addEventListener('pointerdown', e => { if (!e.button) tryk = {x:e.clientX, foer:fulgt, traek:false}; });
+svg.addEventListener('pointermove', e => {
+  if (e.pointerType === 'mouse') showTip(e);
+  if (!tryk || (!tryk.traek && Math.abs(e.clientX - tryk.x) < 5)) return;
+  if (!tryk.traek){ tryk.traek = true; svg.setPointerCapture(e.pointerId); }
+  foelg(loen(e));
+});
+svg.addEventListener('pointerup', e => { if (tryk && !tryk.traek) foelg(loen(e)); tryk = null; });
+svg.addEventListener('pointercancel', () => { if (tryk?.traek) foelg(tryk.foer); tryk = null; });   // fingeren rullede siden i stedet
+fast.addEventListener('click', () => foelg(null));
+fast.addEventListener('keydown', e => { const d = {ArrowLeft:-1, ArrowRight:1}[e.key]; if (d){ e.preventDefault(); foelg(fulgt + d * (fulgt + d > BRK ? 5e4 : 5e3)); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && fulgt !== null) foelg(null); });
+document.querySelectorAll('[data-lon]').forEach(b => b.addEventListener('click', () => foelg(+b.dataset.lon)));
 
 const hint = document.getElementById('hint');
 if (hint) addEventListener('scroll', () => { if (scrollY > 60) hint.classList.add('gone'); }, {passive:true});
@@ -1234,7 +1337,7 @@ const trin = y => `Marginalskatten efter reglerne i ${y}: ` + MODEL[y].s.map((s,
 stops.forEach(s => {
   const p = document.createElement('p'); p.className = 'sr'; p.textContent = trin(s.big ? STEPS[s.si].y : s.y);
   s.el.querySelector(s.big ? '.card' : 'div').append(p);
-  if (s.big && s.el.id) s.el.querySelector('h3').insertAdjacentHTML('afterbegin', `<span class="sr">${s.el.id.slice(1)}: </span>`);
+  if (s.el.matches('.step[id^="y"]')) s.el.querySelector('h3').insertAdjacentHTML('afterbegin', `<span class="sr">${s.el.id.slice(1)}: </span>`);
 });
 // hårde mellemrum, så tal og enhed ikke skilles ved linjeskift
 const hard = s => s.replace(/(\d) (?=pct\.|kr\.|mio\.|procentpoint|personer|år(?![a-zæøå]))/g, '$1\u00a0').replace(/\b(ca|mio|maks|pr|spm)\. (?=\d|kr\.)/gi, '$1.\u00a0').replace(/§ (?=\d)/g, '§\u00a0')
