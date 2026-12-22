@@ -22,9 +22,17 @@ Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert 
 
 ## Regneark
 
-`marginalskat.xlsx` er dokumentation og supplement til siden. Det regner kurverne ud med formler fra de samme skatteregler og har også et regelsæt uden Aftale om skattereform (november 2026). På arkene *Figur* og *Over tid* vælger man selv år og lønninger og kopierer figuren til et notat. Begge ark har en færdig note til figuren. Arket *Kontrol* sammenligner med Skatteøkonomisk redegørelse 2026, med ministeriets laveste og højeste marginalskat for hvert år 1998–2026 og med siden.
+`marginalskat.xlsx` er dokumentation og supplement til siden. Det regner kurverne ud med formler fra de samme skatteregler og har også et regelsæt uden Aftale om skattereform (november 2026). Farver, figurer og menu er som på siden. Skriften er Arial, fordi et regneark ikke kan have sidens skrift med.
 
-Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser regler, reformtekster og statusdato i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres.
+- *Forside*: 1998 mod 2030, de tre nøgletal og genveje til resten.
+- *Figur* og *Over tid*: Man vælger selv år og lønninger og kopierer figuren og en færdig note til et notat.
+- *Beregn*: marginalskat, gennemsnitsskat og skat i alt for én løn, regnet ud linje for linje.
+- *Regler*, *Regler 2027-niveau* og *Knæk og trin*: alle regler og mellemregninger. Rosa felter er ændret siden året før efter de samme grænser som på siden (`diff` i `index.html`).
+- *Aftaler* og *Metode*: reformoversigten, forudsætninger og kilder.
+- *Kontrol*: sammenligning med Skatteøkonomisk redegørelse 2026, med ministeriets laveste og højeste marginalskat for hvert år 1998–2026 og med siden.
+- *Figurdata*: punkterne bag figurerne. `#I/T` er med vilje og betyder, at der ikke tegnes noget i punktet.
+
+Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser regler, reformtekster og statusdato i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres. Det, der er valgt, når regnearket åbnes, står i `VALG` i scriptet.
 
 ## Før hvert push
 
