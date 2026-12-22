@@ -347,7 +347,8 @@ def build(path,vals=None):
         y,t=B_REGEL[k],T_REGEL[k]; w.write(11+k,13,f'Beregn, regler {k+1}',DL); f(sh,11+k,15,f'=MATCH({t},{TLOK},0)',DN())
         f(sh,11+k,14,f'={y}&IF({her_(TN(6+k))}=1,""," "&{t})',DL)
     f(sh,14,14,f'="Marginalskat fra 1998 til 2030"&IF({ens([her_(TN(q)) for q in (3,4,5)],her_(TN(3))+">1")},", "&LOWER({T_LOEN[0]}),"")',DL); w.write(14,13,'Over tid, titel',DL)
-    w.write(16,0,'Beregn: rækker i den lange tabel',DL)
+    w.write(16,0,'Beregn: rækker i den lange tabel og navne',DL)      # navnene står i en række ligesom tallene på Beregn, ellers læser Excel dem som tre niveauer på samme sted
+    for j in range(3): f(sh,16,4+j,f'=$O${12+j}',DN())
     for j in range(3): f(sh,16,1+j,f'={MATCH(B_REGEL[j])}+{N}*({her_(TN(6+j))}-1)',DN())
     w.write(17,0,'Navn på kurve 1 og 2 står ved (1.000 kr.)',DL)
     for k in range(3): f(sh,17,2+k,f'=8.2*LEN({her_(F_NAVN[k])})+12',DN('0.0'))                                            # navnenes halve bredde i 1.000 kr.
@@ -611,7 +612,7 @@ def build(path,vals=None):
         f(sh,KO,4+i,f'=({skat100.format(v=f"({LOEN_}+100)",**A)}-{A["ialt"]})/100',cal(P1,font_color=MUTE))
     put(sh,16,1,f'=IF(COUNTIF(E8:K8,">=2027")>0,"{STJ[2:]}","")',F(font_size=9,font_color=MUTE,valign='bottom'),12)
     ch=wb.add_chart({'type':'column'})
-    for r,t,farve in ((12,'Marginalskat',RED),(13,'Gennemsnitsskat',NAVY)): ch.add_series({'name':t,'categories':['Figurdata',11,14,13,14],'values':['Beregn',r,4,r,6],'fill':{'color':farve},'border':{'none':True},'gap':70,'overlap':-6,'data_labels':{'value':True,'num_format':P1,'position':'outside_end','font':fnt(9,True,farve)}})
+    for r,t,farve in ((12,'Marginalskat',RED),(13,'Gennemsnitsskat',NAVY)): ch.add_series({'name':t,'categories':['Figurdata',16,4,16,6],'values':['Beregn',r,4,r,6],'fill':{'color':farve},'border':{'none':True},'gap':70,'overlap':-6,'data_labels':{'value':True,'num_format':P1,'position':'outside_end','font':fnt(9,True,farve)}})
     ch.set_x_axis({'num_font':fnt(9,True,NAVY),'line':{'color':NAVY,'width':1.25},'major_tick_mark':'none'}); ch.set_y_axis({'visible':False,'min':0,'max':.75,'major_gridlines':{'visible':False}}); ch.set_title({'none':True})
     ch.set_legend({'position':'top','font':fnt(9,False,NAVY)}); ch.set_size({'width':470,'height':190}); ch.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}}); w.insert_chart(11,7,ch,{'x_offset':34,'object_position':2,'description':'Marginalskat og gennemsnitsskat for de tre regelsæt'})
 
