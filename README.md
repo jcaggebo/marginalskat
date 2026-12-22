@@ -12,7 +12,7 @@ Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert 
 
 ## Indhold
 
-1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år (1998, 2002, 2004, 2009, 2010, 2013, 2018, 2022, 2025, 2026 og 2029) har et kort med reformen, hvornår den blev aftalt og indfaset. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Slutkortet viser ændringen siden 1998 fordelt på lønniveau, med Aftale om skattereform (november 2026) og med gældende regler.
+1. **Tidslinjen.** Hvert år fra 1998 til 2029 er et stop, og til sidst kommer en sammenligning af 1998 og 2030. En fast figur skifter ved hvert stop. Den grå kurve viser altid året før, og den stiplede kurve viser 1998. De store år (1998, 2002, 2004, 2009, 2010, 2013, 2018, 2022, 2025, 2026 og 2029) har et kort med reformen, hvornår den blev aftalt og indfaset. De øvrige år viser, hvad der indfases, og de konkrete ændringer. Slutkortet viser ændringen fra 1998 til reglerne i 2030 fordelt på lønniveau. 2030 er med Aftale om skattereform (november 2026), som ikke er vedtaget.
 
    Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Almindelig regulering, afrunding, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag det meste af ændringen, og skal udvides, når der kommer nye aftaler. Hvad der ellers sker i et lille år, står i `EVENTS` og `HEAD`. Farvede felter tegnes kun, når de er brede nok til at kunne ses, og ikke når de kun skyldes afrunding. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering og afrunding. Kommuneskatten vises, når den ændrer sig mindst 0,05 procentpoint.
 
@@ -88,7 +88,7 @@ Bevægelsen følger reglerne: Grænser glider til siden, satser går op og ned, 
 
 Et tryk på figuren vælger en løn. Linjen og tallet bliver stående, mens man ruller gennem årene. Et træk til siden (eller piletasterne) flytter lønnen, og krydset eller Esc fjerner den. Årstallet over figuren tæller til det nye år og er også en menu med alle år. Drejes telefonen, bliver man ved det samme år.
 
-En lille figur i toppen viser 1998 mod 2030. Den tegnes af samme funktion som reformernes små figurer (`drawSmall`).
+Figuren i toppen (1998 mod 2030) og reformernes figurer tegnes af samme funktion som hovedfiguren (`tegnFast`), så alle figurer altid har samme formatering. I reformernes figurer viser prikker og navne de grænser og fradrag, som netop den reform har ændret (`AFTALT`).
 
 Farverne følger Skatteministeriets figurer: navy `#14143c`, vinrød `#97082e`, lavendelgrå `#72728a` og boksfarven `#f0eded`. Stigninger er skraverede, så de kan skelnes fra fald ved nedsat farvesyn. Skriften er Archivo (SIL Open Font License), som ligger i `index.html` skåret til én bredde, vægt 400–700 og dansk tekst. Browsere, der ikke kender `light-dark()`, får det lyse tema.
 
