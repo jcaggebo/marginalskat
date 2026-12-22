@@ -17,20 +17,22 @@ Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert 
    Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Almindelig regulering, afrunding, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag det meste af ændringen, og skal udvides, når der kommer nye aftaler. Hvad der ellers sker i et lille år, står i `EVENTS` og `HEAD`. Farvede felter tegnes kun, når de er brede nok til at kunne ses, og ikke når de kun skyldes afrunding. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering og afrunding. Kommuneskatten vises, når den ændrer sig mindst 0,05 procentpoint.
 
    Årstallene er links, så man kan sende et link til et bestemt år (`#y2010`). Aftalens navn på et kort åbner reformen i oversigten, og hver reform har links tilbage til tidslinjen.
-2. **Reformerne én for én.** Udfoldelig oversigt over 17 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Til sidst er fire aftaler, der ikke ændrer figuren, samlet i ét punkt. Alle har de konkrete ændringer, og de største har også en figur før og efter og en beregnet liste over ændrede satser og grænser. Teksten bruger aftalernes prisniveau og personlig indkomst, mens figurer og lister bruger 2027-niveau og løn.
-3. **Metode og kilder.** Antagelser, skatteregler for alle år, kilder og et link til regnearket.
+2. **Enlige forsørgere og seniorer.** Et kort afsnit om de to grupper, der har et ekstra beskæftigelsesfradrag. Figuren sammenligner en enlig forsørger med lønmodtageren uden børn efter reglerne i 2030, og tabellen viser marginalskatten ved 400.000 kr. i udvalgte år. Satser og maksimale fradrag står i `EKSTRA` i `index.html`.
+3. **Reformerne én for én.** Udfoldelig oversigt over 17 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Til sidst er fire aftaler, der ikke ændrer figuren, samlet i ét punkt. Alle har de konkrete ændringer, og de største har også en figur før og efter og en beregnet liste over ændrede satser og grænser. Teksten bruger aftalernes prisniveau og personlig indkomst, mens figurer og lister bruger 2027-niveau og løn.
+4. **Metode og kilder.** Antagelser, skatteregler for alle år, kilder og et link til regnearket.
 
 ## Regneark
 
 `marginalskat.xlsx` er dokumentation og supplement til siden. Det regner kurverne ud med formler fra de samme skatteregler og har også et regelsæt uden Aftale om skattereform (november 2026). Farver, figurer og menu er som på siden. Skriften er Arial, fordi et regneark ikke kan have sidens skrift med.
 
 - *Forside*: 1998 mod 2030, de tre nøgletal og genveje til resten.
-- *Figur* og *Over tid*: Man vælger selv år og lønninger og kopierer figuren og en færdig note til et notat.
+- *Figur* og *Over tid*: Man vælger selv år, lønninger og persontyper og kopierer figuren og en færdig note til et notat.
 - *Beregn*: marginalskat, gennemsnitsskat og skat i alt for én løn, regnet ud linje for linje.
+- Persontypen vælges i det lille felt under hvert år eller hver løn: lønmodtager uden børn, enlig forsørger, senior og en kommune med lav eller høj kommuneskat. De to kommuneskatter er den laveste og højeste sats i 2027 (`KOM` i `byg_regneark.py`). De kan rettes nederst på arket *Regler*, og forskellen til gennemsnittet i 2027 bruges i alle år.
 - *Regler*, *Regler 2027-niveau* og *Knæk og trin*: alle regler og mellemregninger. Rosa felter er ændret siden året før efter de samme grænser som på siden (`diff` i `index.html`).
 - *Aftaler* og *Metode*: reformoversigten, forudsætninger og kilder.
-- *Kontrol*: sammenligning med Skatteøkonomisk redegørelse 2026, med ministeriets laveste og højeste marginalskat for hvert år 1998–2026 og med siden.
-- *Figurdata*: punkterne bag figurerne. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Det kræver, at aksen er en datoakse. `#I/T` er med vilje og betyder, at der ikke tegnes noget i punktet.
+- *Kontrol*: sammenligning med Skatteøkonomisk redegørelse 2026, med ministeriets laveste og højeste marginalskat for hvert år 1998–2026, med ministeriets marginalskat for enlige forsørgere 2014–2025 og med siden.
+- *Figurdata*: punkterne bag figurerne og længst til højre satser, knæk og trin for alle persontyper. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Det kræver, at aksen er en datoakse. `#I/T` er med vilje og betyder, at der ikke tegnes noget i punktet.
 
 Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser regler, reformtekster og statusdato i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres. Det, der er valgt, når regnearket åbnes, står i `VALG` i scriptet.
 
@@ -67,7 +69,7 @@ Mellem to knækpunkter stiger skatten lineært. Marginalskatten på hvert trin e
 
 Antagelser:
 
-- Ugift lønmodtager uden børn og uden andre indkomster eller fradrag.
+- Ugift lønmodtager uden børn og uden andre indkomster eller fradrag. Enlige forsørgere og seniorer adskiller sig kun ved det ekstra beskæftigelsesfradrag. En senior er en lønmodtager med højst fem år til folkepensionsalderen. Aftrapning af ydelser er ikke med.
 - Landsgennemsnitlig kommuneskat ekskl. kirkeskat. For 2007–2025 er det ministeriets gennemsnit med tre decimaler. Før 2007 findes kun én decimal (1998: to). For 2026 og frem bruges 25,05 pct. som i Skatteøkonomisk redegørelse 2026.
 - Løn er før arbejdsmarkedsbidrag og uden pensionsindbetalinger. Figuren viser skalamarginalskatten, ikke ministeriets faktiske marginalskat.
 - Særlig pensionsopsparing (1 pct.) er med i 1999–2001.
@@ -75,7 +77,7 @@ Antagelser:
 - 2027–2030 følger Aftale om skattereform (november 2026). Den er ikke vedtaget (status pr. 22. december 2026). Et lovudkast, der bl.a. afskaffer mellemskatten, er i høring til 11. januar 2027. Toptopskatten skal afskaffes i et senere lovforslag. Figuren forudsætter aftalen.
 - Grænser for mellem-, top- og toptopskat vises som løn før arbejdsmarkedsbidrag, ligesom figurens akse. Tabellen i metodeafsnittet viser dem som personlig indkomst.
 
-Modellen rammer ministeriets laveste og højeste marginalskat for hvert år 1998–2026 inden for 0,1 procentpoint. Ministeriets laveste er uden jobfradrag. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
+Modellen rammer ministeriets laveste og højeste marginalskat for hvert år 1998–2026 inden for 0,1 procentpoint. Ministeriets laveste er uden jobfradrag. For enlige forsørgere rammer den ministeriets laveste marginalskat for hvert år 2014–2025 inden for 0,05 procentpoint, både uden og med jobfradrag. Knækpunkterne svarer til figur 3.1 i *Skatteøkonomisk redegørelse 2026* inden for ca. 300 kr.
 
 ## Kilder
 
@@ -90,6 +92,9 @@ Alle kilder er offentlige og helst fra Skatte- og Vækstministeriet. Private fir
 - Skatte- og Vækstministeriet: *Skatteøkonomisk redegørelse 2026*, kapitel 3 og boks 3A.1.
 - Skatte- og Vækstministeriet: *Skatteøkonomisk redegørelse 2025*, figur 5.2.
 - Skatte- og Vækstministeriet: *Aftale om skattereform* (november 2026), aftaletekst og faktaark om ændringer i satser og beløbsgrænser.
+- Skatte- og Vækstministeriet: *Ligningsloven*, satser og beløbsgrænser for 2026 og 2027 (enlige forsørgere og seniorer).
+- Skatte- og Vækstministeriet: faktaark om det ekstra beskæftigelsesfradrag til seniorer (finansloven for 2026).
+- Skatte- og Vækstministeriet: *Kommuneskatteprocenter og grundskyldspromiller, top 20, 2027* (kun regnearket).
 - Skatte- og Vækstministeriet: lovforslag L 204 (2021-22) om midlertidigt højere maksimalt beskæftigelsesfradrag i 2022 og 2023.
 - Folketinget: lovforslag L 52 (2000-01) om uændret personfradrag i 2001.
 - Høringsportalen: Lov om ændring af personskatteloven, selskabsskatteloven m.fl. (høringsfrist 11. januar 2027).
