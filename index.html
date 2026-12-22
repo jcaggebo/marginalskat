@@ -1118,17 +1118,21 @@ function felter(f, gf, vis){
   return {dn, up};
 }
 // Skiftet mellem to år begynder, hvor kurven er lige nu, også midt i et andet skift. Slutfiguren begynder ved 1998 og falder på plads ved 2030
+let sidst = null;   // det år, kurven senest viste
 function render(animate){
   cancelAnimationFrame(anim);
   view = viewFor();
   const glid = animate && shown && !reduce.matches, vent = view.cmp ? 200 : 0, dur = view.cmp ? 1200 : 750;
+  // Kommer kurven fra et andet år end det, den sammenlignes med (årsmenuen, eller når man ruller tilbage), toner felterne først frem til sidst
+  const andetAar = glid && !view.cmp && sidst !== view.g; sidst = view.y;
   noteDelay = glid ? vent + Math.round(dur * .8) : 0; foelger = [];
   drawStatic();
+  if (andetAar) svg.querySelectorAll('#dn, #up').forEach(e => { e.classList.add('nt'); e.style.animationDelay = noteDelay + 'ms'; });
   const z = hopFor(view.y), a = !glid ? z : view.cmp ? hopFor(view.g) : shown, gf = view.g ? fnOf(view.g) : null, vis = felter(kurve(z), gf);
   legendFor(vis);
   const billede = e => {
     shown = mix(a, z, e);
-    const f = kurve(shown), felt = e < 1 ? felter(f, gf, vis) : vis;
+    const f = kurve(shown), felt = e < 1 && !andetAar ? felter(f, gf, vis) : vis;
     svg.querySelector('#curP').setAttribute('d', stepPath(f.b, f.v, geo));
     svg.querySelector('#dn').setAttribute('d', felt.dn); svg.querySelector('#up').setAttribute('d', felt.up);
     foelger.forEach(q => q(shown, f, e));
