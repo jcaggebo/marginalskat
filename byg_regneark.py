@@ -548,16 +548,21 @@ def build(path,vals=None):
       ('Uden aftalen','Gældende regler med beløb for 2027. Satser og grænser er de samme som i 2027 med aftalen bortset fra mellemskattegrænsen, som er 659.900 kr. i stedet for 673.900 kr.'),
       ('Særlige år','Beløbene i 2010–2013 blev ikke reguleret. De omregnes med den underliggende reguleringsprocent, så grænserne falder i 2027-niveau.')]: raekke(a,b)
     sek('Kilder')
-    for a,b,u in [('Satser og grænser','Skatte- og Vækstministeriet: Centrale skattesatser i skattelovgivningen (tidsserier) og tilsvarende tidsserier for beløbsgrænser','https://svmn.dk/tal-og-metode/satser/tidsserier/centrale-skattesatser-i-skattelovgivningen-2018-2024'),
+    for a,b,u in [('Satser og grænser til 2024','Skatte- og Vækstministeriet: Centrale skattesatser i skattelovgivningen (tidsserier) og tilsvarende tidsserier for beløbsgrænser','https://svmn.dk/tal-og-metode/satser/tidsserier/centrale-skattesatser-i-skattelovgivningen-2018-2024'),
+      ('Satser 2025 og 2026','Skatte- og Vækstministeriet: Centrale skattesatser i skattelovgivningen 2025','https://svmn.dk/tal-og-metode/satser/tidsserier/centrale-skattesatser-i-skattelovgivningen-2025'),
+      ('Beløbsgrænser 2025–2026','Skatte- og Vækstministeriet: Beløbsgrænser, der reguleres efter personskattelovens § 20, 2025–2026','https://svmn.dk/tal-og-metode/satser/regulering-af-beloebsgraenser/beloebsgraenser-i-skattelovgivningen-der-reguleres-efter-personskattelovens-20-2025-2026'),
+      ('Beløbsgrænser 2026–2027','Skatte- og Vækstministeriet: Beløbsgrænser, der reguleres efter personskattelovens § 20, 2026–2027','https://svmn.dk/tal-og-metode/satser/regulering-af-beloebsgraenser/beloebsgraenser-i-skattelovgivningen-der-reguleres-efter-personskattelovens-20-2026-2027'),
+      ('Gældende regler i 2027','Skatte- og Vækstministeriet: Personskatteloven, satser og beløbsgrænser for 2026 og 2027','https://svmn.dk/tal-og-metode/satser/satser-og-beloebsgraenser-i-lovgivningen/personskatteloven'),
       ('Reguleringstal','Skatte- og Vækstministeriet: Reguleringstallet i PSL § 20 – en historisk oversigt','https://svmn.dk/tal-og-metode/satser/skattehistorik/reguleringstallet-i-psl-20-en-historisk-oversigt'),
-      ('2026-satser','Skattestyrelsen: Bundskat, mellemskat, topskat og toptopskat','https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat'),
       ('Marginalskat pr. år','Skatte- og Vækstministeriet: Marginalskatteprocenter siden 1993','https://svmn.dk/tal-og-metode/satser/tidsserier/marginalskatteprocenter-siden-1993'),
       ('Kommuneskat fra 2007','Skatte- og Vækstministeriet: Kommuneskatter, gennemsnitsprocenter siden 2007','https://svmn.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenter-siden-2007'),
-      ('Kommuneskat før 2007','Skatte- og Vækstministeriet: Kommuneskatter, gennemsnitsprocenter 1977–2006. 1998 er fra Det kommunale budget 1999','https://svmn.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenter-1977-2006'),
-      ('2027 uden aftalen','Deloitte: Skattegrænser for 2027 (mellemskattegrænse 659.900 kr.)','https://www.deloitte.com/dk/en/services/tax/perspectives/skattegraenser-for-2027.html'),
+      ('Kommuneskat før 2007','Skatte- og Vækstministeriet: Kommuneskatter, gennemsnitsprocenter 1977–2006. 1998 er fra Indenrigsministeriet, Det kommunale budget 1999','https://svmn.dk/tal-og-metode/satser/statistik-i-kommunerne/kommuneskatter-gennemsnitsprocenter-1977-2006'),
       ('Aftaler og kontroltal','Skatte- og Vækstministeriet: Skatteøkonomisk redegørelse 2026, kapitel 3 og boks 3A.1','https://svmn.dk/media/gilfc2rp/skatteoekonomisk-redegoerelse-2026.pdf'),
-      ('Aftalen fra november 2026','PwC: Regeringen har indgået aftale om en skattereform','https://www.pwc.dk/da/artikler/2026/11/regeringen-har-indgaaet-aftale-om-en-skattereform.html'),
-      ('Kode og nyeste version','GitHub: jcaggebo/marginalskat','https://github.com/jcaggebo/marginalskat')]: raekke(a,b,u)
+      ('Aftalen fra november 2026','Skatte- og Vækstministeriet: Aftale om skattereform, aftaletekst','https://svmn.dk/media/pxscl3pa/aftaletekst-skattereform.pdf'),
+      ('Satser med aftalen','Skatte- og Vækstministeriet: Aftale om skattereform, faktaark om ændringer i satser og beløbsgrænser','https://svmn.dk/media/5hwcagey/faktaark_-aendringer-i-satser-og-beloebsgraenser.pdf'),
+      ('Lovudkast i høring','Høringsportalen: Lov om ændring af personskatteloven, selskabsskatteloven m.fl.','https://hoeringsportalen.dk/Hearing/Details/71954'),
+      ('Fradrag i 2022 og 2023','Skatte- og Vækstministeriet: Lovforslag L 204 (2021-22), midlertidigt højere maksimalt beskæftigelsesfradrag','https://svmn.dk/love/lovforslag/lovforslag-2021-22/l-204-forslag-til-lov-om-aendring-af-lov-om-afgift-af-elektricitet-og-ligningsloven'),
+      ('Personfradrag i 2001','Folketinget: Lovforslag L 52 (2000-01), uændret personfradrag','https://folketingstidende.dk/samling/20001/lovforslag/L52/20001_L52_som_fremsat.pdf')]: raekke(a,b,u)
 
     # ---------------- Forside ----------------
     sh='Forside'; w=ws[sh]; net(sh,None,None)

@@ -79,15 +79,19 @@ Modellen rammer ministeriets laveste og højeste marginalskat for hvert år 1998
 
 ## Kilder
 
-- Skatte- og Vækstministeriet: tidsserier for centrale skattesatser og beløbsgrænser.
+Alle kilder er offentlige og helst fra Skatte- og Vækstministeriet. Private firmaer bruges ikke som kilde.
+
+- Skatte- og Vækstministeriet: tidsserier for centrale skattesatser (til 2024 og 2025–2026) og beløbsgrænser (til 2024).
+- Skatte- og Vækstministeriet: *Beløbsgrænser i skattelovgivningen, der reguleres efter personskattelovens § 20*, 2025–2026 og 2026–2027.
+- Skatte- og Vækstministeriet: *Personskatteloven*, gældende satser og beløbsgrænser for 2026 og 2027.
 - Skatte- og Vækstministeriet: *Reguleringstallet i PSL § 20 – en historisk oversigt*.
 - Skatte- og Vækstministeriet: *Marginalskatteprocenter siden 1993*.
 - Skatte- og Vækstministeriet: *Kommuneskatter – gennemsnitsprocenter siden 2007* og *1977–2006*. 1998: Indenrigsministeriet, *Det kommunale budget 1999*.
 - Skatte- og Vækstministeriet: *Skatteøkonomisk redegørelse 2026*, kapitel 3 og boks 3A.1.
-- Skatteministeriet: *Marginal- og gennemsnitsskatter i Danmark*, figur 5.2.
-- Skattestyrelsen: satser for bund-, mellem-, top- og toptopskat.
-- PwC: omtale af Aftale om skattereform (november 2026).
-- Aftaletekst: Kompensation af borgere for stigende energipriser (juni 2022), og lovforslag L 52 (2000-01) om uændret personfradrag i 2001.
+- Skatte- og Vækstministeriet: *Skatteøkonomisk redegørelse 2025*, figur 5.2.
+- Skatte- og Vækstministeriet: *Aftale om skattereform* (november 2026), aftaletekst og faktaark om ændringer i satser og beløbsgrænser.
+- Skatte- og Vækstministeriet: lovforslag L 204 (2021-22) om midlertidigt højere maksimalt beskæftigelsesfradrag i 2022 og 2023.
+- Folketinget: lovforslag L 52 (2000-01) om uændret personfradrag i 2001.
 - Høringsportalen: Lov om ændring af personskatteloven, selskabsskatteloven m.fl. (høringsfrist 11. januar 2027).
 
 ## Udseende
