@@ -1547,14 +1547,16 @@ function lonfigur(F){
 // el: figuren, fra: værdien ved et tryk, vaelg: hvad der skal ske, valgt: det, der er valgt nu, vis: tallene under musen
 function trykbar(el, fra, vaelg, valgt, vis){
   let tryk = null;
+  const medMus = e => { if (e.pointerType === 'mouse') vis(e); };
+  // tallene under musen vises igen efter valget, så de står under mærket og ikke dækker det. Linjen under musen er ikke nødvendig dér
+  const nyt = e => { vaelg(fra(e)); medMus(e); el.querySelector('#cross, .cross').setAttribute('opacity', 0); };
   el.addEventListener('pointerdown', e => { if (!e.button) tryk = {x:e.clientX, foer:valgt(), traek:false}; });
   el.addEventListener('pointermove', e => {
-    if (e.pointerType === 'mouse') vis(e);
-    if (!tryk || (!tryk.traek && Math.abs(e.clientX - tryk.x) < 5)) return;
+    if (!tryk || (!tryk.traek && Math.abs(e.clientX - tryk.x) < 5)) return medMus(e);
     if (!tryk.traek){ tryk.traek = true; el.setPointerCapture(e.pointerId); }
-    vaelg(fra(e));
+    nyt(e);
   });
-  el.addEventListener('pointerup', e => { if (tryk && !tryk.traek) vaelg(fra(e)); tryk = null; });
+  el.addEventListener('pointerup', e => { if (tryk && !tryk.traek) nyt(e); tryk = null; });
   el.addEventListener('pointercancel', () => { if (tryk?.traek) vaelg(tryk.foer); tryk = null; });   // fingeren rullede siden i stedet
   el.addEventListener('pointerleave', () => skjul?.());
 }
