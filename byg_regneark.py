@@ -323,7 +323,7 @@ def build(path,vals=None):
     SP={n:i for i,n in enumerate('x sted k1 k2 k3 mindste fald stigning n1o n1u n2o n2u n3o n3u pr1 pr2 t1o t1u t2o t2u brud kilde _ fx fsted a98 a30 fmindste ffald fstigning fn98 fn30 fbrud fkilde _ aar o1 o2 o3 otop l400 l650 top slut4 slut6 sluttop _ hx hk1 hk2 hk3 _ hvad px pp pa pb pv om on pd mn1 mx1 mn2 mx2 mn3 mx3 bo bu fo fu l1 l2 l3 l4 r1 r2 r3 r4 c1 c2 c3 c4 bedst'.split())}      # kolonnerne
     HX=[2.5*i for i in range(501)]; B=lambda n: cn(SP[n]); omr=lambda n,antal=len(HX): f'${B(n)}${g1}:${B(n)}${G0+antal}'
     tabel(sh,'Tallene bag figurerne','Her er intet, du behøver at rette. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Over 1 mio. kr. er aksen trykket sammen. #I/T betyder, at der ikke skal tegnes noget i punktet. Længst til højre står satser, knæk og trin for alle persontyper.',12,10)
-    w.freeze_panes(1,1); w.set_column_pixels(0,0,210); w.set_column_pixels(1,LT['fak'],92); w.set_column_pixels(13,14,150); w.set_column_pixels(17,18,150); w.set_column_pixels(LT['type'],LT['type'],150); rk(sh,{3:14})
+    w.freeze_panes(1,1); w.set_column_pixels(0,0,210); w.set_column_pixels(1,LT['fak'],92); w.set_column_pixels(13,14,150); w.set_column_pixels(17,18,150); w.set_column_pixels(LT['type'],LT['type'],150); rk(sh,{3:14,4:30})
     F_KURVE,F_NIV,F_NAVN,F_TITEL,F_LOEN=[f'{FD}$Q${6+q}' for q in range(3)],'Figur!$K$8',[NV(0),NV(1),NV(2)],'Figur!$D$11','Figur!$I$15'
     B_REGEL=['Beregn!$E$8','Beregn!$H$8','Beregn!$K$8']; O_LOEN=["$B$8","$E$8","$H$8"]; T0=12        # T0: første år på arket Over tid
     DL=F(font_size=9,font_color=MUTE); DN=lambda nf='General': F(font_size=9,num_format=nf,align='right'); DH=F(font_size=9,bold=True,align='right',valign='bottom',text_wrap=True,**LN); DHL=F(font_size=9,bold=True,valign='bottom',**LN)
@@ -365,7 +365,7 @@ def build(path,vals=None):
         f(sh,11+k,14,f'={y}&IF({her_(TN(6+k))}=1,""," "&{t})',DL)
     f(sh,14,14,f'="Marginalskat fra 1998 til 2030"&IF({ens([her_(TN(q)) for q in (3,4,5)],her_(TN(3))+">1")},", "&LOWER({T_LOEN[0]}),IF({ens([f"\'Over tid\'!{c}" for c in O_LOEN],None)}," ved en løn på "&FIXED(\'Over tid\'!{O_LOEN[0]},0)&" kr.",""))',DL); w.write(14,13,'Over tid, titel',DL)
     w.write(15,13,'Over tid, højeste',DL); f(sh,15,14,f'="Højeste marginalskat"&IF(AND({her_(TN(3))}={her_(TN(4))},{her_(TN(4))}={her_(TN(5))}),"",IF(MAX({her_(TN(3))}:{her_(TN(5))})>3," (gennemsnitskommune)",""))',DL)
-    w.write(16,0,'Beregn: rækker i den lange tabel og navne',DL)      # navnene står i en række ligesom tallene på Beregn, ellers læser Excel dem som tre niveauer på samme sted
+    w.write(16,0,'Beregn: rækker og navne',DL)      # navnene står i en række ligesom tallene på Beregn, ellers læser Excel dem som tre niveauer på samme sted
     for j in range(3): f(sh,16,4+j,f'=$O${12+j}',DN())
     for j in range(3): f(sh,16,1+j,f'={MATCH(B_REGEL[j])}+{N}*({her_(TN(6+j))}-1)',DN())
     # Den valgte løn og de fem tekster i figuren: marginalskatten ved prikkerne og kurvernes navne. Hver tekst har et usynligt punkt, som navnet hænger på
@@ -472,7 +472,7 @@ def build(path,vals=None):
                 faelles=f'ABS({X}-450)/2000+IF(OR({X}-{GB_}<0,{X}+{GB_}>1000),3,0)'; ens_=f'IF({c_["pd"]}<0.002,1.5,IF({c_["pd"]}<0.012,0.5,0.3))'
                 g('fo',f'{faelles}+IF({c_["bo"]}<>{c_["pv"]},0.3,0)+IF({c_["pv"]}>={c_["om"]}+0.002,0,{ens_})'); g('fu',f'{faelles}+IF({c_["bu"]}<>{c_["pv"]},0.3,0)+IF({c_["pv"]}<={c_["on"]}-0.002,0,{ens_})+IF(AND($B$7=0,$B$8=0),0.2,0)')
             else:                                                  # tallet står lidt længere fra kurven, så det går fri af prikken
-                g('bo',f'{c_["pv"]}+0.0055'); g('bu',f'{c_["pv"]}-0.0055'); faelles=f'{0.35 if i else 0}+IF(OR({X}<0,{X}>1250),9,IF(OR(({X}>1000)<>($S$17>1000),AND($S$17<=1000,{X}>990)),5,0))'
+                g('bo',f'{c_["pv"]}+0.0055'); g('bu',f'{c_["pv"]}-0.0055'); faelles=f'{0.35 if i else 0}+IF(OR({X}<0,{X}>1250),9,IF(OR(({X}>1000)<>($S$17>1000),AND($S$17<=1000,{X}>990)),5,IF({X}<50,0.6,0)))'
                 g('fo',f'{faelles}+IF({c_["pv"]}>={c_["om"]}+0.002,0,0.4)'); g('fu',f'{faelles}+IF({c_["pv"]}<={c_["on"]}-0.002,0,0.4)+IF(AND($B$7=0,$B$8=0),0.2,0)')
             for n,a in ((1,f'{c_["bo"]}+{LUFT}'),(2,f'{c_["bo"]}+{LUFT+RAEKKE:.4f}'),(3,f'{c_["bu"]}-{LUFT+HOEJ:.4f}'),(4,f'{c_["bu"]}-{LUFT+HOEJ+RAEKKE:.4f}')):
                 g(f'l{n}',a); L_=c_[f'l{n}']; g(f'r{n}','+'.join(f'({c_[f"mx{j}"]}>={L_})*({c_[f"mn{j}"]}<={L_}+{HOEJ})' for j in (1,2,3)),'0')
@@ -506,7 +506,7 @@ def build(path,vals=None):
         for n,navn,farve,bred,streg in kol['kurver']: ny(linje,n,name=navn,line={'color':farve,'width':bred,'dash_type':streg},marker={'type':'none'})
         for n,navn,farve,plads in kol['navne']: ny(linje,n,name=navn,data_labels={'series_name':True,'position':plads,'font':fnt(10,True,farve)},**usynlig)
         for n,farve in kol.get('prikker',[]):                       # hule ringe som på siden: en farvet prik med en mindre, hvid prik oven på. Så vises de ens i alle programmer
-            for str_,f_ in ((10,farve),(5,'#FFFFFF')): ny(linje,n,name='Valgt løn',line={'none':True},marker={'type':'circle','size':str_,'fill':{'color':f_},'border':{'none':True}})
+            for str_,f_ in ((10,farve),(6,'#FFFFFF')): ny(linje,n,name='Valgt løn',line={'none':True},marker={'type':'circle','size':str_,'fill':{'color':f_},'border':{'none':True}})
         if til>1000: ny(linje,kol['brud'],name=f"=Figurdata!${B('brud')}$24",data_labels={'series_name':True,'position':'center','font':fnt(11,True,NAVY)},**usynlig)
         flade.combine(linje); top=64 if titel else 34; bund=52
         if titel: flade.set_title({'name':'='+titel,'name_font':fnt(12,True,NAVY),'overlay':True,'layout':{'x':.012,'y':10/hoej}})
@@ -792,7 +792,7 @@ def build(path,vals=None):
     put(sh,4,1,'Marginalskattens\nhistorie i tal',F(bold=True,font_size=30,text_wrap=True,valign='top'),6)
     put(sh,6,1,'Regnearket bag hjemmesiden. Lav dine egne figurer, beregn skatten af en løn, og slå reglerne op år for år. Tallene her gælder en lønmodtager i en gennemsnitskommune. Du kan også vælge enlige forsørgere og seniorer.',F(font_size=12,font_color=MUTE,text_wrap=True,valign='top'),6)
     put(sh,7,1,'Se hjemmesiden  →',F(bold=True,font_color=RED,valign='top'),2,url=SIDE,tip=SIDE); put(sh,7,3,'Nyeste version på GitHub  →',F(bold=True,font_color=RED,valign='top'),5,url='https://github.com/jcaggebo/marginalskat',tip='https://github.com/jcaggebo/marginalskat')
-    rig(sh,2,7,[F(bold=True,font_size=11,font_color=RED),'1998 mod 2030',F(bold=True,font_size=11),' · Med Aftale om skattereform (november 2026), ikke vedtaget'],F(text_wrap=True,valign='top'),12,3)
+    rig(sh,2,7,[F(bold=True,font_size=11,font_color=RED),'1998 mod 2030',F(bold=True,font_size=11),'\nMed Aftale om skattereform (november 2026), ikke vedtaget'],F(text_wrap=True,valign='top'),12,3)
     w.insert_chart(4,7,trinfigur({'kat':('fsted',N2),'brud':'fbrud','mindste':'fmindste','fald':'ffald','stigning':'fstigning','kurver':[('a98','1998',NAVY,2.5,'solid'),('a30','2030',RED,2.5,'solid')],'navne':[('fn98','1998',NAVY,'above'),('fn30','2030',RED,'below')],'titel':'Løn før arbejdsmarkedsbidrag, 1.000 kr. (2027-niveau)','tx':.24},516,276),{'object_position':2,'description':'Marginalskat efter løn i 1998 og 2030. Kurven for 2030 ligger under kurven for 1998 på næsten alle lønniveauer'})
     for c in range(1,13): w.write_blank(9,c,None,F(top=2,top_color=NAVY))
     def udvikling(n,slut):                                         # lille kurve 1998–2030 uden akser
