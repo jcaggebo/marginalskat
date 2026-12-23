@@ -1,6 +1,6 @@
 # Marginalskattens historie 1998–2030
 
-En side, der viser, hvordan skattereformerne siden 1998 har ændret marginalskatten for en dansk lønmodtager. Det er skatten af den sidst tjente krone ved forskellige lønniveauer.
+En side, der viser, hvordan skattereformerne siden 1998 har ændret marginalskatten for en dansk lønmodtager. Det er skatten af den sidst tjente krone ved forskellige lønniveauer. Et afsnit viser også udviklingen i gennemsnitsskatten, dvs. den samlede skat i procent af lønnen.
 
 Hele siden ligger i `index.html`, også skriften. Den henter intet udefra og kan åbnes direkte i en browser. Lavet af Jens Christian Bendixen Aggebo som privatperson. Siden er ikke udgivet eller godkendt af Skatte- og Vækstministeriet, og det står også øverst på siden, i delebilledet og i regnearkets noter.
 
@@ -17,9 +17,10 @@ Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert 
    Prikkerne markerer kun knæk, der er nye, flyttet eller forsvundet siden året før som følge af en aftale. Topskattegrænsen får derfor ingen prik i 2029, hvor kun satsen ændres. Almindelig regulering, kommuneskat og særlig pensionsopsparing giver ingen prik. Nulregulering tæller med, fordi den er aftalt. Tabellen `AFTALT` i `index.html` viser, hvilken aftale der står bag det meste af ændringen, og skal udvides, når der kommer nye aftaler. Hvad der ellers sker i et lille år, står i `EVENTS` og `HEAD`. Farvede felter tegnes og forklares kun, når de er store nok til at kunne ses. Slutfigurens eneste stigning er altid med, fordi teksten omtaler den. Listerne med årets ændringer er bredere og viser alle ændringer i reglerne ud over almindelig regulering. Kommuneskatten vises, når den ændrer sig mindst 0,05 procentpoint.
 
    Årstallene er links, så man kan sende et link til et bestemt år (`#y2010`). Aftalens navn på et kort åbner reformen i oversigten, og hver reform har links tilbage til tidslinjen.
-2. **Enlige forsørgere og seniorer.** Et kort afsnit om de to grupper, der har et ekstra beskæftigelsesfradrag. To ens figurer sammenligner hver gruppe med øvrige lønmodtagere efter reglerne i 2030 og med 1998 (stiplet). Tabellen viser marginalskatten ved 400.000 kr. i udvalgte år og ændringen fra 1998 til 2030. Øvrige lønmodtagere er alle uden et ekstra fradrag, fx forældre i par. Det er dem, resten af siden viser. Satser og grundbeløb står i `EKSTRA` i `index.html`.
-3. **Reformerne én for én.** Udfoldelig oversigt over 17 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Til sidst er fire aftaler, der ikke ændrer figuren, samlet i ét punkt. Alle har de konkrete ændringer, og de største har også en figur før og efter og en beregnet liste over ændrede satser og grænser. Teksten bruger aftalernes prisniveau og personlig indkomst, mens figurer og lister bruger 2027-niveau og løn.
-4. **Metode og kilder.** Antagelser, skatteregler for alle år, kilder og et link til regnearket.
+2. **Gennemsnitsskat.** En figur med gennemsnitsskatten hvert år fra 1998 til 2030, en tabel og to korte tekster. Den røde kurve er 650.000 kr. eller den løn, man følger på tidslinjen. De to andre er til sammenligning. Lønnen vælges i figurens overskrift, og et tryk på figuren vælger et år. Så skriver teksten under figuren, hvad der ændrede skatten det år. Den bruger tidslinjens overskrift for året, undtagen i de år, hvor noget andet betyder mere for gennemsnitsskatten. De tekster står i `GAARSAG` i `index.html` og skal rettes, når reglerne ændres. Aksen begynder ved 30 pct., fordi ændringerne ellers er svære at se, og lavere ved de laveste lønninger. Det står i noten under figuren. Tabellen har også ændringen i marginalskatten, så de to kan sammenlignes.
+3. **Enlige forsørgere og seniorer.** Et kort afsnit om de to grupper, der har et ekstra beskæftigelsesfradrag. To ens figurer sammenligner hver gruppe med øvrige lønmodtagere efter reglerne i 2030 og med 1998 (stiplet). Tabellen viser marginalskatten ved 400.000 kr. i udvalgte år og ændringen fra 1998 til 2030. Øvrige lønmodtagere er alle uden et ekstra fradrag, fx forældre i par. Det er dem, resten af siden viser. Satser og grundbeløb står i `EKSTRA` i `index.html`.
+4. **Reformerne én for én.** Udfoldelig oversigt over 17 reformer og justeringer, ordnet efter det år, hvor de begynder at virke. Til sidst er fire aftaler, der ikke ændrer figuren, samlet i ét punkt. Alle har de konkrete ændringer, og de største har også en figur før og efter og en beregnet liste over ændrede satser og grænser. Teksten bruger aftalernes prisniveau og personlig indkomst, mens figurer og lister bruger 2027-niveau og løn.
+5. **Metode og kilder.** Antagelser, skatteregler for alle år, kilder og et link til regnearket.
 
 ## Regneark
 
@@ -27,11 +28,12 @@ Siden ligger på https://jcaggebo.github.io/marginalskat/ (GitHub Pages). Hvert 
 
 - *Forside*: 1998 mod 2030, de tre nøgletal og genveje til resten.
 - *Figur* og *Over tid*: Man vælger selv år, lønninger og persontyper og kopierer figuren og en færdig note til et notat. Titlen nævner selv årene. Et tomt felt tæller som »Ingen« eller »Lønmodtagere«, og uden en løn tegnes der ingen prik eller kurve. Navne og tal i figuren får automatisk den plads, hvor de rammer færrest kurver og andre tekster (længst til højre i figurernes tal på *Figurdata*).
+- *Over tid* har to figurer med hver sin tabel og note: marginalskatten og længere nede gennemsnitsskatten ved de samme lønninger.
 - *Beregn*: marginalskat, gennemsnitsskat og skat i alt for én løn, regnet ud linje for linje.
 - Persontypen vælges i det lille felt under hvert år eller hver løn: lønmodtagere, enlige forsørgere, seniorer og en kommune med lav eller høj kommuneskat. Sammenlignes de første med de to næste, hedder de øvrige lønmodtagere, som på siden. De to kommuneskatter er den laveste og højeste sats i 2027 (`KOM` i `byg_regneark.py`). De kan rettes nederst på arket *Regler*, og forskellen til gennemsnittet i 2027 bruges i alle år.
 - *Regler*, *Grundbeløb*, *Regler 2027-niveau* og *Knæk og trin*: alle regler og mellemregninger. Grundbeløb og reguleringstal er indtastet på arket *Grundbeløb* med kilde for hvert år. Årets beløb og beløbene i 2027-niveau er formler. Rosa felter er ændret siden året før, præcis som i sidens lister (`diff` i `index.html`). Vil man prøve en anden grænse, rettes grundbeløbet på arket *Grundbeløb* (beløbet i 2027-niveau divideret med 1,413), så følger alle ark med.
 - *Aftaler* og *Metode*: reformoversigten, forudsætninger og kilder.
-- *Kontrol*: sammenligning med Skatteøkonomisk Redegørelse 2025 og 2026, med ministeriets beløbsgrænser for hvert år (`OFF` i `byg_regneark.py`), med ministeriets laveste og højeste marginalskat for hvert år 1998–2026 (`MIN`) og den laveste med jobfradrag 2018–2025 (`MINJOB`), med ministeriets marginalskat for enlige forsørgere 2014–2025 og med siden, også for enlige forsørgere og seniorer. Til sidst sammenlignes de valgte kurver på arket *Figur* med *Knæk og trin*. Retter man en sats eller et grundbeløb, så resultatet ændrer sig, skriver arket »Tjek«.
+- *Kontrol*: sammenligning med Skatteøkonomisk Redegørelse 2025 og 2026, med ministeriets beløbsgrænser for hvert år (`OFF` i `byg_regneark.py`), med ministeriets laveste og højeste marginalskat for hvert år 1998–2026 (`MIN`) og den laveste med jobfradrag 2018–2025 (`MINJOB`), med ministeriets marginalskat for enlige forsørgere 2014–2025 og med siden, både marginalskatten (også for enlige forsørgere og seniorer) og gennemsnitsskatten. Til sidst sammenlignes de valgte kurver på arket *Figur* med *Knæk og trin*. Retter man en sats eller et grundbeløb, så resultatet ændrer sig, skriver arket »Tjek«.
 - *Figurdata*: punkterne bag figurerne og længst til højre satser, knæk og trin for alle persontyper. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Det kræver, at aksen er en datoakse. `#I/T` er med vilje og betyder, at der ikke tegnes noget i punktet.
 
 Linket på siden henter filen fra GitHub (`main`), så en ny version er tilgængelig, når den er pushet. Regnearket dannes af `byg_regneark.py`, som læser regler, reformtekster og statusdato i `index.html`. Kør scriptet igen, når regler, aftaler eller status ændres. Det, der er valgt, når regnearket åbnes, står i `VALG` i scriptet.
@@ -51,7 +53,7 @@ Et push udgiver også siden på den offentlige adresse.
 ## Sprog
 
 - Aftaler nævnes med ministeriets navn og (måned år), som i Skatteøkonomisk Redegørelse 2026, boks 3A.1: "Forårspakke 2.0 (marts 2009)". I figurens overskrift og andre korte steder kan datoen udelades. Det gælder ikke Aftale om skattereform, som altid har dato, fordi der er to: juni 2012 og november 2026.
-- Forskelle i marginalskat er i procentpoint, også på arket *Kontrol*.
+- Forskelle i marginalskat og gennemsnitsskat er i procentpoint, også på arket *Kontrol*. De regnes på de præcise tal, ikke på de afrundede, og kan derfor afvige 0,1 fra forskellen mellem de viste tal.
 - En aftale "indgås" og "gennemføres", og en lov "vedtages".
 - Noter til figurer i regnearket begynder "Anm.: Figuren viser skalamarginalskatten …", og kilden står på sin egen linje. Titlen nævner de år, figuren viser.
 - Skatter og fradrag "indføres" og "afskaffes", og grænser "hæves", "sættes op" eller "nulreguleres".
@@ -67,7 +69,7 @@ Kurverne regnes ud i browseren ud fra skattereglerne for hvert år:
 - personfradrag, beskæftigelsesfradrag og jobfradrag
 - det skrå skatteloft, jf. personskattelovens § 19 (i 2026–2028 kun for bund-, mellem- og kommuneskat, fra 2029 igen med topskat)
 
-Mellem to knækpunkter stiger skatten lineært. Marginalskatten på hvert trin er derfor skattestigningen delt med lønforskellen.
+Mellem to knækpunkter stiger skatten lineært. Marginalskatten på hvert trin er derfor skattestigningen delt med lønforskellen. Gennemsnitsskatten er den samlede skat inkl. arbejdsmarkedsbidrag delt med lønnen (`gns`).
 
 Antagelser:
 
@@ -120,7 +122,7 @@ Alle kilder er offentlige og helst fra Skatte- og Vækstministeriet. Private fir
 
 Bevægelsen følger reglerne: Grænser glider til siden, satser går op og ned, og prikkerne følger kurven. Kurven er derfor beskrevet som et grundniveau og et hop ved hvert knæk (`hopFor` i koden). Et skift begynder altid, hvor kurven er lige nu, også når man ruller hurtigt. Slutfiguren begynder ved 1998 og falder på plads ved 2030. Alle animationer slås fra, hvis brugeren har valgt reduceret bevægelse.
 
-Et tryk på figuren vælger en løn. Linjen og tallet bliver stående, mens man ruller gennem årene. Et træk til siden (eller piletasterne) flytter lønnen, og krydset eller Esc fjerner den. Årstallet over figuren tæller til det nye år og er også en menu med alle år. Drejes telefonen, bliver man ved det samme år.
+Et tryk på figuren vælger en løn. Linjen og tallet bliver stående, mens man ruller gennem årene. Et træk til siden (eller piletasterne) flytter lønnen, og krydset eller Esc fjerner den. Mærket over linjen viser også gennemsnitsskatten ved lønnen. Figuren om gennemsnitsskat har de samme greb (`trykbar`), men der vælger man et år, og den følger samme løn. Årstallet over figuren tæller til det nye år og er også en menu med alle år. Drejes telefonen, bliver man ved det samme år.
 
 Figuren i toppen (1998 mod 2030), figurerne for enlige forsørgere og seniorer og reformernes figurer tegnes af samme funktion som hovedfiguren (`tegnFast`), så alle figurer altid har samme formatering: overskrift, forklaring, akser, skrift og, for de små figurer, samme højde (`--figh`). Teksten i figurerne følger læserens skriftstørrelse. I reformernes figurer viser prikker og navne de grænser og fradrag, som netop den reform har ændret (`AFTALT`).
 
@@ -128,7 +130,7 @@ Farverne er navy `#14143c`, vinrød `#97082e`, lavendelgrå `#72728a` og boksfar
 
 For skærmlæsere har hvert år en skjult sætning med alle trin på kurven.
 
-Ved udskrift, og når siden gemmes som PDF, vises slutfiguren én gang, tidslinjen som tekst og alle reformer foldet ud med deres figur. Tabellen med skatteregler pr. år er udeladt, fordi den er for bred til papir. Den står i regnearket.
+Ved udskrift, og når siden gemmes som PDF, vises slutfiguren én gang, tidslinjen som tekst, figuren om gennemsnitsskat uden valgt år og alle reformer foldet ud med deres figur. Tabellen med skatteregler pr. år er udeladt, fordi den er for bred til papir. Den står i regnearket.
 
 Kører JavaScript ikke, eller fejler scriptet, før figuren er tegnet, vises en besked øverst i stedet for tomme felter.
 

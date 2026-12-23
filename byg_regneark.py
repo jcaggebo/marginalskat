@@ -16,15 +16,16 @@ HER=os.path.dirname(os.path.abspath(__file__))
 UDTRAEK=r"""
 const h=require('fs').readFileSync(process.argv[1],'utf8');
 let s=h.slice(h.lastIndexOf('<script>')+8,h.lastIndexOf('</script>'));s=s.slice(s.indexOf('const XM'),s.indexOf('const fnOf'));
-const M=eval('(()=>{'+s+';return {MODEL,YEARS,mAt,RULES,EKSTRA,base,RT,LOEN}})()');
+const M=eval('(()=>{'+s+';return {MODEL,YEARS,mAt,tax,RULES,EKSTRA,base,RT,LOEN}})()');
 const strip=t=>t.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const rf=[...h.matchAll(/<details class="rf" id="([^"]+)">([\s\S]*?)<\/details>/g)].map(m=>({when:strip(m[2].match(/class="when">([\s\S]*?)<\/span>/)[1]),
  nm:strip(m[2].match(/<span class="nm">([\s\S]*?)<\/span><span class="ag/)[1]),ag:strip(m[2].match(/<span class="ag[^"]*">([\s\S]*?)<\/span>/)[1]),what:strip(m[2].match(/class="what">([\s\S]*?)<\/p>/)[1]),
  li:[...m[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x=>({t:strip(x[1].replace(/<span class="nf">[\s\S]*?<\/span>/g,'')),nf:!/class="nf"/.test(x[1])?'':/eget afsnit/.test(x[1])?'kan vælges på arket Figur':'ikke i figuren'}))}));
 const grid=[];for(const y of M.YEARS)for(const w of [3e5,5.5e5,9e5,3e6])grid.push([y,w,M.mAt(y,w)]);
 const grp=M.YEARS.filter(y=>y>=2014).map(y=>[y,M.mAt('enlig'+y,4e5),M.mAt('senior'+y,4e5)]);
+const gnsd=[];for(const y of M.YEARS)for(const w of [4e5,6.5e5,3e6])gnsd.push([y,w,M.tax(w,M.MODEL[y].p)/w]);
 const dato=h.match(/Status pr\. (\d+\. [a-zæøå]+ \d{4})\. Tallene/)[1];
-console.log(JSON.stringify({rt:M.RT,loen:M.LOEN,rules:M.RULES,ekstra:M.EKSTRA,base:M.base,rf,grid,grp,dato}));
+console.log(JSON.stringify({rt:M.RT,loen:M.LOEN,rules:M.RULES,ekstra:M.EKSTRA,base:M.base,rf,grid,grp,gnsd,dato}));
 """
 D=json.loads(subprocess.run(['node','-e',UDTRAEK,os.path.join(HER,'index.html')],check=True,capture_output=True,text=True).stdout)
 # ---------- FARVER: de samme som på hjemmesiden ----------
@@ -158,9 +159,9 @@ def build(path,vals=None):
         for j,(ark,t,_) in enumerate(a for a in ARK if a[1]):
             if ark==sh: w.write(0,c0+j,t,F(bold=True,font_size=9.5,font_color=RED,bottom=5,bottom_color=RED))
             else: w.write_url(0,c0+j,f"internal:'{ark}'!{MAAL.get(ark,'A1')}",F(font_size=9.5,**LB),t,f'Gå til {ark}')
-    def net(sh,titel,tekst):                                       # ark på nettet af 12 kolonner
+    def net(sh,titel,tekst,til=12):                                      # ark på nettet af 12 kolonner
         w=ws[sh]; w.hide_gridlines(2); w.hide_row_col_headers(); w.set_column_pixels(0,0,28); w.set_column_pixels(1,12,86); w.set_column_pixels(13,13,28); menu(sh,1,12); w.freeze_panes(1,0)
-        if titel: rk(sh,{1:22,2:42,3:24,4:14}); put(sh,2,1,titel,H1,12); put(sh,3,1,tekst,LEDE,12)
+        if titel: rk(sh,{1:22,2:42,3:24,4:14}); put(sh,2,1,titel,H1,12); put(sh,3,1,tekst,LEDE,til)
     def tabel(sh,titel,tekst,kol,bred):                            # almindelig tabel: rækkerne 1-3 er menu, titel og forklaring (kolonne A til bred), 4-5 er hoveder
         w=ws[sh]; w.hide_gridlines(2); menu(sh,0,kol); rk(sh,{1:38,2:36,3:24}); put(sh,1,0,titel,F(bold=True,font_size=20),bred); put(sh,2,0,tekst,F(font_color=MUTE,text_wrap=True,valign='top'),bred); w.freeze_panes(5,1)
     def note(sh,r,tekst,bred,px): put(sh,r,0,tekst,SMW,bred); rk(sh,{r:hoejde(tekst,px,9,6)})      # note under en tabel, px er bredden af kolonnerne
@@ -183,6 +184,7 @@ def build(path,vals=None):
     LG0=24; LV0=LG0+N*len(TYPER)+2      # LV0: første af de tre valgte kurver på arket Figur, regnet i det valgte niveau
     lt=lambda a,b=None: f'{FD}${cn(LT[a])}${LG0+1}:${cn(LT[b or a])}${LG0+N*len(TYPER)}'
     marg=lambda rk_,loen: f'INDEX({lt("t1","t9")},{rk_},1+SUMPRODUCT(--(INDEX({lt("n1","n8")},{rk_},0)<={loen})))'          # marginalskat ved en løn (2027-niveau) i række rk_ af den lange tabel
+    gnsf=lambda rk_,loen: f'INDEX({lt("t1")},{rk_})+SUMPRODUCT((INDEX({lt("t2","t9")},{rk_},0)-INDEX({lt("t1","t8")},{rk_},0))*({loen}>INDEX({lt("n1","n8")},{rk_},0))*({loen}-INDEX({lt("n1","n8")},{rk_},0)))/{loen}'      # gennemsnitsskatten ved en løn: skatten på hvert trin lagt sammen og delt med lønnen
     TYPELISTE=f'{FD}$R$6:$R${5+len(TYPER)}'; NV=lambda i: f'{FD}$O${6+i}'; TN=lambda i: f'{FD}$P${6+i}'                      # navn og typenummer: 0-2 Figur, 3-5 Over tid, 6-8 Beregn
     def typevalg(sh,r,c,c2,valgt):
         put(sh,r,c,valgt,typefelt(),c2); ws[sh].data_validation(r,c,r,c,{'validate':'list','source':'='+TYPELISTE,'error_title':'Ukendt persontype','error_message':'Vælg en persontype fra listen.'})
@@ -320,12 +322,12 @@ def build(path,vals=None):
     # Hvert knæk har to punkter ved samme løn, ét før og ét efter, så kurverne springer lodret. Excel tegner kun to punkter på samme sted,
     # når aksen er en datoakse, så aksen regnes i "dage": 1 dag er 1.000 kr. op til 1 mio. kr. og derefter 10.000 kr. Aksen er dermed trykket sammen som på hjemmesiden
     sh='Figurdata'; w=ws[sh]; G0=24; g1=G0+1
-    SP={n:i for i,n in enumerate('x sted k1 k2 k3 mindste fald stigning n1o n1u n2o n2u n3o n3u pr1 pr2 t1o t1u t2o t2u brud kilde _ fx fsted a98 a30 fmindste ffald fstigning fn98 fn30 fbrud fkilde _ aar o1 o2 o3 otop l400 l650 top slut4 slut6 sluttop _ hx hk1 hk2 hk3 _ hvad px pp pa pb pv om on pd mn1 mx1 mn2 mx2 mn3 mx3 bo bu fo fu l1 l2 l3 l4 r1 r2 r3 r4 c1 c2 c3 c4 bedst'.split())}      # kolonnerne
+    SP={n:i for i,n in enumerate('x sted k1 k2 k3 mindste fald stigning n1o n1u n2o n2u n3o n3u pr1 pr2 t1o t1u t2o t2u brud kilde _ fx fsted a98 a30 fmindste ffald fstigning fn98 fn30 fbrud fkilde _ aar o1 o2 o3 otop g1 g2 g3 l400 l650 top slut4 slut6 sluttop _ hx hk1 hk2 hk3 _ hvad px pp pa pb pv om on pd mn1 mx1 mn2 mx2 mn3 mx3 bo bu fo fu l1 l2 l3 l4 r1 r2 r3 r4 c1 c2 c3 c4 bedst'.split())}      # kolonnerne
     HX=[2.5*i for i in range(501)]; B=lambda n: cn(SP[n]); omr=lambda n,antal=len(HX): f'${B(n)}${g1}:${B(n)}${G0+antal}'
     tabel(sh,'Tallene bag figurerne','Her er intet, du behøver at rette. Hvert knæk har to punkter ved samme løn, så kurverne springer lodret. Over 1 mio. kr. er aksen trykket sammen. #I/T betyder, at der ikke skal tegnes noget i punktet. Længst til højre står satser, knæk og trin for alle persontyper.',12,10)
     w.freeze_panes(1,1); w.set_column_pixels(0,0,210); w.set_column_pixels(1,LT['fak'],92); w.set_column_pixels(13,14,150); w.set_column_pixels(17,18,150); w.set_column_pixels(LT['type'],LT['type'],150); rk(sh,{3:14,4:30})
     F_KURVE,F_NIV,F_NAVN,F_TITEL,F_LOEN=[f'{FD}$Q${6+q}' for q in range(3)],'Figur!$K$8',[NV(0),NV(1),NV(2)],'Figur!$D$11','Figur!$I$15'
-    B_REGEL=['Beregn!$E$8','Beregn!$H$8','Beregn!$K$8']; O_LOEN=["$B$8","$E$8","$H$8"]; T0=12        # T0: første år på arket Over tid
+    B_REGEL=['Beregn!$E$8','Beregn!$H$8','Beregn!$K$8']; O_LOEN=["$B$8","$E$8","$H$8"]; T0=12; T1=T0+43        # T0 og T1: første år i de to tabeller på arket Over tid
     DL=F(font_size=9,font_color=MUTE); DN=lambda nf='General': F(font_size=9,num_format=nf,align='right'); DH=F(font_size=9,bold=True,align='right',valign='bottom',text_wrap=True,**LN); DHL=F(font_size=9,bold=True,valign='bottom',**LN)
     TR=lambda k: f'{FD}$B${6+k}'; fra=lambda k: f'{FD}$D${6+k}:$L${6+k}'; sats=lambda k: f'{FD}$D${11+k}:$L${11+k}'; opslag=lambda k,x: f'LOOKUP({x},{fra(k)},{sats(k)})'; her_=lambda t: t.replace(FD,'')
     for c,h in enumerate(['Trinene på kurverne','Række i den lange tabel','Niveau']+[f'Trin {n}' for n in range(1,10)]): w.write(4,c,h,DH if c else DHL)
@@ -364,6 +366,7 @@ def build(path,vals=None):
         y,t=B_REGEL[k],T_REGEL[k]; w.write(11+k,13,f'Beregn, regler {k+1}',DL); f(sh,11+k,15,f'={typenr(C_REGEL[k])}',DN())
         f(sh,11+k,14,f'={y}&IF({her_(TN(6+k))}=1,""," "&{t})',DL)
     f(sh,14,14,f'="Marginalskat fra 1998 til 2030"&IF({ens([her_(TN(q)) for q in (3,4,5)],her_(TN(3))+">1")},", "&LOWER({T_LOEN[0]}),IF({ens([f"\'Over tid\'!{c}" for c in O_LOEN],None)}," ved en løn på "&FIXED(\'Over tid\'!{O_LOEN[0]},0)&" kr.",""))',DL); w.write(14,13,'Over tid, titel',DL)
+    w.write(16,13,'Over tid, titel 2',DL); f(sh,16,14,'=SUBSTITUTE($O$15,"Marginalskat","Gennemsnitsskat")',DL)
     w.write(15,13,'Over tid, højeste',DL); f(sh,15,14,f'="Højeste marginalskat"&IF(AND({her_(TN(3))}={her_(TN(4))},{her_(TN(4))}={her_(TN(5))}),"",IF(MAX({her_(TN(3))}:{her_(TN(5))})>3," (gennemsnitskommune)",""))',DL)
     w.write(16,0,'Beregn: rækker og navne',DL)      # navnene står i en række ligesom tallene på Beregn, ellers læser Excel dem som tre niveauer på samme sted
     for j in range(3): f(sh,16,4+j,f'=$O${12+j}',DN())
@@ -374,7 +377,7 @@ def build(path,vals=None):
     TEKST=['Tal ved prik 1','Tal ved prik 2','Navn på kurve 1','Navn på kurve 2','Navn på kurve 3']; TX=lambda q,c: f'${c}${18+q}'; HOEJ,LUFT,RAEKKE=.0385,.0085,.046      # tekstens højde, afstand til kurven og afstand til næste række
     for q,t in enumerate(TEKST): w.write(17+q,0,t,DL)
     hoved=dict(x='Løn, kr.',sted='Sted på aksen',k1='Kurve 1',k2='Kurve 2',k3='Kurve 3',mindste='Mindste af 1 og 2',fald='Fald',stigning='Stigning',n1o='Navn 1 over',n1u='Navn 1 under',n2o='Navn 2 over',n2u='Navn 2 under',n3o='Navn 3 over',n3u='Navn 3 under',pr1='Prik 1',pr2='Prik 2',t1o='Tal 1 over',t1u='Tal 1 under',t2o='Tal 2 over',t2u='Tal 2 under',
-      brud='//',kilde='Usorteret løn',fx='Løn, kr.',fsted='Sted på aksen',a98='1998',a30='2030',fmindste='Mindste',ffald='Fald',fstigning='Stigning',fn98='Navn 1998',fn30='Navn 2030',fbrud='//',fkilde='Usorteret løn',aar='År',o1='Løn 1',o2='Løn 2',o3='Løn 3',otop='Højeste',l400='400.000 kr.',l650='650.000 kr.',top='Højeste',slut4='2030',slut6='2030',sluttop='2030',
+      brud='//',kilde='Usorteret løn',fx='Løn, kr.',fsted='Sted på aksen',a98='1998',a30='2030',fmindste='Mindste',ffald='Fald',fstigning='Stigning',fn98='Navn 1998',fn30='Navn 2030',fbrud='//',fkilde='Usorteret løn',aar='År',o1='Løn 1',o2='Løn 2',o3='Løn 3',otop='Højeste',g1='Gennemsnit, løn 1',g2='Gennemsnit, løn 2',g3='Gennemsnit, løn 3',l400='400.000 kr.',l650='650.000 kr.',top='Højeste',slut4='2030',slut6='2030',sluttop='2030',
       hx='Sted på aksen',hk1='Kurve 1',hk2='Kurve 2',hk3='Kurve 3',hvad='Tekst',px='Mulig plads',pp='Række, midt',pa='Række, venstre',pb='Række, højre',pv='Egen kurve',om='Øverste af de andre',on='Nederste af de andre',pd='Afstand til nærmeste',mn1='Kurve 1, mindst',mx1='Kurve 1, størst',mn2='Kurve 2, mindst',mx2='Kurve 2, størst',mn3='Kurve 3, mindst',mx3='Kurve 3, størst',bo='Punkt over',bu='Punkt under',fo='Pris over',fu='Pris under',
       **{f'l{q}':f'{t}, bund' for q,t in enumerate(['','Over','Over, række 2','Under','Under, række 2']) if q},**{f'r{q}':f'{t}, kurver' for q,t in enumerate(['','Over','Over, række 2','Under','Under, række 2']) if q},**{f'c{q}':f'{t}, pris' for q,t in enumerate(['','Over','Over, række 2','Under','Under, række 2']) if q},bedst='Laveste pris')
     for n,t in (('k1','Figur: kurver'),('mindste','Felter mellem kurve 1 og 2'),('n1o','Kurvernes navne'),('pr1','Prikker ved den valgte løn'),('t1o','Tallene ved prikkerne'),('brud','Akse'),('fx','Forsidens figur'),('aar','Over tid og forsidens nøgletal: to punkter pr. år'),('hx','Kurverne på faste steder'),('hvad','Plads til teksterne: Den plads vælges, hvor teksten rammer færrest kurver og andre tekster og står tæt på sin egen kurve')): w.write(22,SP[n],t,GR)
@@ -405,6 +408,7 @@ def build(path,vals=None):
     for i in range(N3):
         r=G0+i; e=R0+i//2+1; w.write(r,SP['aar'],YEARS[i//2]+i%2,DN('0'))
         for n,c in (('o1','J'),('o2','K'),('o3','L'),('otop','M')): f(sh,r,SP[n],f"=IF('Over tid'!{c}{T0+i//2+1}=\"\",NA(),'Over tid'!{c}{T0+i//2+1})",p1)
+        for n,c in (('g1','J'),('g2','K'),('g3','L')): f(sh,r,SP[n],f"=IF('Over tid'!{c}{T1+i//2+1}=\"\",NA(),'Over tid'!{c}{T1+i//2+1})",p1)
         for n,l in (('l400',400000),('l650',650000)): f(sh,r,SP[n],f'={margr(e,l)}',p1)
         f(sh,r,SP['top'],f'={K}X{e}',p1)
         if i==N3-1:
@@ -564,7 +568,7 @@ def build(path,vals=None):
     w.insert_chart(44,1,trinfigur(kol,584,400,'Figurdata!$S$15',til=1000),{'object_position':2,'description':'Marginalskat efter løn op til 1 mio. kr. for de valgte regler'})
 
     # ---------------- Over tid ----------------
-    sh='Over tid'; w=ws[sh]; net(sh,'Følg en løn over tid','Skriv tre lønninger, vælg persontyper, og se marginalskatten år for år.')
+    sh='Over tid'; w=ws[sh]; net(sh,'Følg en løn over tid','Skriv tre lønninger, vælg persontyper, og se marginalskatten og gennemsnitsskatten år for år.',9); put(sh,3,10,'Gennemsnitsskat  ↓',F(bold=True,align='right'),12,url=f"internal:'Over tid'!B{T1-4}",tip='Gå til figuren med gennemsnitsskat')
     O_FARVER=[(GREY,TYK),(RED,TYK),(NAVY,TYK)]; ENS3=f'AND({TN(3)}={TN(4)},{TN(4)}={TN(5)})'
     panel(sh,5,(12,24,34,26,30),[('Løn 1',MUTE,TYK),('Løn 2',RED,TYK),('Løn 3',NAVY,TYK),('Højeste marginalskat',NAVY,STIPLET)])
     for k,(a,b) in enumerate(PLADS[:3]):
@@ -596,9 +600,35 @@ def build(path,vals=None):
         r+=1; x='JKLM'[k]; put(sh,r,1,f'={NV(3+k)}' if k<3 else f'={FD}$O$16',F(bold=True,font_color=(MUTE,RED,NAVY,NAVY)[k],shrink=True,**LB),2); a,b=f'{x}{T0+1}',f'{x}{T0+33}'
         f(sh,r,3,f'={a}',cal(P1)); f(sh,r,4,f'={b}',cal(P1,bold=True)); put(sh,r,5,f'=IF({a}="","",({b}-{a})*100)',cal(PP),6)
     r+=2; put(sh,r,1,'Note til figuren',H3,6)
-    put(sh,r+1,1,f'="Anm.: Figuren viser skalamarginalskatten inkl. arbejdsmarkedsbidrag ved "&IF(AND(B8<>"",B8=E8,E8=H8),"en løn på "&FIXED(B8,0)&" kr. i 2027-niveau og samme relative løn i de andre år","samme relative løn i alle år (2027-niveau)")&" for "&'+hvem(3,ENS3)+f'&" Aftrapning af ydelser er ikke med. I 1999–2001 er særlig pensionsopsparing på 1 pct. regnet med. 2027–2030 følger {PLAN} (status pr. {DATO}). Aksen begynder ved 30 pct."',F(font_size=9,font_color=MUTE,text_wrap=True,valign='top'),6,T0+33)
+    put(sh,r+1,1,f'="Anm.: Figuren viser skalamarginalskatten inkl. arbejdsmarkedsbidrag ved "&IF(AND(B8<>"",B8=E8,E8=H8),"en løn på "&FIXED(B8,0)&" kr. i 2027-niveau og samme relative løn i de andre år","samme relative løn i alle år (2027-niveau)")&" for "&'+hvem(3,ENS3)+f'&" Aftrapning af ydelser er ikke med. I 1999–2001 er særlig pensionsopsparing på 1 pct. regnet med. 2027–2030 følger {PLAN} (status pr. {DATO}). Aksen begynder ved 30 pct."&IF(AND(COUNT(J{T0+1}:L{T0+34})>0,MIN(J{T0+1}:L{T0+34})<0.3)," Marginalskat under 30 pct. kan ikke ses i figuren.","")',F(font_size=9,font_color=MUTE,text_wrap=True,valign='top'),6,T0+33)
     put(sh,T0+34,1,KILDEN,F(font_size=9,font_color=MUTE,text_wrap=True,valign='top'),6); rk(sh,{T0+34:hoejde(KILDEN,6*86,9,8)})
     put(sh,T0+35,1,STJ+' '+UDEN+'.',SM,12)
+    # gennemsnitsskatten ved de samme lønninger, bygget op på samme måde
+    put(sh,T1-5,1,'Gennemsnitsskat ved de samme lønninger',H2,12); put(sh,T1-4,1,'Den samlede skat inkl. arbejdsmarkedsbidrag i procent af lønnen.',LEDE,12)
+    rk(sh,{T1-5:30,T1-4:24,T1-3:10,T1-2:26,T1-1:28,**{T1+i:21 for i in range(34)}})
+    w.write(T1-1,8,'År',F(bold=True,font_size=9,valign='bottom',bottom=TYK,bottom_color=RULE))
+    for k in range(3):
+        f(sh,T1-2,9+k,f'=IF({TN(3+k)}=1,"",{adr(8,PLADS[k][0])})',TYPEHOVED)
+        f(sh,T1-1,9+k,f'=IF({adr(7,PLADS[k][0])}="","–",FIXED({adr(7,PLADS[k][0])},0)&" kr.")',F(bold=True,font_size=9,align='right',valign='bottom',font_color=(MUTE,RED,NAVY)[k],bottom=TYK,bottom_color=O_FARVER[k][0]))
+    for i,y in enumerate(KEYS):
+        r=T1+i; e=R0+i+1; ov=dict(top=1,top_color=NAVY) if y=='Uden aftalen' else {}; f(sh,r,8,f'=Regler!A{e}',F(bold=True,align='left',**({'num_format':'0"*"'} if isinstance(y,int) and y>2026 else {}),**LB,**ov))
+        for c in range(3): f(sh,r,9+c,f'=IF(N({O_LOEN[c]})=0,"",{gnsf(f"{N}*({TN(3+c)}-1)+{i+1}",O_LOEN[c])})',cal(P1,**ov))
+    ch=wb.add_chart({'type':'line'})
+    for n,(farve,bred) in zip(('g1','g2','g3'),[(GREY,2.25),(RED,2.5),(NAVY,2.25)]): serie(ch,'aar',n,N3,name='='+NV(2+int(n[1])),line={'color':farve,'width':bred})
+    ch.set_title({'name':'=Figurdata!$O$17','name_font':fnt(12,True,NAVY),'overlay':True,'layout':{'x':.012,'y':10/H_}})
+    datoakse(ch,1998,2031,4,num_font=fnt(rotation=0),num_format='0',line={'color':NAVY,'width':1.25},label_position='low')
+    ch.set_y_axis({'name':'Gennemsnitsskat','name_font':fnt(rotation=0),'name_layout':{'x':.012,'y':68/H_},'num_font':fnt(),'min':.2,'max':.6,'major_unit':.1,'num_format':'0 %','major_gridlines':{'visible':True,'line':{'color':GRID,'width':1}},'line':{'none':True},'major_tick_mark':'none'})
+    ch.set_plotarea({'layout':{'x':50/B_,'y':96/H_,'width':(B_-70)/B_,'height':(H_-96-30)/H_}}); ch.set_legend({'position':'top','font':fnt(9,False,NAVY),'layout':{'x':.0,'y':32/H_,'width':.74,'height':36/H_}}); ch.set_size({'width':B_,'height':H_}); ch.set_chartarea({'border':{'none':True},'fill':{'color':'#FFFFFF'}})
+    w.insert_chart(T1-1,1,ch,{'object_position':2,'description':'Gennemsnitsskat 1998–2030 ved de valgte lønninger'})
+    r=T1+20; put(sh,r,1,'Fra 1998 til 2030',H3,6); r+=1
+    put(sh,r,1,'Løn',HDL,2); w.write(r,3,1998,HD); w.write(r,4,2030,F(bold=True,font_size=9,align='right',valign='bottom',num_format='0"*"',**LN)); put(sh,r,5,'Ændring',HD,6)
+    for k in range(3):
+        r+=1; x='JKL'[k]; put(sh,r,1,f'={NV(3+k)}',F(bold=True,font_color=(MUTE,RED,NAVY)[k],shrink=True,**LB),2); a,b=f'{x}{T1+1}',f'{x}{T1+33}'
+        f(sh,r,3,f'={a}',cal(P1)); f(sh,r,4,f'={b}',cal(P1,bold=True)); put(sh,r,5,f'=IF({a}="","",({b}-{a})*100)',cal(PP),6)
+    r+=2; put(sh,r,1,'Note til figuren',H3,6)
+    put(sh,r+1,1,f'="Anm.: Figuren viser gennemsnitsskatten, dvs. den samlede skat inkl. arbejdsmarkedsbidrag i procent af lønnen, ved "&IF(AND(B8<>"",B8=E8,E8=H8),"en løn på "&FIXED(B8,0)&" kr. i 2027-niveau og samme relative løn i de andre år","samme relative løn i alle år (2027-niveau)")&" for "&'+hvem(3,ENS3)+f'&" Ydelser og aftrapning af ydelser er ikke med. I 1999–2001 er særlig pensionsopsparing på 1 pct. regnet med. 2027–2030 følger {PLAN} (status pr. {DATO}). Aksen begynder ved 20 pct."&IF(AND(COUNT(J{T1+1}:L{T1+34})>0,MIN(J{T1+1}:L{T1+34})<0.2)," Gennemsnitsskat under 20 pct. kan ikke ses i figuren.","")',F(font_size=9,font_color=MUTE,text_wrap=True,valign='top'),6,T1+33)
+    put(sh,T1+34,1,KILDEN,F(font_size=9,font_color=MUTE,text_wrap=True,valign='top'),6); rk(sh,{T1+34:hoejde(KILDEN,6*86,9,8)})
+    put(sh,T1+35,1,STJ+' '+UDEN+'.',SM,12)
 
     # ---------------- Beregn ----------------
     sh='Beregn'; w=ws[sh]; net(sh,'Beregn skatten af en løn','Vælg en løn, tre regelsæt og persontyper. Beregningen er den samme, som ligger bag kurverne.')
@@ -678,13 +708,14 @@ def build(path,vals=None):
         if k=='esmax' and y in (2030,'Uden aftalen'): return 45100      # faktaarkets 43.800 kr. i 2026-niveau: 31.850 x 1,413, rundet op
         return 100*v[29 if y=='Uden aftalen' else min(y-1998,29)]
     GRAE=[(y,{k:graense(y,k,v) for k,v in OFF.items()}) for y in KEYS]
-    a0=13; g0=a0+len(chk)+6; b0=g0+len(GRAE)+6; d0=b0+len(MIN)+6; c0=d0+len(ENLIG)+6; GRP=D['grp']; e0=c0+len(KEYS)+6; k0=e0+len(GRP)+1+6   # første datarække i de syv sammenligninger
+    a0=13; g0=a0+len(chk)+6; b0=g0+len(GRAE)+6; d0=b0+len(MIN)+6; c0=d0+len(ENLIG)+6; GRP=D['grp']; s0=c0+len(KEYS)+6; e0=s0+len(KEYS)+6; k0=e0+len(GRP)+1+6   # første datarække i de otte sammenligninger
     VU=F(align='right',**LB)
     for h_,t,u in ((a0,'Mod Skatteøkonomisk Redegørelse 2025 og 2026','2026: kapitel 3 (2027-niveau). 2025: figur 5.2 (2025-niveau). Ministeriet afrunder til 100 kr. og 0,1 procentpoint. OK betyder, at regnearket giver præcis samme tal, når det afrundes på samme måde. Forskelle er i kr. eller procentpoint. Den sidste linje er fra ministeriets oversigt over kommuneskatter i 2027.'),
                    (g0,'Mod ministeriets beløbsgrænser for hvert år','Ministeriets beløb i hvert års kroner. Regnearket regner dem ud fra lovens grundbeløb og reguleringstal, og de skal være helt ens. 2027–2030 er med aftalen, som ikke er vedtaget, og 2028–2030 er i 2027-niveau.'),
                    (b0,'Mod ministeriets marginalskat for hvert år','Marginalskatteprocenter siden 1993, inkl. arbejdsmarkedsbidrag. Laveste er uden jobfradrag (200.000 kr. i løn). Laveste med jobfradrag (280.000 kr. i løn) er fra Centrale skattesatser i skattelovgivningen. Grænsen for OK er 0,1 procentpoint.'),
                    (d0,'Mod ministeriets marginalskat for enlige forsørgere','Centrale skattesatser i skattelovgivningen, inkl. arbejdsmarkedsbidrag. Laveste marginalskat uden jobfradrag (200.000 kr. i løn) og med jobfradrag (280.000 kr. i løn). Grænsen for OK er 0,1 procentpoint.'),
                    (c0,'Mod hjemmesidens beregning',f'Samme regler ({DATO}), så her kontrolleres kun formlerne. »Uden aftalen« sammenlignes med hjemmesidens 2026, som har de samme satser og grænser.'),
+                   (s0,'Gennemsnitsskat mod hjemmesidens beregning','Regnearket lægger skatten på hvert trin sammen. Hjemmesiden regner skatten ud fra reglerne. De to metoder skal give det samme. »Uden aftalen« sammenlignes med hjemmesidens 2026.'),
                    (e0,'Enlige forsørgere og seniorer mod hjemmesidens beregning','Marginalskat ved en løn på 400.000 kr. »Uden aftalen« sammenlignes med hjemmesidens 2030, fordi aftalen ikke ændrer marginalskatten ved den løn.'),
                    (k0,'Arket Figur mod arket Knæk og trin','De valgte kurver skal have samme knæk og trin som i de almindelige tabeller, når beløb er i 2027-niveau. I andre niveauer kan de ikke sammenlignes direkte.')):
         put(sh,h_-3,1,t,H2,12); put(sh,h_-2,1,u,F(font_color=MUTE,text_wrap=True,valign='top'),12); rk(sh,{h_-4:26,h_-3:36,h_-2:hoejde(u,12*86,10,8),h_-1:50 if h_ in (b0,d0,k0) else 26 if h_==a0 else 36})
@@ -720,6 +751,14 @@ def build(path,vals=None):
         r=c0+i; e=r+1; ov=OV(y); rk(sh,{r:22}); w.write(r,1,y,STJERNE(y))
         for j,wg in enumerate([300000,550000,900000,3000000]): f(sh,r,2+2*j,'='+m_(y,wg),cal(P2,**ov)); w.write(r,3+2*j,round(G[(2026 if y=='Uden aftalen' else y,wg)],10),inp(P2,**ov))
         f(sh,r,10,f'=100*MAX(ABS(C{e}-D{e}),ABS(E{e}-F{e}),ABS(G{e}-H{e}),ABS(I{e}-J{e}))',cal('0.0000',**ov)); f(sh,r,11,f'=IF(K{e}<0.0001,"OK","Tjek")',F(align='right',**LB,**ov))
+    w.write(s0-1,1,'År',HDL); S={(y,wg):v for y,wg,v in D['gnsd']}
+    for j,t in enumerate(['400.000 kr.','650.000 kr.','3 mio. kr.']):
+        for q,u in enumerate(('regneark','side')): w.write(s0-1,2+2*j+q,f'{t}\n{u}',HD)
+    w.write(s0-1,8,'Forskel,\nprocentpoint',HD); w.write(s0-1,9,'Vurdering',HD)
+    for i,y in enumerate(KEYS):
+        r=s0+i; e=r+1; ov=OV(y); rk(sh,{r:22}); w.write(r,1,y,STJERNE(y))
+        for j,wg in enumerate([400000,650000,3000000]): f(sh,r,2+2*j,'='+gnsf(ix(y),wg),cal(P2,**ov)); w.write(r,3+2*j,round(S[(2026 if y=='Uden aftalen' else y,wg)],10),inp(P2,**ov))
+        f(sh,r,8,f'=100*MAX(ABS(C{e}-D{e}),ABS(E{e}-F{e}),ABS(G{e}-H{e}))',cal('0.0000',**ov)); f(sh,r,9,f'=IF(I{e}<0.0001,"OK","Tjek")',F(align='right',**LB,**ov))
     w.write(e0-1,1,'År',HDL); mt=lambda j,y,wg: marg(j*N+ix(y),wg)
     for j,h in enumerate(['Enlige fors.,\nregneark','Enlige fors.,\nside','Seniorer,\nregneark','Seniorer,\nside','Forskel,\nprocentpoint','Vurdering']): w.write(e0-1,2+j,h,HD)
     for i,(y,en,se) in enumerate([*GRP,['Uden aftalen',*GRP[-1][1:]]]):
@@ -731,7 +770,7 @@ def build(path,vals=None):
         r=k0+k; e=r+1; rk(sh,{r:22}); put(sh,r,1,f'=IF({TR(k)}=0,"Kurve {k+1}: ingen","Kurve {k+1}: "&{F_NAVN[k]})',T,3)
         for j,(a_,b_,gange) in enumerate((('n1','n8',1),('t1','t9',100))): f(sh,r,4+j,f'=IF(OR({TR(k)}=0,{F_NIV}<>2027),0,{gange}*SUMPRODUCT(ABS(INDEX({lt(a_,b_)},{TR(k)},0)-{FD}${cn(LT[a_])}${LV0+k+1}:${cn(LT[b_])}${LV0+k+1})))',cal('#,##0.00' if j==0 else '0.0000'))
         f(sh,r,6,f'=IF(AND(E{e}<0.01,F{e}<0.0001),"OK","Tjek")',VU)
-    omr=(f'I{a0+1}:I{a0+len(chk)}',f'M{g0+1}:M{g0+len(GRAE)}',f'J{b0+1}:J{b0+len(MIN)}',f'H{d0+1}:H{d0+len(ENLIG)}',f'L{c0+1}:L{c0+len(KEYS)}',f'H{e0+1}:H{e0+len(GRP)+1}',f'G{k0+1}:G{k0+3}'); tot=len(chk)+len(GRAE)+len(MIN)+len(ENLIG)+len(KEYS)+len(GRP)+1+3; ok='+'.join(f'COUNTIF({o},"OK")' for o in omr)
+    omr=(f'I{a0+1}:I{a0+len(chk)}',f'M{g0+1}:M{g0+len(GRAE)}',f'J{b0+1}:J{b0+len(MIN)}',f'H{d0+1}:H{d0+len(ENLIG)}',f'L{c0+1}:L{c0+len(KEYS)}',f'J{s0+1}:J{s0+len(KEYS)}',f'H{e0+1}:H{e0+len(GRP)+1}',f'G{k0+1}:G{k0+3}'); tot=len(chk)+len(GRAE)+len(MIN)+len(ENLIG)+2*len(KEYS)+len(GRP)+1+3; ok='+'.join(f'COUNTIF({o},"OK")' for o in omr)
     baand(sh,5,(12,44,24,12))
     put(sh,6,1,f'=IF({ok}={tot},"Alt OK","Tjek")',F(bold=True,font_size=24,bg_color=BOX),4); put(sh,6,5,f'={ok}',F(bold=True,font_size=24,bg_color=BOX,align='right',num_format=f'0" af {tot}"'),7); put(sh,6,8,'sammenligninger stemmer',F(font_size=11,bg_color=BOX,indent=1),12)
     put(sh,7,1,'Kontrollen gælder reglerne, knækkene og kurverne. Retter du satser eller grundbeløb, melder den normalt Tjek. Det er meningen.',F(font_size=9,font_color=MUTE,bg_color=BOX),12)
@@ -747,10 +786,11 @@ def build(path,vals=None):
         put(sh,r,3,b,F(text_wrap=True,valign='top',**LB,**({'underline':1} if url else {})),12,url=url); r+=1
     sek('Forudsætninger',4)
     for a,b in [('Person','Ugift lønmodtager uden børn og uden andre indkomster eller fradrag, som i ministeriets beregninger, medmindre en anden persontype er valgt. Kurverne gælder også andre lønmodtagere, fx forældre i par. Er de gift, kan den ene dog overtage den andens ubrugte personfradrag og før 2010 også ubrugt bundfradrag i mellemskatten. Så begynder skatten ved en højere løn.'),('Løn','Før arbejdsmarkedsbidrag og uden pensionsindbetalinger. Pension, dagpenge og andre ydelser beskattes efter andre regler og er ikke med.'),
-      ('Marginalskat','Skatten af den sidst tjente krone, beregnet ud fra satserne i skatteskalaen (skalamarginalskatten). Ministeriet offentliggør også en faktisk marginalskat. Den medregner bl.a. kirkeskat og var i 2023 ca. 0,5 procentpoint højere ved 1 mio. kr. i løn.'),('Gennemsnitsskat','Den samlede skat inkl. arbejdsmarkedsbidrag i procent af lønnen, beregnet med de samme regler.'),
+      ('Marginalskat','Skatten af den sidst tjente krone, beregnet ud fra satserne i skatteskalaen (skalamarginalskatten). Ministeriet offentliggør også en faktisk marginalskat. Den medregner bl.a. kirkeskat og var i 2023 ca. 0,5 procentpoint højere ved 1 mio. kr. i løn.'),('Gennemsnitsskat','Den samlede skat inkl. arbejdsmarkedsbidrag i procent af lønnen, beregnet med de samme regler. På arket Beregn regnes den ud linje for linje og på arket Over tid som summen af skatten på hvert trin.'),
+      ('Ændringer','Regnes i procentpoint på de præcise tal, ikke på de afrundede. De kan derfor afvige 0,1 fra forskellen mellem de viste tal.'),
       ('Med i beregningen','Arbejdsmarkedsbidrag, kommune- og amtsskat, sundhedsbidrag, bund-, mellem-, top- og toptopskat, personfradrag, beskæftigelses- og jobfradrag, det skrå skatteloft og særlig pensionsopsparing i 1999–2001.'),
       ('Ikke med','Kirkeskat, moms og afgifter. Heller ikke aftrapning af grøn check, børne- og ungeydelse, boligstøtte og tilskud til daginstitution. For enlige forsørgere kan aftrapningen hæve den samlede marginalskat.'),
-      ('Startår','1998, hvor 1994-skattereformen var fuldt indfaset, som i Skatteøkonomisk Redegørelse 2026. Valget betyder noget: Regnet fra 2009 er faldet 2,5 procentpoint ved 400.000 kr. (mod 11,1), men 20,0 ved 650.000 kr. (mod 19,3).'),
+      ('Startår','1998, hvor 1994-skattereformen var fuldt indfaset, som i Skatteøkonomisk Redegørelse 2026. Valget betyder noget: Regnet fra 2009 er faldet 2,5 procentpoint ved 400.000 kr. (mod 11,1), men 20,1 ved 650.000 kr. (mod 19,3).'),
       ('Finansiering','Regnearket viser ikke, hvordan reformerne er finansieret.'),
       ('Enlige forsørgere','Lønmodtagere, der får ekstra børnetilskud, og som derfor har et ekstra beskæftigelsesfradrag fra 2014 (ligningslovens § 9 J). Ellers som øvrige lønmodtagere.'),
       ('Seniorer','Lønmodtagere med højst fem år til folkepensionsalderen og det ekstra beskæftigelsesfradrag til seniorer fra 2026. Det er på 8,5 pct. og stiger til 10 pct. i 2030.'),
@@ -805,7 +845,7 @@ def build(path,vals=None):
         put(sh,11,c,t,F(font_color=MUTE,**v),c+3); put(sh,12,c,f'={a}',F(font_color=MUTE,align='left',num_format='"1998: "0.0 %',**v),c+3); put(sh,13,c,f'=({b}-{a})*100',F(bold=True,align='left',num_format='+0.0" procentpoint siden 1998";"−"0.0" procentpoint siden 1998"',**v),c+3)
     put(sh,15,1,f'Løn er før arbejdsmarkedsbidrag og uden pensionsindbetalinger. Beløb er i 2027-niveau, så 1998 og 2030 sammenlignes ved samme relative løn. 2030 forudsætter {PLAN} (status pr. {DATO}). Uden aftalen ville de to første tal være de samme. De små kurver viser udviklingen år for år.',SMW,12)
     put(sh,17,1,'Hvad vil du?',H2,12)
-    kort=[('Figur','Lav en figur','Sammenlign op til tre år eller persontyper, og kopiér figur, note og tabel til et notat.'),('Over tid','Følg en løn over tid','Se marginalskatten år for år ved tre lønninger, du selv vælger.'),('Beregn','Beregn skatten af en løn','Marginalskat, gennemsnitsskat og skat i alt, regnet ud linje for linje.'),
+    kort=[('Figur','Lav en figur','Sammenlign op til tre år eller persontyper, og kopiér figur, note og tabel til et notat.'),('Over tid','Følg en løn over tid','Se marginalskat og gennemsnitsskat år for år ved tre lønninger, du selv vælger.'),('Beregn','Beregn skatten af en løn','Marginalskat, gennemsnitsskat og skat i alt, regnet ud linje for linje.'),
           ('Regler','Slå reglerne op','Satser og beløbsgrænser for hvert år. Det, der er ændret siden året før, er markeret.'),('Aftaler','Se aftalerne','Hvilke aftaler der har ændret skatten, og hvad de ændrede.'),('Kontrol','Kontrollér tallene',f'=Kontrol!F7&" af {tot} sammenligninger med ministeriets tal og hjemmesiden stemmer."')]
     for j,(ark,t,b) in enumerate(kort):
         c=1+4*(j%3); r=18+5*(j//3); hv=dict(bg_color=BOX,**({'right':TYK,'right_color':'#FFFFFF'} if j%3<2 else {}))
@@ -823,7 +863,8 @@ def build(path,vals=None):
         if n=='Regler':                                            # kun tabellen. Titel og forbehold står i sidehovedet, så de ikke skæres over på side 2
             w.set_print_scale(46); w.set_v_pagebreaks([23]); w.print_area(3,0,R0+N-1,AFTK); w.set_margins(.45,.45,.9,.6); w.set_header('&L&"Arial,Bold"&12Regler år for år&"Arial,Regular"&8\n* 2027–2030 følger '+PLAN)
         elif n=='Figurdata': w.print_area(0,0,21,18); w.fit_to_pages(1,1)
-        elif n=='Kontrol': w.set_print_scale(57); w.set_h_pagebreaks([b0-4,c0-4,e0-4])
+        elif n=='Kontrol': w.set_print_scale(57); w.set_h_pagebreaks([b0-4,c0-4,s0-4,e0-4])
+        elif n=='Over tid': w.set_print_scale(57); w.set_h_pagebreaks([T1-6])      # én side til hvert mål
         else: w.fit_to_pages(1,0)
     ws['Forside'].activate(); wb.close()
 
